@@ -54,12 +54,13 @@ GOAL: a new user gets in on a phone, first time, without meeting a hidden rule.
 - [ ] 3.1 **Sign-up.** Ask only for what the account needs now. Let people see what the app does before asking, where that is possible. DONE WHEN the audit identifies the immediate need for each field and a new test user can finish using only required answers.
 - [ ] 3.2 **Password.** Show password rules before typing and provide an accessible show or hide button. DONE WHEN the rules agree with the server and toggling visibility keeps both the value and keyboard focus usable.
 - [ ] 3.3 **Password rules.** Compare the current policy with NIST guidance on length, common or compromised passwords, composition and periodic changes. DONE WHEN differences are listed for the owner and the policy is unchanged.
-- [ ] 3.4 **Fields.** Set the correct input type, keyboard and autocomplete purpose, including `username`, `new-password`, `current-password` and `one-time-code` where relevant. DONE WHEN pasting and a password manager both work on the applicable forms.
+- [ ] 3.4 **Fields.** Set the correct input type, keyboard and autocomplete purpose, including `username`, `new-password`, `current-password` and `one-time-code` where relevant. DONE WHEN the audit lists each field's `type`, `inputmode` and `autocomplete` values, a phone shows the matching keyboard for email and code fields, and pasting and a password manager both work on the applicable forms.
 - [ ] 3.5 **Codes by message or email.** Explain where the code goes without disclosing account details. Show expiry, resend timing and recovery options. DONE WHEN a complete code can be pasted in one action, and wrong, expired and resent codes give clear next steps.
 - [ ] 3.6 **Wrong password.** Keep the email typed, link to reset, and don't say whether the account exists. DONE WHEN an unknown address and a known address with a wrong password give the same public message.
 - [ ] 3.7 **Confirm your email.** On the pending sign-up screen, let the user correct the address and resend verification. DONE WHEN a corrected address must be verified and the old link can no longer confirm it.
 - [ ] 3.8 **Wording.** Use consistent, distinct terms for sign-up and sign-in in titles, links and buttons. DONE WHEN each action has one consistent label per language and the links lead to the intended forms.
 - [ ] 3.9 **Expired session.** Explain expiry, restrict private content and preserve permitted work through reauthentication. DONE WHEN after simulated expiry, the right user resumes safely, another account sees no draft and a pending action is never submitted twice.
+- [ ] 3.10 **One entry.** Ask for the email address and the new password once each. Remove “confirm email” and “confirm password” fields and rely on the show button and the confirmation message instead. DONE WHEN sign-up and password change each have one email field and one password field, and a mistyped address can still be corrected from the pending screen in 3.7.
 
 ## Task 4 of 14: Forms
 
@@ -76,6 +77,8 @@ GOAL: every field is easy to understand, fill in and correct.
 - [ ] 4.7 **Right kind of field.** Use controls suited to the choices. Offer search for unwieldy lists and a keyboard path through date entry. DONE WHEN a user can find and change the last option in a list and enter a valid date by touch and keyboard where applicable.
 - [ ] 4.8 **Long forms.** Group related questions. Keep safe answers on Back. Before a final commitment, show a summary with a way to edit each answer. DONE WHEN changing one answer returns to an updated summary with the other answers intact.
 - [ ] 4.9 **Unsaved changes.** Show saving, saved and failed states. Protect unsaved edits on in-app navigation. Use a browser warning only while needed and where supported. DONE WHEN cancelling navigation keeps edits, failed saves stay recoverable and a successful save clears the warning.
+- [ ] 4.10 **Keyboard and autofill.** Beyond sign-in, give every name, address, phone, email and payment field the matching `type`, `inputmode` and `autocomplete` value. Use a text field with a numeric keyboard for numbers that are not quantities, such as card numbers and codes. DONE WHEN a test browser profile with made-up saved contact and card details fills a test form in one action, and a phone shows the matching keyboard for each field.
+- [ ] 4.11 **Length limits.** Where a field has a length limit, state the limit before typing and show how much room is left. Let people paste or type past the limit and then shorten the text, and reject over-long input on the server with a message. DONE WHEN pasting text longer than the limit keeps all of it, shows by how much it is over, and submitting it returns an error beside the field with the text intact.
 
 ## Task 5 of 14: Buttons and answers from the app
 
@@ -84,7 +87,7 @@ START: always.
 GOAL: people know what a press will do, that it worked, and how to undo it.
 
 - [ ] 5.1 **Buttons.** Use specific labels such as “Save address” and “Delete draft”. DONE WHEN each action on the main path describes its result when read with its immediate context.
-- [ ] 5.2 **Looks.** Use links for navigation and buttons for actions. DONE WHEN links support opening a new tab and native buttons work with Enter and Space.
+- [ ] 5.2 **Looks.** Use links for navigation and buttons for actions. DONE WHEN each navigation control on the main path is a link with a real address that can be opened in a new tab, and each action control works with both Enter and Space.
 - [ ] 5.3 **After a press.** Show progress immediately and prevent duplicate submission while a request is pending. DONE WHEN two quick presses create one record and a failed request leaves a safe way to try again.
 - [ ] 5.4 **Messages.** Show success and error messages in words. Announce status changes without moving focus unnecessarily. DONE WHEN a screen reader announces each result once, colour isn't needed and errors remain available until resolved or dismissed.
 - [ ] 5.5 **Removing things.** Offer undo. Where it can't be undone, ask first, say what will be lost, and name both outcomes on the buttons. DONE WHEN undo restores a removable item, or cancelling the confirmation leaves an irreversible action unexecuted.
@@ -136,6 +139,7 @@ GOAL: a calm screen where the eye lands on the right thing first.
 - [ ] 8.6 **Contrast.** Measure ordinary text at 4.5:1 or better and large text (at least 18 pt or 14 pt bold) at 3:1. Essential visual cues for controls, states and graphics need 3:1 against adjacent colours. DONE WHEN the recorded ratios meet those thresholds in every theme and applicable state, including errors and focus, or a documented WCAG exception applies.
 - [ ] 8.7 **Words.** Use familiar words and put the point first. DONE WHEN each instruction on the main path names the action or decision, and repeated actions use the same term.
 - [ ] 8.8 **Real content.** Try very long names, missing pictures, large numbers and no data. DONE WHEN nothing overlaps or is cut off without a way to read it.
+- [ ] 8.9 **Themes.** Where the app has light and dark themes, follow the device setting on first visit and keep any manual choice the user makes. Check the main path in the browser's forced colours mode as well. DONE WHEN switching the device between light and dark changes a fresh session to match, a manual choice survives a reload, and with forced colours on every control, focus indicator and state on the main path is still visible.
 
 ## Task 9 of 14: Keyboard, screen reader and zoom
 
@@ -178,7 +182,7 @@ GOAL: people know what they pay, for what, and how to stop.
 - [ ] 11.3 **Checkout, account.** Allow buying without an account where the product permits. Offer the account afterwards. DONE WHEN a guest can finish a test order and retrieve confirmation without registering.
 - [ ] 11.4 **Checkout, fields.** Remove unnecessary fields. Reuse the delivery address for billing when appropriate and make it easy to change. DONE WHEN a test order works with both matching and separate addresses and the remaining fields have a stated purpose.
 - [ ] 11.5 **Payment declined or pending.** Distinguish a decline from an unknown outcome. Preserve safe order details, keep card data with the provider and check payment status before offering a retry. DONE WHEN simulated declines and lost responses leave at most one successful payment and a clear next step.
-- [ ] 11.6 **Subscriptions.** Cost, renewal and how to cancel stand beside the button. No box is ticked in advance. DONE WHEN agreeing to renewal is a clear choice of its own.
+- [ ] 11.6 **Subscriptions.** Cost, renewal and how to cancel stand beside the button. No box is ticked in advance. DONE WHEN the price, billing interval, renewal rule and cancellation route are readable beside the button without opening another screen, no renewal or add-on box is selected on load, and agreeing to renewal is a clear choice of its own.
 - [ ] 11.7 **Cancelling.** Make cancellation easy to find in the app. Explain the effective date and what happens to access. DONE WHEN a test subscriber can cancel, see confirmation and verify the renewal status on return.
 - [ ] 11.8 **After paying.** Show the items, amount and next steps. Make a receipt available. DONE WHEN closing and reopening the test checkout preserves the correct order and the receipt is available through the promised channel.
 - [ ] 11.9 **Live prices and payments.** Change no price, plan or live payment setting. Use a local simulation or the provider's test mode. DONE WHEN the evidence identifies the simulator or test environment and shows no live payment action.
@@ -192,7 +196,7 @@ GOAL: nobody is surprised by what the app does, shows or sends.
 - [ ] 12.1 **Permissions.** Request permissions only when needed and explain why. DONE WHEN first arrival triggers no prompt and denying a request leaves unrelated features working.
 - [ ] 12.2 **Notifications and emails.** Let people turn off optional messages by category. Explain necessary account or security messages separately. DONE WHEN opting out stops the selected category in a test inbox while required account recovery still works.
 - [ ] 12.3 **Personal facts.** Say beside the field why you ask and who will see it. DONE WHEN each applicable field explains its purpose and audience, and unnecessary fields are flagged for review.
-- [ ] 12.4 **Fair choices.** No false countdowns, no guilt in the refuse button, no hidden refusal. DONE WHEN a reviewer can accept or decline with comparable effort, and each choice takes effect as described.
+- [ ] 12.4 **Fair choices.** No false countdowns, no guilt in the refuse button, no hidden refusal. DONE WHEN a reviewer can accept or decline with comparable effort, each choice takes effect as described, the refuse label is neutral, and every countdown or scarcity claim still matches a real deadline or quantity after a reload.
 - [ ] 12.5 **Proof.** Ask the owner to verify numbers, reviews and logos. DONE WHEN each published claim has evidence or the owner has resolved it. Flag pending decisions.
 - [ ] 12.6 **AI content.** Where AI generates content, identify it at the point of use and offer a correction or reporting path. DONE WHEN a reviewer can recognise a generated result and reach the reporting or editing control.
 - [ ] 12.7 **Contact.** Make support, terms and privacy information accessible before sign-in. DONE WHEN a signed-out visitor can reach the published policies and a working contact option.
@@ -202,7 +206,7 @@ GOAL: nobody is surprised by what the app does, shows or sends.
 
 START: only if the app has more than one language, or one written right to left.
 
-GOAL: users can read and complete the same tasks in each supported language. Apply 13.1 to multilingual apps, 13.4–13.6 to relevant writing directions and 13.7–13.9 to Arabic where supported.
+GOAL: users can read and complete the same tasks in each supported language. Apply 13.1 and 13.3 to multilingual apps, 13.2 to every app this task covers, 13.4–13.6 to relevant writing directions and 13.7–13.9 to Arabic where supported.
 
 - [ ] 13.1 **Language menu.** List languages in their own names, including on sign-in pages. DONE WHEN switching language preserves the current view and safe form answers, and the page language changes with the text.
 - [ ] 13.2 **Texts.** Use the project's translation and locale tools for labels, errors, plurals, dates, numbers and money. DONE WHEN representative counts, dates and prices display correctly in each language with no missing keys.
