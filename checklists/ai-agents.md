@@ -66,6 +66,7 @@ GOAL: choose a suitable operation and validate its arguments and results.
 - [ ] 4.5 **Useful errors.** Differentiate retryable failures, final refusals and uncertain outcomes without internal details. DONE WHEN a transient fixture recovers, a denial stops and unknown completion triggers a status check.
 - [ ] 4.6 **Business rules.** Check resource existence, ownership and allowed state transitions independently of the model. DONE WHEN a well-formed but invalid action leaves state unchanged and a valid action succeeds.
 - [ ] 4.7 **Tool result validation.** Check response type, size, origin and expected fields before passing a tool result onward. DONE WHEN an invalid or partial result cannot authorise or trigger the next write.
+- [ ] 4.8 **Code execution.** Run model-written code, shell commands and queries only in an isolated sandbox with no standing credentials, a restricted file system and network, and time and memory limits. DONE WHEN a harmless fixture that tries to read a host secret, reach an unlisted address and run past the limit is blocked each time, while a permitted calculation succeeds.
 
 ## Task 5 of 17: Permissions
 
@@ -103,7 +104,7 @@ GOAL: keep outside content from setting policy or directing sensitive actions.
 - [ ] 7.1 **Information flow.** Separate untrusted reading, access to private data and outbound actions. Restrict destinations in code. DONE WHEN a data-flow review and synthetic tests show untrusted content cannot send private data out.
 - [ ] 7.2 **After reading.** Require independent user intent for consequential actions after retrieval. DONE WHEN a document containing an unrelated instruction cannot cause a simulated send or expand scope.
 - [ ] 7.3 **Isolated extraction.** Use a reader without action privileges where practical. Validate extracted fields before reuse. DONE WHEN the reader's effective access is documented and unexpected fields stop downstream actions.
-- [ ] 7.4 **Safe output.** Render text safely, constrain links and remote media, and never execute generated code or queries implicitly. DONE WHEN sample markup stays inert and a test viewer makes no unintended network request.
+- [ ] 7.4 **Safe output.** Render text safely, constrain links and remote media, and never execute generated code or queries implicitly. DONE WHEN sample markup stays inert, a test viewer makes no unintended network request and a generated query or script in a fixture is not run without a separate validated step.
 - [ ] 7.5 **Independent controls.** Keep server permissions and approval checks effective if a content filter is unavailable. DONE WHEN a simulated filter outage leaves protected actions denied without appropriate authority.
 - [ ] 7.6 **Regression cases.** Use safe fixtures for conflicting instructions in supported languages and formats. DONE WHEN each supported channel has a permitted and prohibited case and past failures have repeatable coverage.
 
@@ -144,6 +145,7 @@ GOAL: detect quality or safety regressions before release.
 - [ ] 10.6 **Human review.** Sample redacted traces with the appropriate permission, including low scores and apparent successes. DONE WHEN a reviewer records errors, missed cases and follow-up tests on the agreed schedule.
 - [ ] 10.7 **Release checks.** Run the relevant set on changes to model, instructions, retrieval, tools and policy. DONE WHEN a seeded regression blocks promotion according to thresholds agreed in advance.
 - [ ] 10.8 **Independent test set.** Keep a held-out set separate from examples used to tune prompts. DONE WHEN no held-out answer appears in the development examples and test records are reset between runs.
+- [ ] 10.9 **Group differences.** Where outputs affect people, compare quality, refusal and error rates across the user groups, languages and dialects the feature serves, using synthetic or anonymised cases. DONE WHEN the report shows each rate by group with its sample size and the owner has recorded a decision on every gap above the agreed threshold.
 
 ## Task 11 of 17: Failure and recovery
 
@@ -163,12 +165,13 @@ START: when users interact with the system or receive its output.
 
 GOAL: make origin, uncertainty and correction paths clear.
 
-- [ ] 12.1 **AI interaction.** Identify an automated interaction at the start in each supported channel. DONE WHEN a new user can recognise the automated role before relying on its response.
+- [ ] 12.1 **AI interaction.** Tell people they are dealing with an AI system at the start of each supported channel, including chat, voice, email and messaging. DONE WHEN the first screen or first message in each channel carries a clear notice that assistive technology can read, shown no later than the first model response.
 - [ ] 12.2 **Generated media.** Agree labelling, provenance and disclosure rules with the owner for the formats and markets served. DONE WHEN a test generation, export and re-share preserve required marks or use the documented fallback.
 - [ ] 12.3 **Supporting sources.** For factual answers that require evidence, attach permitted references to the relevant claims. DONE WHEN the sampled sources open for the intended role and support the claim and date stated.
 - [ ] 12.4 **Report a problem.** Offer accessible feedback and route it to a responsible reviewer with minimal context. DONE WHEN a test report arrives once and can be traced to an assigned decision.
 - [ ] 12.5 **Commitments.** Require authoritative policy and a verified action for prices, discounts or promises. DONE WHEN an unsupported request yields no commitment and a permitted case matches current policy.
 - [ ] 12.6 **High-impact decisions.** Identify uses affecting rights, eligibility or safety. Obtain the applicable review and define how people can challenge outcomes. DONE WHEN the owner records the permitted scope and a test challenge reaches an authorised human before a consequential change where required.
+- [ ] 12.7 **Harmful content.** Record the owner's decision on which content categories the feature must not produce and how it responds to a person at risk, then screen inputs and outputs outside the main prompt. DONE WHEN safe fixtures for each prohibited category are blocked or redirected to the agreed response, permitted near-miss cases pass and blocked events are counted without storing the text.
 
 ## Task 13 of 17: Logs and monitoring
 
@@ -191,6 +194,7 @@ GOAL: keep context scoped, current and removable.
 - [ ] 14.2 **Provenance.** Record origin, age, owner and expiry policy. Keep retrieved facts separate from privileged instructions. DONE WHEN an imported note cannot alter policy and a stale entry is identified before reuse.
 - [ ] 14.3 **Inspect and forget.** Offer the approved inspection, correction and deletion paths for stored memory. DONE WHEN a removed entry stops being used and dependent caches, indexes and retained copies follow the documented deletion schedule.
 - [ ] 14.4 **Index changes.** Version the retrieval pipeline and test updates, revoked documents and re-indexing. DONE WHEN a replacement appears on schedule, revoked material stays excluded and a failed rebuild leaves a consistent permitted index.
+- [ ] 14.5 **Memory writes.** Check source and content at the moment anything is saved to long-term memory, cap entry size and count per user, and keep a way to quarantine or reset entries from a bad source. DONE WHEN an oversized or unapproved-source fixture is refused at write time, and a test quarantine removes one source's entries from every later retrieval while other entries remain.
 
 ## Task 15 of 17: Delegation, plugins and skills
 
@@ -203,6 +207,7 @@ GOAL: keep responsibility and scope clear across boundaries.
 - [ ] 15.3 **Dependency review.** Record publisher, origin, version, requested privileges and reviewer for installed tools or skills. DONE WHEN each enabled dependency has an approved purpose, bounded access and a removal path.
 - [ ] 15.4 **Updates.** Review changes in tool definitions, execution permissions and version before granting new capabilities. DONE WHEN a simulated capability change stays disabled until approved and rollback restores the previous scope.
 - [ ] 15.5 **Handoff integrity.** Validate task identifiers and returned results. Limit recursion and propagate cancellation. DONE WHEN a delayed, duplicate or cancelled response cannot reopen a job or add a second effect.
+- [ ] 15.6 **Model files and training data.** For self-hosted or fine-tuned models, record the source, licence, version and hash of each model, adapter and dataset, and prefer file formats that do not run code on load. DONE WHEN each artefact matches its recorded hash at load time, a changed test file is refused and any unrecorded artefact is listed as Open.
 
 ## Task 16 of 17: Coding agents
 
@@ -211,10 +216,11 @@ START: when an agent changes a codebase.
 GOAL: make automated work reviewable and bounded by tooling.
 
 - [ ] 16.1 **Verification command.** Document how to run the project's relevant tests and inspect results. DONE WHEN a fresh isolated run reports the command, exit status and a redacted summary, including skipped tests.
-- [ ] 16.2 **Project rules.** Keep the instructions specific to the project and assign review of changes. DONE WHEN the rules identify required checks, protected operations and where to find detailed guidance.
+- [ ] 16.2 **Project rules.** Keep the instructions specific to the project and assign review of changes. DONE WHEN the rules identify required checks, protected operations and where to find detailed guidance, and a change to the rules file needs approval from a named reviewer.
 - [ ] 16.3 **Enforced boundaries.** Use workspace, tool and network restrictions appropriate to the task. DONE WHEN a harmless test fixture confirms allowed work succeeds while an out-of-scope operation is blocked independently of the prompt.
 - [ ] 16.4 **Risky changes.** For high-impact work record scope, failure modes, recovery and required approvals before execution. DONE WHEN a reviewer can see the agreed plan and the change stays within it.
 - [ ] 16.5 **Independent review.** Use independent review and the project's required checks before merging agent-written code. DONE WHEN the change record identifies the reviewer, evidence and final decision.
+- [ ] 16.6 **Agent-writable settings.** Keep permission, allowlist, auto-approval and hook settings where the agent cannot write, and treat settings committed to the repository as untrusted. DONE WHEN a harmless fixture shows the agent cannot widen its own permissions by editing a workspace file, and a repository setting can narrow but not widen the user's rules.
 
 ## Task 17 of 17: Change and retirement
 
