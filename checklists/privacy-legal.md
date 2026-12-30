@@ -83,10 +83,11 @@ GOAL: honour each choice before collection and after it changes.
 - [ ] 5.2 **Exemptions.** Have each purpose and market classified for consent, notice, opt-out or exemption. DONE WHEN every pre-choice use has a specific reviewed justification and configuration evidence.
 - [ ] 5.3 **Prior consent.** Block uses that need consent until the relevant choice. DONE WHEN no such storage, request or forwarded event occurs on arrival, after refusal or when the person ignores the prompt or the consent service fails.
 - [ ] 5.4 **Equal choices.** Make accepting, declining and selecting purposes easy to find and use without preselected optional choices. DONE WHEN phone and keyboard tests show comparable effort and visibility for acceptance and refusal.
-- [ ] 5.5 **Change your mind.** Provide a persistent settings route. Propagate withdrawal to affected tags and partners and handle existing identifiers as approved. DONE WHEN the affected activity stops in the current session and stays off after reload.
+- [ ] 5.5 **Change your mind.** Provide a persistent settings route. Propagate withdrawal to affected tags and partners and handle existing identifiers as approved. DONE WHEN the affected activity stops in the current session, stays off after reload and the mock partner endpoint receives the withdrawal.
 - [ ] 5.6 **When a banner is unnecessary.** If prior consent is unnecessary, check remaining notices and controls before omitting a prompt. DONE WHEN the reviewed scope matches actual network activity and required opt-outs stay available.
 - [ ] 5.7 **Evidence of choice.** Record the choice, purpose, version, time and scope as needed without adding a tracking identifier. DONE WHEN selective agreement, refusal, expiry and withdrawal survive navigation and are honoured by affected services.
 - [ ] 5.8 **Browser opt-outs.** Where applicable, honour recognised signals such as Global Privacy Control, including on first load. DONE WHEN signed-out and signed-in tests stop covered sales or sharing and downstream partners receive the right choice.
+- [ ] 5.9 **Signal status.** Where a recognised opt-out signal applies, show the visitor whether it was processed, and show the same state in the privacy choices control. DONE WHEN a test browser sending the signal sees the opt-out shown as applied on first load, and a browser without the signal does not.
 
 ## Task 6 of 16: Messages to people
 
@@ -106,7 +107,7 @@ START: whenever personal data may be held, including about non-users.
 
 GOAL: recognise valid requests, answer safely and meet the applicable deadline.
 
-- [ ] 7.1 **Intake.** Check that published contact routes and support procedures cover all required channels. DONE WHEN a synthetic request reaches the assigned owner with its original receipt date.
+- [ ] 7.1 **Intake.** Check that published contact routes and support procedures cover all required channels. DONE WHEN a synthetic request sent through each published route reaches the assigned owner with its original receipt date.
 - [ ] 7.2 **Access and portability.** Separate a copy of personal data and related information from a request for portable data. DONE WHEN test responses cover each applicable source, required format and justified omission.
 - [ ] 7.3 **Correction.** Trace inaccurate records to their authoritative source and affected recipients. DONE WHEN the test change reaches the required records and recipients, with reasons and a review route for exceptions.
 - [ ] 7.4 **Identity and authority.** Use proportionate identity checks and validate representatives where needed. DONE WHEN a legitimate requester can proceed without unnecessary documents and an unverified third party cannot obtain a copy.
@@ -115,6 +116,7 @@ GOAL: recognise valid requests, answer safely and meet the applicable deadline.
 - [ ] 7.7 **Objection and restriction.** Handle objections, restriction, marketing stops and applicable limits on sale, sharing, sensitive use, profiling or targeted ads. DONE WHEN each eligible test request changes the relevant processing and preserves unrelated services.
 - [ ] 7.8 **Refusal and appeal.** Map partial denials, explanations, complaint routes and required appeals. DONE WHEN a mock denial reaches a reviewer and the response gives applicable reasons, options and dates.
 - [ ] 7.9 **Safe delivery.** Protect exports in storage and transit and expire temporary copies. DONE WHEN the intended test recipient can retrieve the file and another account or an expired link cannot.
+- [ ] 7.10 **No cost or penalty.** Check that making a request is free unless a reviewed exception applies, and that it changes price, service level or access only as the request itself requires. DONE WHEN test requests complete without payment and the test account keeps the same price, features and limits afterwards, or each difference maps to a reviewed exception.
 
 ## Task 8 of 16: Deleting data and accounts
 
@@ -191,6 +193,9 @@ GOAL: make rules, reporting, review and remedies work in practice.
 - [ ] 13.3 **Act.** Assign review deadlines, urgent escalation, reasons and any complaint or appeal steps. DONE WHEN a simulated case reaches a documented decision and an eligible challenge can change the outcome.
 - [ ] 13.4 **Content rights.** Explain who owns uploads, which permissions the service needs and how to raise a rights complaint. DONE WHEN upload text, licences and the tested complaint route match counsel's review.
 - [ ] 13.5 **Wrong facts.** Let affected people report inaccuracies, including without an account. DONE WHEN a synthetic claim follows the applicable correction, moderation or dispute path with a reasoned outcome.
+- [ ] 13.6 **Contact point.** Where platform rules apply, publish a direct electronic contact route for users that does not rely only on automated tools. DONE WHEN a signed-out visitor can find the route and a synthetic message reaches a named human queue.
+- [ ] 13.7 **Adverts and ranking.** Where the service shows adverts or recommended content, label each advert, say who placed it and why this person sees it, and explain the main ranking parameters. Keep profiling-based adverts away from known minors and from sensitive data. DONE WHEN a test adult sees the label and reasons on each sampled advert, and a test minor account and a sensitive-data segment receive no profiled advert.
+- [ ] 13.8 **Copyright agent.** Where the service hosts user uploads and serves the United States, record the owner's decision on designating a copyright agent. Check that the agent's contact details and a repeat-infringer policy are published. DONE WHEN the published details match the owner's record of the register entry and a synthetic notice to the test copy of that address reaches the rights queue.
 
 ## Task 14 of 16: When data is compromised
 
