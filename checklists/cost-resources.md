@@ -45,7 +45,7 @@ START: where usage can increase spend.
 
 GOAL: limit avoidable work and detect unexpected costs early.
 
-- [ ] 3.1 **Budget and warning.** Identify thresholds, refresh delay, recipients and any automated actions separately. DONE WHEN the owner can distinguish notification from enforced limits and a test notification reaches the right destination.
+- [ ] 3.1 **Budget and warning.** Identify thresholds, refresh delay, recipients and any automated actions separately. DONE WHEN the audit labels each control as a notification or an enforced limit, states its refresh delay, and a test notification reaches the right destination.
 - [ ] 3.2 **Enforced limits.** Place quotas and concurrency limits before high-cost work. Reserve enough capacity for critical paths. DONE WHEN a small concurrent test cannot exceed the simulated cap and unrelated critical operations still work.
 - [ ] 3.3 **Anomalies.** Compare recent use to a seasonal baseline and planned launches. DONE WHEN a synthetic spike is attributed to a service and owner with a response path and a recovery signal.
 - [ ] 3.4 **Retry cost.** Bound retries, fan-out and elapsed time across workers and providers. DONE WHEN a simulated failure stops within the stated attempts, duration and cost envelope.
@@ -61,6 +61,9 @@ GOAL: reduce waste without weakening safety, accessibility or availability.
 - [ ] 4.3 **Storage lifecycle.** Identify growth, minimum retention, retrieval cost and recovery needs by data class. DONE WHEN the proposed lifecycle preserves holds and recovery targets and accounts for retrieval and transition charges.
 - [ ] 4.4 **Transfer and client work.** Trace repeated downloads, unnecessary media, background polling and cross-region transfers. DONE WHEN comparable journeys show lower bytes or work while preserving visible quality and supported access.
 - [ ] 4.5 **Scheduled work.** Inspect overlapping jobs, unused reports and recomputation of unchanged results. DONE WHEN a repeat run skips redundant work without missing corrections, late records or required monitoring.
+- [ ] 4.6 **Commitments and discounts.** List each term commitment, reserved capacity, prepaid credit and promotional rate with its end date. Measure how much of each is used and how much steady usage it covers. DONE WHEN each has an owner and recorded utilisation and coverage figures, unused or expiring amounts are flagged, and the owner's decision to renew, resize or let it lapse is recorded before the end date.
+- [ ] 4.7 **Licences and seats.** List paid third-party tools with plan, seat count, renewal date and owner. Compare assigned seats with recent sign-ins or usage. DONE WHEN inactive seats, overlapping tools and plans above actual use are listed with evidence, and the owner's decision for each is recorded before its renewal date.
+- [ ] 4.8 **Telemetry volume.** Measure log, metric and trace volume by source, with the retention period and cost of each. Look for debug-level logging left on, metric labels with unbounded values and unsampled high-volume traces. DONE WHEN the largest sources have an owner, a stated purpose and a retention period, and a test setup shows that each proposed reduction keeps the alerts and investigations that depend on the data.
 
 ## Task 5 of 5: Verify results
 

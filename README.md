@@ -2,7 +2,7 @@
 
 Choose one checklist for the part of your website or web app you want to review. Each file works on its own, whether you run the review yourself or use a coding agent such as Claude Code or Codex.
 
-**17 checklists** · **202 tasks** · **1,178 items**
+**17 checklists** · **202 tasks** · **1,184 items**
 
 ## Choose a starting point
 
@@ -28,10 +28,10 @@ Items include task 1, which sets up the audit. The audit rows column counts the 
 | [Accessibility](checklists/accessibility.md) | Evaluate complete web journeys against WCAG 2.2 A and AA | 8 | 61 | 58 | [Reasons and sources](sources/accessibility.md) |
 | [HTTP APIs](checklists/api.md) | Review HTTP contracts, compatibility and safe retries | 7 | 34 | 31 | [Reasons and sources](sources/api.md) |
 | [Data integrity and migrations](checklists/data-integrity.md) | Protect data through concurrent writes, imports and migrations | 6 | 32 | 29 | [Reasons and sources](sources/data-integrity.md) |
-| [Reliability and incident response](checklists/reliability.md) | Detect outages, recover service and learn from incidents | 12 | 54 | 50 | [Reasons and sources](sources/reliability.md) |
+| [Reliability and incident response](checklists/reliability.md) | Detect outages, recover service and learn from incidents | 12 | 57 | 53 | [Reasons and sources](sources/reliability.md) |
 | [Email delivery](checklists/email.md) | Check sender identity, delivery, bounces and unsubscribes | 5 | 25 | 22 | [Reasons and sources](sources/email.md) |
 | [Internationalisation and localisation](checklists/internationalisation.md) | Support multiple languages, scripts and regions | 5 | 24 | 21 | [Reasons and sources](sources/internationalisation.md) |
-| [Cost and resource use](checklists/cost-resources.md) | Track spending and limit waste across services | 5 | 19 | 16 | [Reasons and sources](sources/cost-resources.md) |
+| [Cost and resource use](checklists/cost-resources.md) | Track spending and limit waste across services | 5 | 22 | 19 | [Reasons and sources](sources/cost-resources.md) |
 
 ## Start with an audit
 
