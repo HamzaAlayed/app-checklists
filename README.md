@@ -22,3 +22,7 @@ No project needs every item. Skip what doesn't fit.
 - Each item names the place, the change, and a "DONE WHEN" test that shows whether it is finished.
 - `checklists/` holds the files to hand to the agent.
 - `sources/` holds the reason and the source of each item, with the same numbers. For UI/UX, see [sources/ui-ux.md](sources/ui-ux.md).
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it, and keep the copyright notice.
