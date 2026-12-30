@@ -25,7 +25,7 @@ START: always, before making changes.
 
 GOAL: give the owner a clear decision to make and a list of risks to address.
 
-- [ ] 1.1 **Launch scope.** Describe the release, intended users, countries, languages, launch window and first useful result. DONE WHEN the audit identifies the build, entry point, user steps and expected outcome.
+- [ ] 1.1 **Launch scope.** Describe the release, intended users, countries, languages, launch window and first useful result. DONE WHEN the audit identifies the build, entry point, intended users, countries, languages, launch window, user steps and expected outcome.
 - [ ] 1.2 **Priorities.** Assess every later item and rank blockers, follow-ups and optional improvements by likely harm. DONE WHEN each item has a row and each priority names the affected users, evidence and proposed owner.
 - [ ] 1.3 **Go or no go.** Propose measurable conditions for starting, pausing and reversing the launch. DONE WHEN the audit names a decision maker and links each condition to a threshold, check and fallback.
 - [ ] 1.4 **Service limits.** Map critical providers, account status, quotas, regional restrictions and fallback options. DONE WHEN each service has a contact and a comparison of expected peak demand with confirmed limits or an explicit gap.
@@ -55,6 +55,7 @@ GOAL: send users to the right site and keep private environments restricted.
 - [ ] 3.2 **Public addresses.** Check DNS, HTTPS, certificate names and renewal for each advertised hostname and redirect alias. DONE WHEN each entry URL reaches the intended secure page without a loop or certificate error and renewal is monitored.
 - [ ] 3.3 **Private environments.** Review staging, previews and retired sites from a signed-out session. DONE WHEN private pages and files require permission, and retired addresses redirect safely or no longer serve content.
 - [ ] 3.4 **DNS changes.** For a DNS move, compare existing and planned records, cache lifetimes and rollback steps. DONE WHEN the owner confirms web, mail, verification and any DNSSEC records are accounted for, with checks during propagation.
+- [ ] 3.5 **Certificate authority records.** Query CAA records for each launch hostname and its parent domain, following aliases. Compare them with the certificate authority that the host and any CDN use for issue and renewal. DONE WHEN each existing CAA set authorises every authority in use, including for wildcards, and for names with no CAA set the owner records whether to publish one.
 
 ## Task 4 of 15: Email delivery
 
@@ -62,7 +63,7 @@ START: if the service sends email.
 
 GOAL: deliver expected messages and respect recipient preferences.
 
-- [ ] 4.1 **Sender authentication.** Check each sender against mailbox rules for SPF, DKIM, DMARC, DNS and TLS. DONE WHEN redacted headers and provider records show the required authentication, alignment, DNS and transport checks pass.
+- [ ] 4.1 **Sender authentication.** Check each sender against mailbox provider rules for SPF, DKIM, DMARC, DNS and TLS. DONE WHEN redacted headers and provider records show the required authentication, alignment, DNS and transport checks pass.
 - [ ] 4.2 **Inbox checks.** Review owner-controlled test inboxes at common recipient providers for each important template. DONE WHEN messages arrive within their useful lifetime, display on mobile and open the intended trusted links.
 - [ ] 4.3 **Production access.** Have the owner check verified senders, sandbox restrictions and sustained and burst limits. DONE WHEN provider evidence shows permission to send to intended recipients at the forecast rate and volume.
 - [ ] 4.4 **Replies.** Check the reply path or an explicit alternative for unattended addresses. DONE WHEN a controlled test reaches the monitored support queue with enough context to respond.
