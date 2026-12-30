@@ -139,6 +139,10 @@ GOAL: make the required evidence visible and enforce the review policy.
 - [ ] 10.4 **Review description.** Explain user impact, test evidence, migration steps and recovery instructions where relevant. DONE WHEN a reviewer can reproduce verification and identify how to respond if the change fails.
 - [ ] 10.5 **CI permissions.** Inspect token permissions, runner isolation, logs and artefact access for trusted and untrusted jobs. DONE WHEN untrusted changes receive no deployment credentials or write privileges and captured output contains no secrets.
 - [ ] 10.6 **Build inputs.** Review third-party workflow steps, dependency locks, build images and their update process. DONE WHEN sensitive jobs use approved, verifiable versions and input changes are reviewed before execution.
+- [ ] 10.7 **Merge result.** Check whether required checks run against the change combined with the current shared branch, through an up-to-date requirement or a merge queue. DONE WHEN the settings report shows one of these is enforced for the shared branch, or the owner's decision to accept checks from an outdated branch is recorded.
+- [ ] 10.8 **Untrusted text in workflows.** Search CI workflow scripts for pull request titles, branch names, issue text, commit messages and other user-controlled values inserted directly into inline commands. Pass them through an environment variable or an action input instead. DONE WHEN the search finds no direct insertion and a test value containing shell syntax is handled as plain text in an isolated run.
+- [ ] 10.9 **Broken shared branch.** Review how the team responds when the shared branch fails its build or tests. DONE WHEN a written rule names who acts and the time limit for a fix or revert, and recent run history shows failures on the shared branch were resolved within that limit.
+- [ ] 10.10 **Fresh approval.** Check what happens to an approval when new commits are pushed after review. DONE WHEN the settings report or a rehearsal on a test repository shows a change pushed after approval cannot merge until a reviewer other than the person who pushed it approves the latest push.
 
 ## Task 11 of 17: Agent-authored changes
 
@@ -166,6 +170,7 @@ GOAL: keep active versions compatible and preserve accepted writes.
 - [ ] 12.4 **Recovery point.** Review current recovery evidence before any destructive step. DONE WHEN a protected recovery point meets the agreed loss limit and a comparable restore has passed.
 - [ ] 12.5 **Recovery method.** Classify reversible and irreversible steps and rehearse rollback, repair or restore as appropriate. DONE WHEN the tested procedure reaches a consistent state and accounts for writes accepted after the recovery point.
 - [ ] 12.6 **Interrupted migrations.** Stop a long-running test backfill safely and resume it while records change. DONE WHEN the resumed job finishes without duplicating work or overwriting newer data, and reconciliation finds no missed records.
+- [ ] 12.7 **Applied migrations.** Compare each environment's recorded migration history and schema with the migrations in version control, using owner-supplied reports for production. DONE WHEN every environment's applied list matches the repository for its release and a schema comparison shows no change made outside a migration, or each difference has an owner and a fix.
 
 ## Task 13 of 17: Feature flags
 
@@ -192,6 +197,9 @@ GOAL: deploy a known build with evidence that it remains healthy.
 - [ ] 14.6 **Release coverage.** Check the rollout schedule against support and recovery availability. DONE WHEN a responsible operator can monitor each stage, respond and hand over without a gap.
 - [ ] 14.7 **Build provenance.** Trace the candidate to its reviewed revision, trusted build job and verified output. DONE WHEN the deployment gate rejects a mismatched artefact or unapproved source in a safe test.
 - [ ] 14.8 **Deployment permissions.** Inspect production approvals, allowed sources and handling of competing releases. DONE WHEN only authorised revisions and operators can deploy, and overlapping runs cannot overwrite a newer release unexpectedly.
+- [ ] 14.9 **Configuration changes.** Trace how a change to environment settings, flag defaults or infrastructure configuration reaches production without a code release. DONE WHEN a rehearsal shows the change is versioned, reviewed, validated before use and reversible, and an invalid test value is rejected before it reaches users.
+- [ ] 14.10 **Urgent fixes.** Trace the path an emergency fix takes to production and record which steps the owner allows to be shortened. DONE WHEN a rehearsal shows the fix is built from reviewed source, passes the required checks that remain, deploys through the normal mechanism and is also present on the main branch for the next release.
+- [ ] 14.11 **Deployment credentials.** List the credentials the pipeline uses to reach deployment targets and mark which are stored long-lived secrets. Prefer short-lived credentials issued to the deploying workflow and limited to its branch or environment. DONE WHEN each deployment credential is short-lived, or has a recorded owner decision, scope and rotation date, and a job from an unapproved branch cannot obtain one in a safe test.
 
 ## Task 15 of 17: Stopping a release
 
@@ -220,3 +228,4 @@ GOAL: keep tests timely, relevant and trusted.
 
 - [ ] 17.1 **Health trends.** Compare run time, intermittent failures, skipped tests and escaped defects over defined periods. DONE WHEN the report shows dated counts or rates with denominators where relevant and assigns action on regressions.
 - [ ] 17.2 **Retired cases.** Identify duplicate or obsolete checks and confirm the behaviour they protect before changing them. DONE WHEN any removal has review evidence, required behaviour remains covered and routine runs stay within budget.
+- [ ] 17.3 **Delivery measures.** Calculate change lead time, deployment frequency, change fail rate, failed deployment recovery time and deployment rework rate from release records over a stated period. DONE WHEN the report gives each figure with its data source and period, or names the missing data, and the owner has chosen what to improve next.
