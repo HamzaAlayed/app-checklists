@@ -5,6 +5,7 @@ Checklists for websites and web apps, written so that a coding agent such as Cla
 | Checklist | What it covers | Size |
 | --- | --- | --- |
 | [UI/UX](checklists/ui-ux.md) | The main path, sign-in, forms, empty and error screens, menus, reading, accessibility, speed, checkout, privacy, Arabic and other languages | 105 items in 14 tasks |
+| [Security](checklists/security.md) | Who may do what, accounts, sessions, uploads, webhooks, payments, limits, headers, secrets, server and backups, packages, AI tools, logs, the owner's own accounts | 102 items in 16 tasks |
 
 More will be added.
 
@@ -21,7 +22,7 @@ No project needs every item. Skip what doesn't fit.
 
 - Each item names the place, the change, and a "DONE WHEN" test that shows whether it is finished.
 - `checklists/` holds the files to hand to the agent.
-- `sources/` holds the reason and the source of each item, with the same numbers. For UI/UX, see [sources/ui-ux.md](sources/ui-ux.md).
+- `sources/` holds the reason and the source of each item, with the same numbers. See [UI/UX](sources/ui-ux.md) and [security](sources/security.md).
 
 ## Licence
 
