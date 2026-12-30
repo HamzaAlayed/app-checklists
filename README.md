@@ -2,7 +2,7 @@
 
 Choose one checklist for the part of your website or web app you want to review. Each file works on its own, whether you run the review yourself or use a coding agent such as Claude Code or Codex.
 
-**17 checklists** · **202 tasks** · **1,206 items**
+**17 checklists** · **202 tasks** · **1,213 items**
 
 ## Choose a starting point
 
@@ -22,8 +22,8 @@ Items include task 1, which sets up the audit. The audit rows column counts the 
 | [AI agents](checklists/ai-agents.md) | Constrain agent permissions, actions, spending and delegation | 17 | 90 | 85 | [Reasons and sources](sources/ai-agents.md) |
 | [Launch](checklists/launch.md) | Decide whether to release, pause or roll back | 15 | 76 | 71 | [Reasons and sources](sources/launch.md) |
 | [Tests and releases](checklists/tests-releases.md) | Test a change and verify the exact build that ships | 17 | 92 | 88 | [Reasons and sources](sources/tests-releases.md) |
-| [Analytics and growth](checklists/analytics-growth.md) | Verify event data, retention metrics and experiments | 15 | 84 | 79 | [Reasons and sources](sources/analytics-growth.md) |
-| [Payments and subscriptions](checklists/payments.md) | Follow orders, renewals, refunds and settlement | 15 | 88 | 83 | [Reasons and sources](sources/payments.md) |
+| [Analytics and growth](checklists/analytics-growth.md) | Verify event data, retention metrics and experiments | 15 | 88 | 83 | [Reasons and sources](sources/analytics-growth.md) |
+| [Payments and subscriptions](checklists/payments.md) | Follow orders, renewals, refunds and settlement | 15 | 91 | 86 | [Reasons and sources](sources/payments.md) |
 | [Privacy and legal pages](checklists/privacy-legal.md) | Map personal data, user rights and obligations by market | 16 | 96 | 90 | [Reasons and sources](sources/privacy-legal.md) |
 | [Accessibility](checklists/accessibility.md) | Evaluate complete web journeys against WCAG 2.2 A and AA | 8 | 61 | 58 | [Reasons and sources](sources/accessibility.md) |
 | [HTTP APIs](checklists/api.md) | Review HTTP contracts, compatibility and safe retries | 7 | 34 | 31 | [Reasons and sources](sources/api.md) |
