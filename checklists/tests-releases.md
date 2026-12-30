@@ -105,6 +105,7 @@ GOAL: check supported journeys as a user would experience them.
 - [ ] 7.4 **Failure evidence.** Inspect what CI retains after a controlled failure. DONE WHEN authorised reviewers can see the failing step and relevant redacted trace or screenshot within the retention window.
 - [ ] 7.5 **Visual changes.** Compare stable screens in a controlled rendering environment where layout matters. DONE WHEN a reviewer inspects each meaningful difference before approving baseline changes.
 - [ ] 7.6 **Accessibility regressions.** Combine available automated checks with keyboard and screen reader runs of affected journeys. DONE WHEN controls, errors and completion are reachable and announced as expected, with findings checked against the project's target.
+- [ ] 7.7 **Blocked scripts.** Run the main path with third-party scripts blocked, with one of the app's own scripts failing to load, and in a content-blocking profile and an in-app browser where those are supported. DONE WHEN each run either completes the path or shows a clear message with a next step, and no control is left unresponsive without explanation.
 
 ## Task 8 of 17: Test data and services
 
@@ -200,6 +201,7 @@ GOAL: deploy a known build with evidence that it remains healthy.
 - [ ] 14.9 **Configuration changes.** Trace how a change to environment settings, flag defaults or infrastructure configuration reaches production without a code release. DONE WHEN a rehearsal shows the change is versioned, reviewed, validated before use and reversible, and an invalid test value is rejected before it reaches users.
 - [ ] 14.10 **Urgent fixes.** Trace the path an emergency fix takes to production and record which steps the owner allows to be shortened. DONE WHEN a rehearsal shows the fix is built from reviewed source, passes the required checks that remain, deploys through the normal mechanism and is also present on the main branch for the next release.
 - [ ] 14.11 **Deployment credentials.** List the credentials the pipeline uses to reach deployment targets and mark which are stored long-lived secrets. Prefer short-lived credentials issued to the deploying workflow and limited to its branch or environment. DONE WHEN each deployment credential is short-lived, or has a recorded owner decision, scope and rotation date, and a job from an unapproved branch cannot obtain one in a safe test.
+- [ ] 14.12 **Queued work across versions.** Rehearse a deployment while jobs, scheduled tasks and messages created by the previous version are still waiting, and while old and new workers run side by side. DONE WHEN each old job completes under the new code or lands in the retry or review path without data loss, and a job queued by the new version does not fail on an old worker.
 
 ## Task 15 of 17: Stopping a release
 

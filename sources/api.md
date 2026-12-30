@@ -42,6 +42,8 @@ Find the same item number in the [HTTP APIs checklist](../checklists/api.md). HT
 - **5.4 Job lifecycle.** An acceptance response only confirms that the service received the work. [Azure, asynchronous requests](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)
 - **5.5 Polling and callbacks.** A network can reorder or redeliver completion messages. [Azure, asynchronous requests](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [Stripe, webhook delivery](https://docs.stripe.com/webhooks)
 - **5.6 Outbound webhooks.** A receiver can only reject forged or replayed messages if the sender signs the identifier and timestamp as well as the body. [Standard Webhooks, specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) · [Stripe, webhook delivery](https://docs.stripe.com/webhooks)
+- **5.7 Failing receivers and secret rotation.** The Standard Webhooks specification recommends disabling an endpoint that fails over a long period and notifying its owner by another channel. Its signature header is a list so that a secret can be rotated without downtime. [Standard Webhooks, specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) · [Stripe, webhook delivery](https://docs.stripe.com/webhooks)
+- **5.8 Delivery log and resend.** Without visibility into failed deliveries a receiver cannot debug an outage, and manual replay lets it recover missed messages afterwards. [Standard Webhooks, specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) · [Stripe, webhook delivery](https://docs.stripe.com/webhooks)
 
 ## 6. Errors and recovery
 

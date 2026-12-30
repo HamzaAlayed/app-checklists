@@ -53,6 +53,8 @@ GOAL: detect user-visible failures and locate the affected component.
 - [ ] 3.4 **Event correlation.** Trace a synthetic action across logs, traces and jobs using safe identifiers and comparable timestamps. DONE WHEN the responder can reconstruct the sequence, version, timing and failed step without private payloads.
 - [ ] 3.5 **Diagnostic data.** Inspect collection, redaction, access, retention and storage limits for operational data. DONE WHEN test markers for sensitive fields are absent, unauthorised access is denied and expired test data is removed as intended.
 - [ ] 3.6 **Monitoring failures.** Simulate a missing data feed and an unavailable notification route. DONE WHEN an independent check reports the blind spot through a working test channel and recovery is visible.
+- [ ] 3.7 **Log fields.** Compare log entries from every service and job for the same field names, severity levels and timestamp format. Include the release and request identifier fields. DONE WHEN one query, with no per-service field mapping, returns a synthetic action's entries from each service it crossed, and one severity filter returns a seeded error from each service.
+- [ ] 3.8 **Readable browser errors.** Give the error tool the source maps for each production browser build, matched to that build. Trigger a controlled error in the minified build. DONE WHEN the report shows the original file, function and line, an error from the previous build still resolves against its own maps, and the public site serves map files only where the owner has chosen to publish source.
 
 ## Task 4 of 12: Alerts and coverage
 
@@ -100,6 +102,7 @@ GOAL: address predictable failures before they interrupt service.
 - [ ] 7.2 **Overload controls.** Rehearse a bounded demand spike and the response when scaling reaches its limit. DONE WHEN essential work meets the agreed degraded-service target, rejected requests are clear and normal operation resumes afterward.
 - [ ] 7.3 **Expiration and renewal.** List domains, certificates, signing credentials and other expiring dependencies. DONE WHEN each has an owner, renewal evidence, a warning for failures and a rehearsed replacement path.
 - [ ] 7.4 **Maintenance.** Take one component out of service in a representative test setup. DONE WHEN active work drains or resumes safely and the expected service level or agreed maintenance window is respected.
+- [ ] 7.5 **Long-lived connections.** For WebSocket, event-stream and similar connections, detect dead peers with a heartbeat. Make clients reconnect with growing, capped delays and a random offset. DONE WHEN a silently lost test connection is closed within the recorded heartbeat window, and after a server restart with many test clients the reconnects spread across the backoff window without exceeding the recorded connection limit.
 
 ## Task 8 of 12: Recoverable data
 

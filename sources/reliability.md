@@ -24,6 +24,8 @@ Each number matches the [reliability and incident response checklist](../checkli
 - **3.4 Event correlation.** A trace identifier can link related work across services. Smaller systems may need only structured logs. [OpenTelemetry on tracing](https://opentelemetry.io/docs/concepts/signals/traces/) · [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 - **3.5 Diagnostic data.** Logs may contain confidential data and can consume resources needed by the application. [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 - **3.6 Monitoring failures.** Monitoring components can fail along with the application or independently of it. [Prometheus alerting practices](https://prometheus.io/docs/practices/alerting/)
+- **3.7 Log fields.** Consistent logging lets one system consume, correlate and analyse events from every application. A structured log has stable field names, types and meanings. [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) · [OpenTelemetry on logs](https://opentelemetry.io/docs/concepts/signals/logs/)
+- **3.8 Readable browser errors.** Compressed code is harder to debug, and an error tool needs the build's source maps to show a readable stack trace. [Sentry on source maps](https://docs.sentry.io/platforms/javascript/sourcemaps/) · [web.dev on source maps](https://web.dev/articles/source-maps)
 
 ## 4. Alerts and coverage
 
@@ -55,6 +57,7 @@ Each number matches the [reliability and incident response checklist](../checkli
 - **7.2 Overload controls.** At maximum capacity, dropping nonessential work can protect higher-priority requests. [Google SRE on overload](https://sre.google/sre-book/handling-overload/) · [AWS on emergency controls](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp07.html)
 - **7.3 Expiration and renewal.** Automated renewal needs monitoring. Different credentials have different rotation and recovery procedures. [Let’s Encrypt integration guide](https://letsencrypt.org/docs/integration-guide/) · [ICANN on domain renewal](https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en) · [OWASP secrets management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
 - **7.4 Maintenance.** Graceful shutdown lets work finish during maintenance. The mechanism depends on the hosting platform. [Kubernetes on draining connections](https://kubernetes.io/docs/tutorials/services/pods-and-endpoint-termination-flow/)
+- **7.5 Long-lived connections.** Retries are ineffective when all clients retry at the same time, and a random delay spreads them out. A WebSocket ping must be answered with a pong, which lets one side check that the other is still connected. [AWS, timeouts, retries and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [MDN on WebSocket pings and pongs](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers)
 
 ## 8. Recoverable data
 

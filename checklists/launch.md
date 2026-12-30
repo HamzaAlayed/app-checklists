@@ -56,6 +56,7 @@ GOAL: send users to the right site and keep private environments restricted.
 - [ ] 3.3 **Private environments.** Review staging, previews and retired sites from a signed-out session. DONE WHEN private pages and files require permission, and retired addresses redirect safely or no longer serve content.
 - [ ] 3.4 **DNS changes.** For a DNS move, compare existing and planned records, cache lifetimes and rollback steps. DONE WHEN the owner confirms web, mail, verification and any DNSSEC records are accounted for, with checks during propagation.
 - [ ] 3.5 **Certificate authority records.** Query CAA records for each launch hostname and its parent domain, following aliases. Compare them with the certificate authority that the host and any CDN use for issue and renewal. DONE WHEN each existing CAA set authorises every authority in use, including for wildcards, and for names with no CAA set the owner records whether to publish one.
+- [ ] 3.6 **DNS resilience.** Query the name servers and cache lifetimes for each launch domain. Check that the name servers do not all depend on one network or site, and that each lifetime suits how fast that record may need to change. DONE WHEN every listed name server answers authoritatively with matching records, provider or owner evidence shows the servers are on separate networks and sites, and the cache lifetime of each launch record has a recorded reason.
 
 ## Task 4 of 15: Email delivery
 

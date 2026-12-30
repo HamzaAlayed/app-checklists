@@ -2,7 +2,7 @@
 
 Choose one checklist for the part of your website or web app you want to review. Each file works on its own, whether you run the review yourself or use a coding agent such as Claude Code or Codex.
 
-**23 checklists** · **243 tasks** · **1,437 items**
+**23 checklists** · **243 tasks** · **1,462 items**
 
 ## Choose a starting point
 
@@ -18,23 +18,23 @@ Items include task 1, which sets up the audit. The audit rows column counts the 
 
 | Checklist | What to review | Tasks | Items | Audit rows | Background |
 | --- | --- | ---: | ---: | ---: | --- |
-| [UI/UX](checklists/ui-ux.md) | Follow sign-up, purchase and recovery on phones and desktops | 14 | 114 | 109 | [Reasons and sources](sources/ui-ux.md) |
-| [Security](checklists/security.md) | Protect accounts, access, files, secrets and infrastructure | 16 | 123 | 118 | [Reasons and sources](sources/security.md) |
+| [UI/UX](checklists/ui-ux.md) | Follow sign-up, purchase and recovery on phones and desktops | 14 | 117 | 112 | [Reasons and sources](sources/ui-ux.md) |
+| [Security](checklists/security.md) | Protect accounts, access, files, secrets and infrastructure | 16 | 133 | 128 | [Reasons and sources](sources/security.md) |
 | [Performance](checklists/performance.md) | Find delays and measure how a change affects a user journey | 14 | 95 | 88 | [Reasons and sources](sources/performance.md) |
-| [SEO and AI answers](checklists/seo.md) | Check which public pages people and search services can find | 15 | 93 | 88 | [Reasons and sources](sources/seo.md) |
+| [SEO and AI answers](checklists/seo.md) | Check which public pages people and search services can find | 15 | 95 | 90 | [Reasons and sources](sources/seo.md) |
 | [AI agents](checklists/ai-agents.md) | Constrain agent permissions, actions, spending and delegation | 17 | 96 | 91 | [Reasons and sources](sources/ai-agents.md) |
-| [Launch](checklists/launch.md) | Decide whether to release, pause or roll back | 15 | 76 | 71 | [Reasons and sources](sources/launch.md) |
-| [Tests and releases](checklists/tests-releases.md) | Test a change and verify the exact build that ships | 17 | 92 | 88 | [Reasons and sources](sources/tests-releases.md) |
+| [Launch](checklists/launch.md) | Decide whether to release, pause or roll back | 15 | 77 | 72 | [Reasons and sources](sources/launch.md) |
+| [Tests and releases](checklists/tests-releases.md) | Test a change and verify the exact build that ships | 17 | 94 | 90 | [Reasons and sources](sources/tests-releases.md) |
 | [Analytics and growth](checklists/analytics-growth.md) | Verify event data, retention metrics and experiments | 15 | 88 | 83 | [Reasons and sources](sources/analytics-growth.md) |
 | [Payments and subscriptions](checklists/payments.md) | Follow orders, renewals, refunds and settlement | 15 | 91 | 86 | [Reasons and sources](sources/payments.md) |
 | [Privacy and legal pages](checklists/privacy-legal.md) | Map personal data, user rights and obligations by market | 16 | 101 | 95 | [Reasons and sources](sources/privacy-legal.md) |
 | [Accessibility](checklists/accessibility.md) | Evaluate complete web journeys against WCAG 2.2 A and AA | 8 | 63 | 60 | [Reasons and sources](sources/accessibility.md) |
-| [HTTP APIs](checklists/api.md) | Review HTTP contracts, compatibility and safe retries | 7 | 34 | 31 | [Reasons and sources](sources/api.md) |
+| [HTTP APIs](checklists/api.md) | Review HTTP contracts, compatibility and safe retries | 7 | 36 | 33 | [Reasons and sources](sources/api.md) |
 | [Data integrity and migrations](checklists/data-integrity.md) | Protect data through concurrent writes, imports and migrations | 6 | 32 | 29 | [Reasons and sources](sources/data-integrity.md) |
-| [Reliability and incident response](checklists/reliability.md) | Detect outages, recover service and learn from incidents | 12 | 57 | 53 | [Reasons and sources](sources/reliability.md) |
+| [Reliability and incident response](checklists/reliability.md) | Detect outages, recover service and learn from incidents | 12 | 60 | 56 | [Reasons and sources](sources/reliability.md) |
 | [Email delivery](checklists/email.md) | Check sender identity, delivery, bounces and unsubscribes | 5 | 25 | 22 | [Reasons and sources](sources/email.md) |
 | [Internationalisation and localisation](checklists/internationalisation.md) | Support multiple languages, scripts and regions | 5 | 30 | 27 | [Reasons and sources](sources/internationalisation.md) |
-| [Cost and resource use](checklists/cost-resources.md) | Track spending and limit waste across services | 5 | 22 | 19 | [Reasons and sources](sources/cost-resources.md) |
+| [Cost and resource use](checklists/cost-resources.md) | Track spending and limit waste across services | 5 | 24 | 21 | [Reasons and sources](sources/cost-resources.md) |
 | [User content and moderation](checklists/user-content.md) | Check posting, safety tools, moderation and reporting duties | 7 | 32 | 28 | [Reasons and sources](sources/user-content.md) |
 | [Installable and offline web apps](checklists/pwa-offline.md) | Check install, service worker updates, cached data and offline use | 6 | 33 | 29 | [Reasons and sources](sources/pwa-offline.md) |
 | [Notifications by SMS, push and in-app](checklists/notifications.md) | Check texts, push and in-app notices from trigger to delivery | 6 | 29 | 26 | [Reasons and sources](sources/notifications.md) |

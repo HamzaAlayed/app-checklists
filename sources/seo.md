@@ -72,6 +72,8 @@ The audit format, evidence requirements and approval steps are project choices. 
 - **7.6 Accountability.** Google encourages clear authorship where appropriate. Contact and correction paths are project trust checks. [Google helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
 - **7.7 Machine-only content.** Google Search needs no special AI file or schema. Other consumers may use such files, so review their actual purpose. [Google AI optimisation guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
 - **7.8 Redirects and Back.** Google's spam policies cover sneaky redirects that send some visitors to different content, and back button hijacking, which third-party scripts can cause. [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- **7.9 Page owners.** A review date set when a page is updated lets an editor find the pages that are overdue for review. [GOV.UK, manage existing content](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/manage-existing-govuk-content/)
+- **7.10 Publishing controls.** On GOV.UK an author previews a draft and sends it to a second editor, who decides whether to publish it. Scheduling and restoring versions are project checks. [GOV.UK, send content for review](https://guidance.publishing.service.gov.uk/publish-update-retire-content/standard-content-types/send-standard-review/)
 
 ## 8. Pages generated at scale
 

@@ -60,6 +60,7 @@ Each number matches the [tests and releases checklist](../checklists/tests-relea
 - **7.4 Failure evidence.** A trace may contain network payloads and page contents. Restrict access and minimise capture. [Playwright Trace Viewer](https://playwright.dev/docs/trace-viewer) · [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 - **7.5 Visual changes.** Operating system, browser and fonts can affect images. Compare equivalent environments. [Playwright on visual comparisons](https://playwright.dev/docs/test-snapshots)
 - **7.6 Accessibility regressions.** Automated scans detect only some accessibility failures. [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing) · [W3C accessibility checks](https://www.w3.org/WAI/test-evaluate/preliminary/)
+- **7.7 Blocked scripts.** Scripts can fail to load or run because of network errors, browser extensions such as ad blockers or a supplier's downtime. A test can abort chosen requests to simulate this. [GOV.UK, progressive enhancement](https://www.gov.uk/service-manual/technology/using-progressive-enhancement) · [Playwright network controls](https://playwright.dev/docs/network)
 
 ## 8. Test data and services
 
@@ -127,6 +128,7 @@ Each number matches the [tests and releases checklist](../checklists/tests-relea
 - **14.9 Configuration changes.** Configuration often ships faster and with less testing than code, and Google reports configuration changes as the leading cause of its major outages. [Google, larger testing](https://abseil.io/resources/swe-book/html/ch14.html) · [DORA, version control](https://dora.dev/capabilities/version-control/)
 - **14.10 Urgent fixes.** An emergency path that skips review or tests can cause a second failure, and a fix applied only to the release can be lost in the next one. [Microsoft, safe deployment practices](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments) · [Google SRE, release engineering](https://sre.google/sre-book/release-engineering/)
 - **14.11 Deployment credentials.** A stored long-lived cloud secret can be copied and reused outside the pipeline, while OpenID Connect lets a workflow authenticate to the provider without one. [GitHub, secure use of Actions](https://docs.github.com/en/actions/reference/security/secure-use)
+- **14.12 Queued work across versions.** During an update a job can be queued by one version and run by another, and a job with new arguments fails on an older worker. [GitLab, Sidekiq compatibility across updates](https://docs.gitlab.com/development/sidekiq/compatibility_across_updates/)
 
 ## 15. Stopping a release
 

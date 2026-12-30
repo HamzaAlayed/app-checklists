@@ -109,6 +109,7 @@ GOAL: no screen is ever blank, stuck or a dead end.
 - [ ] 6.7 **Connection lost.** Explain a lost connection and retain safe unsent answers in the current form. DONE WHEN an offline submission shows no false success and reconnecting lets the user finish once.
 - [ ] 6.8 **Not found and no access.** Offer a localised way back for missing pages and denied access. Follow the app's disclosure rules. DONE WHEN both states offer a permitted next step without revealing private records.
 - [ ] 6.9 **Partial success.** For multi-item actions distinguish successes, failures and unknown outcomes. DONE WHEN a mixed result shows the affected items and a safe retry leaves completed items alone.
+- [ ] 6.10 **Live updates after a gap.** Where a screen updates itself, show that it may be out of date while its connection is down, then fetch the missed changes on reconnect. DONE WHEN a change made during a simulated disconnection appears once after reconnecting without a manual reload, and while disconnected the view says it is not live and when it last updated.
 
 ## Task 7 of 14: Finding your way
 
@@ -124,6 +125,7 @@ GOAL: people know where they are and find what they want.
 - [ ] 7.6 **Tables and long lists.** Label table headers, expose sort direction, and offer paging or “Show more” for long lists. Make the scope of bulk actions explicit. DONE WHEN keyboard tests with zero, one and many rows confirm order, selection and the affected count across pages.
 - [ ] 7.7 **Tables on a phone.** Keep page content within the viewport. Where a table needs horizontal scrolling, confine it to the table and keep headers usable. DONE WHEN at 320 CSS px users can reach the last column and its controls without scrolling the whole page sideways.
 - [ ] 7.8 **Help.** Keep repeated help options in a predictable order across pages. DONE WHEN contact or help appears in the same relative position in each comparable layout.
+- [ ] 7.9 **Search quality.** Ask the owner for a redacted sample of recent search terms with result counts. Review the most frequent terms and the most frequent terms with no results. DONE WHEN each reviewed term has a recorded outcome, and each frequent failed term returns a relevant result in the test copy or has an owner decision. If searches are not logged, mark this Unverified and propose a logging plan for approval.
 
 ## Task 8 of 14: Look and reading
 
@@ -140,6 +142,7 @@ GOAL: a calm screen where the eye lands on the right thing first.
 - [ ] 8.7 **Words.** Use familiar words and put the point first. DONE WHEN each instruction on the main path names the action or decision, and repeated actions use the same term.
 - [ ] 8.8 **Real content.** Try very long names, missing pictures, large numbers and no data. DONE WHEN nothing overlaps or is cut off without a way to read it.
 - [ ] 8.9 **Themes.** Where the app has light and dark themes, follow the device setting on first visit and keep any manual choice the user makes. Check the main path in the browser's forced colours mode as well. DONE WHEN switching the device between light and dark changes a fresh session to match, a manual choice survives a reload, and with forced colours on every control, focus indicator and state on the main path is still visible.
+- [ ] 8.10 **Word list.** Keep one list of the names the product uses for its objects, roles and states, with the alternatives to avoid. Compare interface text, help pages and messages with it. DONE WHEN a search of interface strings, help content and message templates finds no avoided alternative, or each remaining use has a recorded reason.
 
 ## Task 9 of 14: Keyboard, screen reader and zoom
 

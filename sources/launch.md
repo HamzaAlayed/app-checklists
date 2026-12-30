@@ -27,6 +27,7 @@ Each number matches the [launch checklist](../checklists/launch.md). The owner s
 - **3.3 Private environments.** Search directives cannot protect confidential material from direct visitors. [Google Search on restricting access](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share)
 - **3.4 DNS changes.** Cached answers can continue pointing to the previous service. Preserve unrelated records during a move. [Route 53 DNS migration](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html)
 - **3.5 Certificate authority records.** An authority must refuse to issue when an existing CAA record set does not authorise it, so a leftover record can block the first certificate or a renewal on a new host. [RFC 8659](https://www.rfc-editor.org/rfc/rfc8659.html) · [Let’s Encrypt on CAA](https://letsencrypt.org/docs/caa/)
+- **3.6 DNS resilience.** Name servers in dispersed places on different networks are unlikely to be disabled by a single failure. A cache lifetime trades speed of change against caching and reliability, and no single value is correct. [RFC 2182](https://www.rfc-editor.org/rfc/rfc2182.html) · [Route 53 DNS best practices](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html)
 
 ## 4. Email delivery
 

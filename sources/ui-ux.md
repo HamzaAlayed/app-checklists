@@ -68,6 +68,7 @@ Find a number from the [UI/UX checklist](../checklists/ui-ux.md) to see why the 
 - **6.7 Connection lost.** Unclear submission status invites duplicate work and lost input. [AWS, timeouts and retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [W3C, multi-page forms](https://www.w3.org/WAI/tutorials/forms/multi-page/)
 - **6.8 Not found and no access.** Even an error page can disclose the existence or name of a private resource. [OWASP, authorisation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 - **6.9 Partial success.** A single success banner can hide records that still need attention. [WCAG 4.1.3, status messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) · [AWS, timeouts and retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- **6.10 Live updates after a gap.** When a browser event stream reconnects, it reports the last event ID it received to the server. How the app resends missed changes and shows that a view is out of date are project choices. [WHATWG HTML, server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html)
 
 ## 7. Finding your way
 
@@ -79,6 +80,7 @@ Find a number from the [UI/UX checklist](../checklists/ui-ux.md) to see why the 
 - **7.6 Tables and long lists.** “Select all” can mean a page or the entire result. An explicit count prevents costly mistakes. [Carbon, data tables](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines)
 - **7.7 Tables on a phone.** Two-dimensional data can need its own scrolling area while surrounding instructions still fit the page. [WCAG 1.4.10, reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - **7.8 Help.** A familiar location helps people find support when they are already stuck. [WCAG 3.2.6, consistent help](https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html)
+- **7.9 Search quality.** Frequent search terms with no results often point to misspellings or to wanted information that the search engine cannot find. [Nielsen Norman Group, search-log analysis](https://www.nngroup.com/articles/search-log-analysis/)
 
 ## 8. Look and reading
 
@@ -91,6 +93,7 @@ Find a number from the [UI/UX checklist](../checklists/ui-ux.md) to see why the 
 - **8.7 Words.** Switching terms can make a familiar task appear to be a new one. [Nielsen Norman Group, ten usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
 - **8.8 Real content.** Samples chosen for a mock-up rarely expose overflow or missing content. [GOV.UK, layout](https://design-system.service.gov.uk/styles/layout/) · [WCAG 1.4.10, reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
 - **8.9 Themes.** People set a colour preference once on the device and expect each app to honour it. [web.dev, prefers-color-scheme](https://web.dev/articles/prefers-color-scheme) · [MDN, forced colours](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors)
+- **8.10 Word list.** People should not have to wonder whether different words mean the same thing. [Nielsen Norman Group, ten usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)
 
 ## 9. Keyboard, screen reader and zoom
 
