@@ -2,7 +2,7 @@
 
 Choose one checklist for the part of your website or web app you want to review. Each file works on its own, whether you run the review yourself or use a coding agent such as Claude Code or Codex.
 
-**19 checklists** · **215 tasks** · **1,297 items**
+**20 checklists** · **221 tasks** · **1,326 items**
 
 ## Choose a starting point
 
@@ -34,6 +34,7 @@ Items include task 1, which sets up the audit. The audit rows column counts the 
 | [Cost and resource use](checklists/cost-resources.md) | Track spending and limit waste across services | 5 | 22 | 19 | [Reasons and sources](sources/cost-resources.md) |
 | [User content and moderation](checklists/user-content.md) | Check posting, safety tools, moderation and reporting duties | 7 | 32 | 28 | [Reasons and sources](sources/user-content.md) |
 | [Installable and offline web apps](checklists/pwa-offline.md) | Check install, service worker updates, cached data and offline use | 6 | 33 | 29 | [Reasons and sources](sources/pwa-offline.md) |
+| [Notifications by SMS, push and in-app](checklists/notifications.md) | Check texts, push and in-app notices from trigger to delivery | 6 | 29 | 26 | [Reasons and sources](sources/notifications.md) |
 
 ## Start with an audit
 
