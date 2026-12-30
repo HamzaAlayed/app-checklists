@@ -2,7 +2,7 @@
 
 Choose one checklist for the part of your website or web app you want to review. Each file works on its own, whether you run the review yourself or use a coding agent such as Claude Code or Codex.
 
-**17 checklists** · **202 tasks** · **1,150 items**
+**17 checklists** · **202 tasks** · **1,159 items**
 
 ## Choose a starting point
 
@@ -17,7 +17,7 @@ Items include task 1, which sets up the audit. The audit rows column counts the 
 | --- | --- | ---: | ---: | ---: | --- |
 | [UI/UX](checklists/ui-ux.md) | Follow sign-up, purchase and recovery on phones and desktops | 14 | 110 | 105 | [Reasons and sources](sources/ui-ux.md) |
 | [Security](checklists/security.md) | Protect accounts, access, files, secrets and infrastructure | 16 | 114 | 109 | [Reasons and sources](sources/security.md) |
-| [Performance](checklists/performance.md) | Find delays and measure how a change affects a user journey | 14 | 86 | 79 | [Reasons and sources](sources/performance.md) |
+| [Performance](checklists/performance.md) | Find delays and measure how a change affects a user journey | 14 | 95 | 88 | [Reasons and sources](sources/performance.md) |
 | [SEO and AI answers](checklists/seo.md) | Check which public pages people and search services can find | 15 | 83 | 78 | [Reasons and sources](sources/seo.md) |
 | [AI agents](checklists/ai-agents.md) | Constrain agent permissions, actions, spending and delegation | 17 | 90 | 85 | [Reasons and sources](sources/ai-agents.md) |
 | [Launch](checklists/launch.md) | Decide whether to release, pause or roll back | 15 | 75 | 70 | [Reasons and sources](sources/launch.md) |
