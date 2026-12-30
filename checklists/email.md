@@ -34,11 +34,13 @@ START: for every sending service.
 
 GOAL: confirm that recipients can attribute mail to the intended sender.
 
-- [ ] 2.1 **Provider scope.** Record current provider rules, domain-level volume and message categories. Include subdomains when evaluating Gmail's bulk rules. DONE WHEN a dated decision identifies applicable sender requirements and unknown volumes stay Unverified.
+- [ ] 2.1 **Provider scope.** Record current provider rules, domain-level volume and message categories. Include subdomains when evaluating Gmail's bulk rules, and treat a domain that has ever reached the bulk level as a bulk sender. DONE WHEN a dated decision identifies applicable sender requirements and unknown volumes stay Unverified.
 - [ ] 2.2 **Authentication.** Review redacted authentication results per sender. For personal Gmail, check SPF or DKIM for all senders, and SPF, DKIM and DMARC for bulk senders. DONE WHEN the relevant mechanisms pass on representative messages and direct bulk mail aligns its From domain with authenticated SPF or DKIM.
 - [ ] 2.3 **Infrastructure.** Review provider-managed or self-hosted sending IPs, forward and reverse DNS, TLS and reputation evidence as applicable. DONE WHEN owner evidence covers each active route and any shared-IP responsibility is explicit.
 - [ ] 2.4 **Header identity.** Set a recognisable sender and subject, a monitored reply route or clear alternative and a unique message identifier for each distinct message. DONE WHEN captured raw messages parse correctly and reply behaviour reaches the intended test inbox.
 - [ ] 2.5 **Recipient isolation.** Resolve authorised recipients at send time, including queued and group messages. DONE WHEN one test user never sees another user's address or personalised content and a changed destination is handled by policy.
+- [ ] 2.6 **DMARC policy and reports.** Check that each sending domain publishes one valid DMARC record with a policy and an aggregate report address that someone reads. Record the owner's decision on moving the policy from none towards quarantine or reject. DONE WHEN owner evidence or a DNS lookup shows one valid record per domain, a named owner has reviewed a recent aggregate report and the enforcement decision is dated.
+- [ ] 2.7 **DKIM keys.** Check the length of every active DKIM signing key. DONE WHEN each selector in use has a key of at least 1024 bits and the owner has recorded a decision on moving any key shorter than 2048 bits.
 
 ## Task 3 of 5: Purpose and choice
 
@@ -49,7 +51,7 @@ GOAL: honour the recipient's current choice across all senders.
 - [ ] 3.1 **Permission.** Check the approved purpose and evidence required for each list before enrolment or import. DONE WHEN a fixture missing required permission cannot enter the send queue and an allowed subscription works.
 - [ ] 3.2 **Visible opt-out.** Provide a clear, accessible body link for applicable subscriptions and identify what it stops. DONE WHEN a synthetic user can opt out without unrelated steps and sees accurate confirmation.
 - [ ] 3.3 **One-click headers.** For applicable traffic including Gmail bulk marketing and subscribed mail, implement RFC 8058 with HTTPS, the required POST header and DKIM coverage of both list headers. DONE WHEN a captured message passes header inspection, the scoped POST works without login and a preview GET leaves the choice unchanged.
-- [ ] 3.4 **Suppression propagation.** Apply preference changes before dispatch and synchronise affected lists and providers within the applicable deadline. DONE WHEN an already queued promotion is suppressed on opt-out, a repeat request is safe and authorised recovery mail remains separate.
+- [ ] 3.4 **Suppression propagation.** Apply preference changes before dispatch and synchronise affected lists and providers within the applicable deadline. Gmail and Yahoo expect unsubscribes to be honoured within two days. DONE WHEN an already queued promotion is suppressed on opt-out, a test opt-out reaches every list and provider copy within the recorded deadline, a repeat request is safe and authorised recovery mail remains separate.
 
 ## Task 4 of 5: Content and private links
 
@@ -73,3 +75,5 @@ GOAL: recognise problems before retrying or resending.
 - [ ] 5.3 **Complaints and bounces.** Route verified provider events into suppression and investigation paths. DONE WHEN a simulated hard bounce or complaint updates the correct scope once and prevents disallowed future delivery.
 - [ ] 5.4 **Observability.** Track queue age, delivery delays, complaints, bounces and critical failures by message class with redacted identifiers. DONE WHEN a simulated failure reaches a test responder and a delayed recovery email can be traced without its contents.
 - [ ] 5.5 **Release rehearsal.** Capture a successful message, a bounce and a complaint. Recheck the audit after sender or template changes. DONE WHEN fixtures pass, unresolved production evidence remains explicit and no test goes to a real inbox.
+- [ ] 5.6 **Spam complaint rate.** Ask the owner for the user-reported spam rate of each sending domain from the mailbox providers' sender tools, such as Gmail Postmaster Tools. Compare it with each provider's limit: for Gmail stay below 0.1% and never reach 0.3%, and for Yahoo stay below 0.3%. DONE WHEN dated owner evidence shows each domain's rate against those limits, a simulated rise warns a test responder before 0.3% and missing evidence stays Unverified.
+- [ ] 5.7 **Volume changes.** Before using a new sender domain, sending address or message format, or sending a much larger campaign, plan a gradual increase with a stop condition. Record the owner's decision on the schedule. DONE WHEN the plan states the starting volume, the steps and the deferral or bounce level that pauses sending, and a simulated run of temporary rejections lowers the send rate instead of retrying at full speed.

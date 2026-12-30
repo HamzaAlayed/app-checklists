@@ -39,7 +39,8 @@ GOAL: let a client integrate using only the published description.
 - [ ] 2.3 **Optional fields.** Define omission, explicit null, zero and empty values separately, particularly for partial updates. DONE WHEN tests confirm missing values stay unchanged where promised and explicit removal is deliberate.
 - [ ] 2.4 **Types and units.** Define identifier representation, numeric ranges, units, precision, timestamps and timezone treatment. DONE WHEN boundary values survive a round trip through supported clients, including large identifiers and offsets.
 - [ ] 2.5 **Media negotiation.** Document accepted and returned content types and unsupported combinations. DONE WHEN tests check payloads, response headers and the declared behaviour for unsupported formats.
-- [ ] 2.6 **HTTP semantics.** Choose methods and status codes appropriate to safety, creation, acceptance, deletion and empty responses. DONE WHEN GET or HEAD has no requested destructive effect, 202 is treated as pending and 204 has no body.
+- [ ] 2.6 **HTTP semantics.** Choose methods and status codes appropriate to safety, creation, acceptance, deletion and empty responses. DONE WHEN a GET or HEAD causes no requested state change, a repeated PUT or DELETE leaves the same state as a single one, a 201 response identifies the created resource, 202 is treated as pending and 204 has no body.
+- [ ] 2.7 **Unsupported methods.** Accept only the methods each route documents. DONE WHEN an undocumented method on one route of each operation family returns 405 with an `Allow` header listing the supported methods and changes nothing.
 
 ## Task 3 of 7: Authorisation and exposure
 
@@ -75,7 +76,8 @@ GOAL: recover from duplicate, interrupted and overlapping requests.
 - [ ] 5.2 **Conditional updates.** Protect edits that must detect stale state with a version or strong validator. DONE WHEN two readers update the same record and the stale edit gets the documented conflict without overwriting the first.
 - [ ] 5.3 **Bulk outcome.** State whether a batch is atomic or can succeed in part. DONE WHEN one invalid row leads to the promised result, with safe item-level feedback and a retry that preserves completed work.
 - [ ] 5.4 **Job lifecycle.** For deferred work expose a scoped status reference, transitions, result lifetime and failure response. DONE WHEN accepted, running, completed, failed and any supported cancelled or expired states are observable to the right actor.
-- [ ] 5.5 **Polling and callbacks.** Bound polling and handle delivery retries. Authenticate callback messages where used. DONE WHEN two notifications for the same result yield one update and a late delivery cannot reverse the terminal state.
+- [ ] 5.5 **Polling and callbacks.** Bound polling and handle delivery retries. Authenticate callback messages where used. DONE WHEN polling faster than the documented interval is slowed or refused, a callback with a missing or invalid signature causes no change, two notifications for the same result yield one update and a late delivery cannot reverse the terminal state.
+- [ ] 5.6 **Outbound webhooks.** Where the service sends webhooks, sign the message identifier, timestamp and body together, keep the identifier the same across retries and publish the retry schedule. Apply the outbound request policy to receiver addresses. DONE WHEN a local receiver verifies a captured delivery, rejects an altered or stale copy, sees the same identifier on a retry after a simulated failure, and a loopback or internal receiver address is refused.
 
 ## Task 6 of 7: Errors and recovery
 

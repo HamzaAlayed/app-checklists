@@ -4,8 +4,8 @@ Find the same item number in the [HTTP APIs checklist](../checklists/api.md). HT
 
 ## 1. Inventory and scope
 
-- **1.1 Consumers.** An undocumented client may rely on the old behaviour. [OpenAPI specification](https://spec.openapis.org/oas/latest.html) · [Google AIP-180, compatibility](https://google.aip.dev/180)
-- **1.2 Critical paths.** A successful response need not mean the intended action finished. [Azure, API design](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design) · [Azure, asynchronous requests](https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply)
+- **1.1 Consumers.** An undocumented client may rely on the old behaviour. [OWASP, inventory management](https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management/) · [Google AIP-180, compatibility](https://google.aip.dev/180)
+- **1.2 Critical paths.** A successful response need not mean the intended action finished. [Azure, API design](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design) · [Azure, asynchronous requests](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)
 - **1.3 Priorities.** Changing the response to an existing client can be as disruptive as downtime. [Google AIP-180, compatibility](https://google.aip.dev/180)
 
 ## 2. Contract
@@ -16,6 +16,7 @@ Find the same item number in the [HTTP APIs checklist](../checklists/api.md). HT
 - **2.4 Types and units.** Different runtimes cannot represent every JSON number with equal precision. [RFC 8259, JSON](https://www.rfc-editor.org/rfc/rfc8259.html) · [RFC 3339, timestamps](https://www.rfc-editor.org/rfc/rfc3339.html)
 - **2.5 Media negotiation.** The content type tells a consumer which parser to use. [RFC 9110, HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [OWASP, REST services](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 - **2.6 HTTP semantics.** Clients and intermediaries use method semantics to decide how to handle a request. [RFC 9110, HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- **2.7 Unsupported methods.** A route that answers methods nobody documented has behaviour nobody reviewed. [RFC 9110, HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [OWASP, REST services](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 
 ## 3. Authorisation and exposure
 
@@ -37,9 +38,10 @@ Find the same item number in the [HTTP APIs checklist](../checklists/api.md). HT
 
 - **5.1 Repeat submission.** A fresh key represents a different logical request under this pattern. [Google AIP-155, request IDs](https://google.aip.dev/155) · [Stripe, idempotent requests](https://docs.stripe.com/api/idempotent_requests)
 - **5.2 Conditional updates.** An unconditional last write can erase a change made seconds earlier. [RFC 9110, HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [Google AIP-154, resource freshness](https://google.aip.dev/154)
-- **5.3 Bulk outcome.** An ambiguous partial response can duplicate successful work. [Azure, API design](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design) · [AWS, timeouts and retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
-- **5.4 Job lifecycle.** An acceptance response only confirms that the service received the work. [Azure, asynchronous requests](https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply)
-- **5.5 Polling and callbacks.** A network can reorder or redeliver completion messages. [Azure, asynchronous requests](https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply) · [Stripe, webhook delivery](https://docs.stripe.com/webhooks)
+- **5.3 Bulk outcome.** An ambiguous partial response can duplicate successful work. [Google AIP-233, batch create](https://google.aip.dev/233) · [AWS, timeouts and retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- **5.4 Job lifecycle.** An acceptance response only confirms that the service received the work. [Azure, asynchronous requests](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)
+- **5.5 Polling and callbacks.** A network can reorder or redeliver completion messages. [Azure, asynchronous requests](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [Stripe, webhook delivery](https://docs.stripe.com/webhooks)
+- **5.6 Outbound webhooks.** A receiver can only reject forged or replayed messages if the sender signs the identifier and timestamp as well as the body. [Standard Webhooks, specification](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md) · [Stripe, webhook delivery](https://docs.stripe.com/webhooks)
 
 ## 6. Errors and recovery
 

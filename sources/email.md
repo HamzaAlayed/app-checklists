@@ -10,11 +10,13 @@ Find the same item number in the [Email delivery checklist](../checklists/email.
 
 ## 2. Identity and transport
 
-- **2.1 Provider scope.** Rules can depend on the sending domain's history as well as the current daily count. [Google, Gmail sender rules](https://support.google.com/mail/answer/81126) · [Google, sender FAQ](https://support.google.com/mail/answer/14229414?hl=en)
+- **2.1 Provider scope.** Rules can depend on the sending domain's history as well as the current daily count. [Google, Gmail sender rules](https://support.google.com/mail/answer/81126) · [Google, sender FAQ](https://support.google.com/mail/answer/14229414?hl=en) · [Yahoo, sender requirements](https://senders.yahooinc.com/best-practices/) · [Microsoft, Outlook high-volume senders](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730)
 - **2.2 Authentication.** A DNS record alone cannot confirm a given message passed authentication. [Google, Gmail sender rules](https://support.google.com/mail/answer/81126)
 - **2.3 Infrastructure.** A local capture cannot establish the production server's transport or reputation. [Google, Gmail sender rules](https://support.google.com/mail/answer/81126)
 - **2.4 Header identity.** A display name can differ from the mailbox receiving a reply. [RFC 5322, message format](https://www.rfc-editor.org/rfc/rfc5322.html) · [Google, Gmail sender rules](https://support.google.com/mail/answer/81126)
 - **2.5 Recipient isolation.** A technically valid group header can disclose everyone on the list. [RFC 5322, message format](https://www.rfc-editor.org/rfc/rfc5322.html) · [OWASP, authorisation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- **2.6 DMARC policy and reports.** A policy of none expresses no preference, and without reports the owner cannot see who else sends as the domain. [RFC 9989, DMARC](https://www.rfc-editor.org/rfc/rfc9989.html) · [RFC 9990, DMARC aggregate reports](https://www.rfc-editor.org/rfc/rfc9990.html) · [Google, Gmail sender rules](https://support.google.com/mail/answer/81126)
+- **2.7 DKIM keys.** Gmail requires a DKIM key of at least 1024 bits and recommends 2048. [Google, Gmail sender rules](https://support.google.com/mail/answer/81126) · [Yahoo, sender requirements](https://senders.yahooinc.com/best-practices/)
 
 ## 3. Purpose and choice
 
@@ -34,6 +36,8 @@ Find the same item number in the [Email delivery checklist](../checklists/email.
 
 - **5.1 Outcome states.** SMTP acceptance does not prove inbox placement or attention. [RFC 5321, SMTP](https://www.rfc-editor.org/rfc/rfc5321.html) · [Amazon SES, delivery activity](https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity.html)
 - **5.2 Transient and permanent failures.** Independent retries can send duplicate mail after a temporary outage. [RFC 3463, status codes](https://www.rfc-editor.org/rfc/rfc3463.html) · [RFC 5321, SMTP](https://www.rfc-editor.org/rfc/rfc5321.html)
-- **5.3 Complaints and bounces.** A complaint ignored by one sender can affect others using the same domain. [Amazon SES, suppression](https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html) · [Stripe, webhook delivery](https://docs.stripe.com/webhooks)
+- **5.3 Complaints and bounces.** A complaint ignored by one sender can affect others using the same domain. [Amazon SES, suppression](https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html) · [Amazon SES, bounce and complaint notifications](https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity-using-notifications.html) · [Amazon SNS, verifying message signatures](https://docs.aws.amazon.com/sns/latest/dg/sns-verify-signature-of-message.html)
 - **5.4 Observability.** A healthy marketing stream can hide failing account messages. [Amazon SES, delivery activity](https://docs.aws.amazon.com/ses/latest/dg/monitor-sending-activity.html) · [OWASP, logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 - **5.5 Release rehearsal.** Provider simulators can exercise failure paths without involving users. [Amazon SES, simulator](https://docs.aws.amazon.com/ses/latest/dg/send-an-email-from-console.html)
+- **5.6 Spam complaint rate.** Gmail withdraws delivery support from bulk senders above 0.3%, and inbox placement already suffers above 0.1%. [Google, sender FAQ](https://support.google.com/mail/answer/14229414?hl=en) · [Yahoo, sender requirements](https://senders.yahooinc.com/best-practices/)
+- **5.7 Volume changes.** Mailbox providers rate-limit senders whose volume jumps without a sending history. [Google, Gmail sender rules](https://support.google.com/mail/answer/81126)
