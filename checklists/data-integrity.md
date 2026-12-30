@@ -40,6 +40,7 @@ GOAL: preserve meaning across storage, updates, exports and re-imports.
 - [ ] 2.4 **Instants and local dates.** Distinguish a calendar date, a future local appointment and a recorded instant. Store the zone identity when needed. DONE WHEN cross-zone, daylight-saving gap and repeated-time fixtures yield the documented date or explicit disambiguation.
 - [ ] 2.5 **Relationships.** Enforce parent, tenant and lifecycle relationships in shared storage or equivalent guarantees. DONE WHEN orphaned and cross-tenant references fail while legitimate parent changes preserve the intended children.
 - [ ] 2.6 **Deletion behaviour.** Define how deletion, restoration and cascades affect children and derived records. DONE WHEN a fixture confirms related records are retained, detached or removed exactly as agreed and no unrelated customer is affected.
+- [ ] 2.7 **Integrity scan.** Schedule a read-only check of the named invariants and of each copy against its source of truth. DONE WHEN a seeded orphan, duplicate and mismatched copy are each reported by a safe reference, a clean fixture reports nothing and the report reaches a named owner.
 
 ## Task 3 of 6: Concurrent work
 
@@ -89,3 +90,4 @@ GOAL: support mixed versions and a safe exit before removing the old representat
 - [ ] 6.5 **Recovery choice.** Prepare rollback or forward repair and explain what happens to new writes during recovery. DONE WHEN a rehearsal recovers a known checkpoint and accounts for changes after it without silent loss.
 - [ ] 6.6 **Retirement.** Check clients, jobs, replicas and reports before proposing old-field removal. DONE WHEN the owner has evidence of no remaining consumers, a retention decision and a recorded recovery boundary.
 - [ ] 6.7 **Close the audit.** Record rehearsal results, outstanding risks and responsible owners. DONE WHEN all applicable checks have evidence and unresolved items stay open or unverified before approval.
+- [ ] 6.8 **Lock-heavy statements.** Look up each schema statement in the engine's documentation for the lock it takes and whether it rewrites or scans the table. Set a lock wait limit, and use staged forms where they exist, such as adding a constraint unvalidated and validating it afterwards or building an index concurrently. DONE WHEN each statement has its lock and rewrite behaviour recorded, a rehearsal with an open transaction on the table makes the migration stop at the wait limit so that no other query waits behind it for longer than that limit, and no invalid index or unvalidated constraint is left afterwards.

@@ -96,6 +96,7 @@ GOAL: apply the owner's reviewed privacy rules to every collection path.
 - [ ] 6.7 **Access and deletion.** Trace a test identifier across providers, exports and internal stores through the approved rights process. DONE WHEN authorised staff can retrieve the correct records and demonstrate deletion or documented exceptions without restoring them on reimport.
 - [ ] 6.8 **Report permissions.** Review role assignments, shared links and export rights, especially for replays and individual histories. DONE WHEN a restricted account cannot view or export unauthorised records and no obsolete access remains active.
 - [ ] 6.9 **Mobile tracking.** Where relevant, compare app tracking permissions and store disclosures with what the app and its third-party libraries actually send. DONE WHEN denied-permission tests prevent tracking covered by that permission and the current store declarations match the observed flows.
+- [ ] 6.10 **Consent signals to tags.** Where Google tags or a similar consent interface are used, record the owner's choice between blocking tags until a choice is made and loading them in a limited state. Set a default for each consent type before any tag runs and update it from the user's choice. DONE WHEN fresh, declined and accepted test visits show the expected consent state on outgoing requests, and a declined visit sends only what the owner approved.
 
 ## Task 7 of 15: First-use journey
 
@@ -126,10 +127,11 @@ START: when interviews, feedback or surveys could inform a decision.
 
 GOAL: learn why people act while respecting their choice to participate.
 
-- [ ] 9.1 **Interviews.** Prepare neutral questions about specific past experiences and a plan for voluntary participation and note retention. DONE WHEN the owner has a research question, recruitment criteria, consent process and a safe place for notes.
+- [ ] 9.1 **Interviews.** Prepare neutral questions about specific past experiences and a plan for voluntary participation and note retention. DONE WHEN the owner has a research question, a written guide of neutral questions about past experiences, recruitment criteria, a consent process and a safe place for notes.
 - [ ] 9.2 **Product reliance.** If surveying how much people would miss the product, define eligibility, wording, answer choices and invitation method. DONE WHEN the report includes dates, counts, nonresponse where known and selection limits, with any benchmark clearly labelled as contextual.
 - [ ] 9.3 **Themes across responses.** Compare feedback across response groups, including less enthusiastic users and disagreements. DONE WHEN the report records themes, conflicting evidence and whether the responses justify a change.
 - [ ] 9.4 **Exit feedback.** Make any cancellation question optional and keep it out of the way of leaving. DONE WHEN a user who gives no reason can finish cancellation without delay and receives the same outcome.
+- [ ] 9.5 **Survey method.** Before the owner sends any survey, define the target population and invitation method, and pretest the questions with a few people for neutral wording and shared meaning. Keep wording and method unchanged when comparing results over time. DONE WHEN the pretest and resulting changes are recorded, the report names the population and invitation method, and any comparison over time uses identical questions.
 
 ## Task 10 of 15: Acquisition and attribution
 
@@ -137,7 +139,7 @@ START: when evaluating how people reach the product.
 
 GOAL: understand traffic sources without overstating what caused a result.
 
-- [ ] 10.1 **Campaign links.** Define consistent external campaign tags for source, medium and campaign. Keep personal data out of URLs and avoid campaign tags on internal navigation. DONE WHEN sample links survive redirects, appear under the intended campaign and do not reset attribution on internal hops.
+- [ ] 10.1 **Campaign links.** Define consistent external campaign tags for source, medium and campaign. Keep personal data out of URLs and avoid campaign tags on internal navigation. DONE WHEN sample links contain no personal data, survive redirects, appear under the intended campaign and do not reset attribution on internal hops.
 - [ ] 10.2 **Self-reported source.** If useful, offer an optional discovery question with safe categories and an unknown option. DONE WHEN skipping it does not block progress and responses stay separate from observed traffic attribution.
 - [ ] 10.3 **Useful outcomes by source.** Compare visits, eligible users, first successes and later return where relevant for the same time window. DONE WHEN each source shows compatible counts, a named attribution rule and rates with the right denominator.
 - [ ] 10.4 **Unknown sources.** Keep direct, unassigned and missing values distinguishable. Examine broken tags and redirects before explaining a change. DONE WHEN the report shows their size and records only explanations supported by evidence.
@@ -157,6 +159,8 @@ GOAL: estimate an effect without declaring a winner from noise or broken data.
 - [ ] 11.6 **Assignment and exposure.** Randomise at the planned unit, keep assignment stable and distinguish assignment from actually seeing a variant. DONE WHEN tests of repeat visits, exclusions and shared accounts show correct assignment and exposure logs in each group.
 - [ ] 11.7 **Unexpected group sizes.** Check observed allocation against the planned split with a sample ratio mismatch test. Inspect exclusions and missing events by group. DONE WHEN observed counts, expected ratios and the test result are recorded and no statistically flagged imbalance remains unexplained.
 - [ ] 11.8 **Interpretation.** Report group sizes, outcome values, estimated effect, uncertainty interval, safeguards and any adjustment for multiple comparisons. DONE WHEN the conclusion distinguishes practical benefit, harm and inconclusive evidence, with exploratory findings labelled.
+- [ ] 11.9 **A/A test.** Before the first experiment, and after changing assignment or metric code, run the planned analysis on two groups that receive the same experience. DONE WHEN the recorded result shows the planned split, totals that match the source records and no significant difference on the primary and safeguard measures, or a recorded explanation for each exception.
+- [ ] 11.10 **Duration and novelty.** Plan the run in whole weeks so each weekday is covered equally, and allow longer where returning users need time to adapt to a change. Compare the effect by day and for new users against all users. DONE WHEN the plan covers at least one full week, the report shows the effect by day or week and any fading or growing effect is named before the decision.
 
 ## Task 12 of 15: Messages to users
 
@@ -178,7 +182,7 @@ GOAL: let people decide what to share and disclose material incentives.
 
 - [ ] 13.1 **Optional sharing.** Offer sharing at a useful moment with a clear way to cancel. DONE WHEN declining sends no invitation, changes no preferences and lets the user continue.
 - [ ] 13.2 **Safe links.** Check the link, preview and landing page as a signed-out visitor and an unintended recipient. DONE WHEN public details are accurate, no private data appears in the preview and restricted information still requires permission.
-- [ ] 13.3 **User control.** Avoid automatic contact uploads or unrequested invitations. Review referral marketing rules before generating messages. DONE WHEN cancelling the share sends no data to a recipient and any invitation mechanism has documented approval for that channel.
+- [ ] 13.3 **User control.** Avoid automatic contact uploads or unrequested invitations. Review referral marketing rules before generating messages. DONE WHEN no contact data leaves the device before the user picks recipients, cancelling the share sends no data to a recipient and any invitation mechanism has documented approval for that channel.
 - [ ] 13.4 **Reward rules.** Define qualifying actions, exclusions, redemption limits, refund handling and cost per valid referral. DONE WHEN tests cover self-referral, duplicate claims, reversal and the cap, and the owner has reviewed the expected cost.
 - [ ] 13.5 **Incentive disclosure.** Show material rewards and conditions before a user shares an endorsement. DONE WHEN the generated message clearly discloses the incentive where required and the destination explains eligibility.
 

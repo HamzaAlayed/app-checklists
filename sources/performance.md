@@ -7,7 +7,7 @@ Find a number from the [Performance checklist](../checklists/performance.md) to 
 - **1.1 Audit file.** A fast landing page can hide a slow checkout or signed-in screen. [web.dev, lab and field data](https://web.dev/articles/lab-and-field-data-differences)
 - **1.2 Real visitors.** A result for a whole origin can conceal an expensive page. A server timer ends before the browser finishes rendering. [web.dev, lab and field data](https://web.dev/articles/lab-and-field-data-differences) · [web.dev, Core Web Vitals](https://web.dev/articles/vitals)
 - **1.3 Core Web Vitals.** The three metrics cover loading, responsiveness and stability. TTFB helps diagnose loading delays separately. [web.dev, Core Web Vitals](https://web.dev/articles/vitals) · [web.dev, time to first byte](https://web.dev/articles/ttfb)
-- **1.4 Repeatable lab runs.** A navigation-only lab run has no user interaction to measure. Three runs are a starting point for spotting noise. [web.dev, lab and field data](https://web.dev/articles/lab-and-field-data-differences) · [web.dev, Core Web Vitals](https://web.dev/articles/vitals)
+- **1.4 Repeatable lab runs.** A navigation-only lab run has no user interaction to measure. Three runs are a starting point for spotting noise. [web.dev, lab and field data](https://web.dev/articles/lab-and-field-data-differences) · [web.dev, Core Web Vitals](https://web.dev/articles/vitals) · [Lighthouse, variability](https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md)
 - **1.5 Where the time goes.** Parallel requests overlap. Adding their durations can overstate how long a person waited. [web.dev, main content (LCP)](https://web.dev/articles/optimize-lcp) · [web.dev, first byte (TTFB)](https://web.dev/articles/optimize-ttfb) · [MDN, navigation timing](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceNavigationTiming) · [MDN, server timing](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server-Timing)
 - **1.6 Order.** Project choice. A modest improvement on a frequent action can save more time than a large gain on a rarely used screen.
 - **1.7 Journey timing.** A fast first paint can hide a long wait after submission. [MDN, user timing](https://developer.mozilla.org/en-US/docs/Web/API/Performance/measure) · [Google SRE, monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
@@ -15,10 +15,11 @@ Find a number from the [Performance checklist](../checklists/performance.md) to 
 ## 2. The first view
 
 - **2.1 Main content in the page.** A resource hidden behind a sequence of scripts starts later. A full rendering rewrite may cost more than the delay warrants. [web.dev, main content (LCP)](https://web.dev/articles/optimize-lcp)
-- **2.2 Main picture.** Giving every image high priority takes away the browser's ability to favour the one that matters. [web.dev, main content (LCP)](https://web.dev/articles/optimize-lcp) · [web.dev, responsive preload](https://web.dev/articles/preload-responsive-images)
+- **2.2 Main picture.** Giving every image high priority takes away the browser's ability to favour the one that matters. [web.dev, main content (LCP)](https://web.dev/articles/optimize-lcp) · [web.dev, fetch priority](https://web.dev/articles/fetch-priority) · [web.dev, responsive preload](https://web.dev/articles/preload-responsive-images)
 - **2.3 What blocks the page.** Deferring a critical stylesheet can trade one delay for a flash of unstyled content. [web.dev, main content (LCP)](https://web.dev/articles/optimize-lcp)
 - **2.4 Redirects.** Every avoidable hop delays discovery of the page's other resources. [web.dev, first byte (TTFB)](https://web.dev/articles/optimize-ttfb)
 - **2.5 Other hosts.** Opening connections speculatively can consume resources or contact a third party before the user chooses to. [web.dev, other people's scripts](https://web.dev/articles/efficiently-load-third-party-javascript) · [High Performance Browser Networking, Ilya Grigorik](https://hpbn.co/optimizing-application-delivery/)
+- **2.6 While the server works.** The connection sits idle while the server prepares the page, and a hint for a file the page never uses wastes the visitor's bandwidth. [Chrome for Developers, Early Hints](https://developer.chrome.com/docs/web-platform/early-hints) · [web.dev, first byte (TTFB)](https://web.dev/articles/optimize-ttfb)
 
 ## 3. Pictures and video
 
@@ -29,6 +30,7 @@ Find a number from the [Performance checklist](../checklists/performance.md) to 
 - **3.5 Made once.** Precomputing every possible size can waste storage on variants nobody requests. [Azure, caching](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching)
 - **3.6 Same address.** A long-lived URL is helpful for a logo and dangerous for a restricted document. [web.dev, HTTP cache](https://web.dev/articles/http-cache) · [AWS, presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 - **3.7 Video and maps.** An unused embed can download an entire application before the visitor starts reading. [web.dev, other people's scripts](https://web.dev/articles/efficiently-load-third-party-javascript)
+- **3.8 Video files.** An animated GIF can weigh several megabytes, and a video below the fold can download before anyone presses play. [web.dev, video performance](https://web.dev/learn/performance/video-performance) · [web.dev, GIFs to video](https://web.dev/articles/replace-gifs-with-videos)
 
 ## 4. Styles and fonts
 
@@ -40,12 +42,14 @@ Find a number from the [Performance checklist](../checklists/performance.md) to 
 
 ## 5. Scripts
 
-- **5.1 What each page loads.** A smaller first download can shift the wait to the very next click. [web.dev, performance budgets](https://web.dev/articles/performance-budgets-101) · [web.dev, answer to a press (INP)](https://web.dev/articles/optimize-inp)
+- **5.1 What each page loads.** A smaller first download can shift the wait to the very next click. [web.dev, code splitting](https://web.dev/articles/reduce-javascript-payloads-with-code-splitting) · [web.dev, answer to a press (INP)](https://web.dev/articles/optimize-inp)
 - **5.2 Large packages.** Package size on disk and the cost in a production build can differ sharply. [web.dev, performance budgets](https://web.dev/articles/performance-budgets-101) · [web.dev, script execution](https://web.dev/articles/optimize-javascript-execution)
 - **5.3 Heavy parts.** Moving a long wait from page load to first use can make a frequent task slower. [web.dev, other people's scripts](https://web.dev/articles/efficiently-load-third-party-javascript) · [web.dev, answer to a press (INP)](https://web.dev/articles/optimize-inp)
 - **5.4 Other people's scripts.** Third parties can add network and main-thread work even when their widgets are hidden. [web.dev, other people's scripts](https://web.dev/articles/efficiently-load-third-party-javascript)
 - **5.5 Long work.** Total blocking time during load and the delay after a particular click measure different things. [web.dev, long tasks](https://web.dev/articles/optimize-long-tasks) · [web.dev, answer to a press (INP)](https://web.dev/articles/optimize-inp) · [web.dev, Core Web Vitals](https://web.dev/articles/vitals)
-- **5.6 Repeated use.** Retained views can slow later actions even when the first visit looks fast. [web.dev, script execution](https://web.dev/articles/optimize-javascript-execution) · [MDN, page visibility](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)
+- **5.6 Repeated use.** Retained views can slow later actions even when the first visit looks fast. [Chrome for Developers, memory problems](https://developer.chrome.com/docs/devtools/memory-problems) · [MDN, page visibility](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)
+- **5.7 Minified output.** Comments, spacing and long names add bytes to every visit and time to every parse. [Chrome for Developers, minify JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unminified-javascript) · [Chrome for Developers, minify CSS](https://developer.chrome.com/docs/lighthouse/performance/unminified-css)
+- **5.8 Code for old browsers.** A build aimed at browsers the project no longer supports ships extra code to everyone else. [Chrome for Developers, legacy JavaScript](https://developer.chrome.com/docs/performance/insights/legacy-javascript)
 
 ## 6. Presses and moving layout
 
@@ -55,6 +59,9 @@ Find a number from the [Performance checklist](../checklists/performance.md) to 
 - **6.4 What comes late.** A banner can push a target away just as the visitor taps. [web.dev, moving layout (CLS)](https://web.dev/articles/optimize-cls)
 - **6.5 Movement.** Animating dimensions can make the browser recalculate layout every frame. [web.dev, animations](https://web.dev/articles/animations-guide) · [W3C, optional motion guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
 - **6.6 Back button.** A restored page may contain data that has become stale or private since the user left. [web.dev, back/forward cache](https://web.dev/articles/bfcache)
+- **6.7 Size of the page.** A very large page tree makes every style and layout pass slower and uses more memory. [Chrome for Developers, DOM size](https://developer.chrome.com/docs/performance/insights/dom-size)
+- **6.8 Forced layout.** Reading a size after a change makes the browser lay the page out at once, and doing so in a loop repeats that work many times in one frame. [Chrome for Developers, forced reflow](https://developer.chrome.com/docs/performance/insights/forced-reflow) · [web.dev, layout thrashing](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing)
+- **6.9 Phone viewport.** Without a mobile viewport a browser can delay each tap by up to 300 ms. [Chrome for Developers, viewport](https://developer.chrome.com/docs/performance/insights/viewport)
 
 ## 7. Caches and delivery
 
@@ -66,6 +73,7 @@ Find a number from the [Performance checklist](../checklists/performance.md) to 
 - **7.6 Results of work.** The same record number may identify different data for different customers. [RFC 9111, HTTP caching](https://www.rfc-editor.org/rfc/rfc9111.html) · [Azure, cache-aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
 - **7.7 Compression and protocol.** Measuring only the origin can miss a proxy that changes delivery. [High Performance Browser Networking, Ilya Grigorik](https://hpbn.co/optimizing-application-delivery/) · [MDN, HTTP compression](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression)
 - **7.8 Offline and application caches.** The Cache API leaves storage and expiry decisions to the application. HTTP response headers alone cannot enforce its policy. [MDN, Cache API](https://developer.mozilla.org/en-US/docs/Web/API/Cache) · [MDN, service workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers)
+- **7.9 Checking again.** Without a validator an expired response is downloaded again in full even when nothing has changed. [RFC 9111, validation](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.3) · [web.dev, HTTP cache](https://web.dev/articles/http-cache)
 
 ## 8. The database
 
@@ -75,9 +83,10 @@ Find a number from the [Performance checklist](../checklists/performance.md) to 
 - **8.4 Queries in a loop.** A list can look quick in development with a single row and issue dozens of queries in production. [Laravel News, stopping hidden queries](https://laravel-news.com/disable-eloquent-lazy-loading-during-development) · [Microsoft, efficient queries](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying)
 - **8.5 Only what is shown.** Reading large values uses memory and transfer capacity even when the page hides them. [Microsoft, efficient queries](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying)
 - **8.6 Pages of lists.** An offset can force the database to walk earlier rows. A non-unique cursor can lose the last row tied at a page boundary. [Use The Index, Luke, paging](https://use-the-index-luke.com/no-offset) · [Microsoft, efficient queries](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying)
-- **8.7 Counts and totals.** An approximate count can work for discovery but mislead someone reconciling transactions. [PostgreSQL, aggregates](https://www.postgresql.org/docs/current/functions-aggregate.html)
-- **8.8 Search.** An index suited to prefix matches may be a poor fit for words inside a phrase. [PostgreSQL, reading query plans](https://www.postgresql.org/docs/current/using-explain.html)
+- **8.7 Counts and totals.** An approximate count can work for discovery but mislead someone reconciling transactions. [PostgreSQL wiki, slow counting](https://wiki.postgresql.org/wiki/Slow_Counting) · [PostgreSQL, planner statistics](https://www.postgresql.org/docs/current/planner-stats.html)
+- **8.8 Search.** An index suited to prefix matches may be a poor fit for words inside a phrase. [PostgreSQL, index types](https://www.postgresql.org/docs/current/indexes-types.html) · [PostgreSQL, full text search](https://www.postgresql.org/docs/current/textsearch-intro.html)
 - **8.9 Changes to large tables.** Even a concurrent index build can wait for transactions and use significant resources. [PostgreSQL, building indexes](https://www.postgresql.org/docs/current/sql-createindex.html)
+- **8.10 Upkeep and statistics.** Stale statistics lead the planner to poor plans, and rows left behind by updates make tables and indexes larger to scan. [PostgreSQL, routine vacuuming](https://www.postgresql.org/docs/current/routine-vacuuming.html) · [PostgreSQL, planner statistics](https://www.postgresql.org/docs/current/planner-stats.html)
 
 ## 9. Work behind the scenes
 
@@ -102,15 +111,15 @@ Find a number from the [Performance checklist](../checklists/performance.md) to 
 - **11.2 Shared data.** A small repeated cost becomes important when every page pays it. [Microsoft, efficient queries](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying) · [web.dev, performance budgets](https://web.dev/articles/performance-budgets-101)
 - **11.3 Next screen.** A prediction can be wrong. Fetching an unused page can steal bandwidth from the current one. [MDN, speculative loading](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Speculative_loading)
 - **11.4 Asking again.** An idle tab can send more traffic over a day than a short active session. [MDN, page visibility](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API)
-- **11.5 API lists.** An unbounded list can monopolise workers even if the usual client asks for a small page. [OWASP, property-level authorisation](https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/) · [Google AIP-158, pagination](https://google.aip.dev/158) · [OWASP, resource consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)
+- **11.5 API lists.** An unbounded list can monopolise workers even if the usual client asks for a small page. [OWASP, property-level authorisation](https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/) · [Google AIP-158, pagination](https://google.aip.dev/158) · [OWASP, resource consumption](https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/)
 
 ## 12. Room to grow
 
 - **12.1 Representative data.** A database with one large customer can behave differently from one with many equally small accounts. [PostgreSQL, reading query plans](https://www.postgresql.org/docs/current/using-explain.html) · [Google SRE, launch review](https://sre.google/sre-book/launch-checklist/)
 - **12.2 What breaks first.** A passing result tells you how much the system handled under the tested conditions. The actual limit may be higher. [Google SRE, overload](https://sre.google/sre-book/handling-overload/)
 - **12.3 Many at once.** An average can hide the slowest requests. Small samples make high percentiles unstable. [Google SRE, monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/) · [Google SRE, overload](https://sre.google/sre-book/handling-overload/)
-- **12.4 What grows without end.** A slow accumulation of files may first show up as a failed write. [The Bootstrapped Founder, databases at scale](https://thebootstrappedfounder.com/indie-hacking-databases-at-scale/) · [AWS, cost monitoring](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/monitor-cost-and-usage.html)
-- **12.5 Limits you pay for.** A quota can be the first limit reached even with spare CPU and memory. [FinOps, forecasting](https://www.finops.org/framework/capabilities/forecasting/)
+- **12.4 What grows without end.** A slow accumulation of files may first show up as a failed write. [PostgreSQL, monitoring disk usage](https://www.postgresql.org/docs/current/diskusage.html) · [The Bootstrapped Founder, databases at scale](https://thebootstrappedfounder.com/indie-hacking-databases-at-scale/)
+- **12.5 Limits you pay for.** A quota can be the first limit reached even with spare CPU and memory. [AWS, service quotas](https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html) · [FinOps, forecasting](https://www.finops.org/framework/capabilities/forecasting/)
 - **12.6 Sustained demand.** A brief peak can miss retained connections or a growing backlog. [Google SRE, overload](https://sre.google/sre-book/handling-overload/) · [Google SRE, monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
 
 ## 13. The server

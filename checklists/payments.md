@@ -38,7 +38,7 @@ GOAL: charge the agreed amount and preserve past orders.
 
 - [ ] 2.1 **Price source.** Trace displayed prices to a controlled catalogue and save the agreed quote for each order. DONE WHEN a price change affects new quotes while existing receipts retain their original totals.
 - [ ] 2.2 **Server decides.** Recalculate totals on a trusted server or hosted checkout. Validate products, quantities, discounts, currency and buyer eligibility. DONE WHEN altered client values cannot buy an ineligible item or reduce the authorised price.
-- [ ] 2.3 **Total price.** Show what is due now and later, including currency, taxes, fees, delivery and renewal terms. Explain variable charges. DONE WHEN the last review matches checkout and a changed total requires confirmation.
+- [ ] 2.3 **Total price.** Show what is due now and later, including currency, taxes, fees, delivery and renewal terms. Explain variable charges. DONE WHEN the total on the buyer's final review step equals the amount charged at checkout and a changed total requires fresh confirmation.
 - [ ] 2.4 **Currency and rounding.** Use exact arithmetic and each provider's currency units, amount limits and rounding rules. DONE WHEN totals and refunds reconcile for every supported currency, including fractional rates and boundary values where used.
 - [ ] 2.5 **Active prices.** Map each active or legacy price to an offer and allowed buyers. DONE WHEN new purchases exclude retired prices and tests distinguish discounts from permanent price changes.
 - [ ] 2.6 **Existing customers.** Check the approved renewal price and notice rules for existing contracts. DONE WHEN an old and a new test subscription renew at the expected rates after a price change.
@@ -54,12 +54,13 @@ GOAL: complete one intended purchase without exposing payment details.
 - [ ] 3.2 **Order confirmation.** Label the action with its financial effect. Show an order reference and the verified outcome on return. DONE WHEN a pending payment is clearly distinct from a completed or failed one.
 - [ ] 3.3 **Duplicate charges.** Keep one stable order reference. Where supported, reuse the same idempotency key for retries with identical parameters. Reconcile uncertain outcomes before a new attempt. DONE WHEN parallel submits, reloads and a lost response produce one charge and one order.
 - [ ] 3.4 **Bank authentication.** Handle required authentication, cancellation and timeouts. DONE WHEN success resumes the same payment and an abandoned or failed challenge grants no paid benefit.
-- [ ] 3.5 **Refused card.** Keep safe order details, show an appropriate next step and let buyers change method where allowed. DONE WHEN test declines expose neither sensitive rejection reasons nor stored card details.
+- [ ] 3.5 **Refused card.** Keep safe order details, show an appropriate next step and let buyers change method where allowed. DONE WHEN a test decline keeps the order, offers a retry or another method where allowed, and exposes neither sensitive rejection reasons nor stored card details.
 - [ ] 3.6 **Payment methods.** Check each enabled method by market, currency, device and recurring support. DONE WHEN supported combinations complete a sandbox purchase and unsupported ones are hidden or explained.
 - [ ] 3.7 **Saved payment methods.** Explain storage, future use, frequency and how to stop charges. Capture required permission separately from unrelated options. DONE WHEN scope and version are recorded and a refused or withdrawn authorisation blocks the relevant use.
 - [ ] 3.8 **Delivery.** Match provider-confirmed status, seller, amount and currency to the intended order before fulfilment. DONE WHEN the return URL cannot prove payment, a failed delayed payment grants no paid benefit and success without a return fulfils the order once.
 - [ ] 3.9 **Authorisation holds.** For separate capture, track reserved amounts, capture limits, expiry and release. DONE WHEN test holds can expire or be cancelled safely and only captured amounts count as paid.
 - [ ] 3.10 **Card compliance scope.** Have the owner confirm assessment scope with the acquirer or qualified reviewer. Include checkout scripts and embedded forms. DONE WHEN applicable controls, evidence and outstanding actions are recorded by integration type.
+- [ ] 3.11 **Payment page scripts.** List every script that loads on pages that show or embed payment fields, with its owner and purpose. Check how an unauthorised script or a changed security header on those pages is detected, and record the owner's evidence of what the provider's embedded form already covers. DONE WHEN each script on a sandbox payment page is in the approved list, and an unlisted test script is blocked or raises an alert unless the recorded provider confirmation covers script attacks.
 
 ## Task 4 of 15: Messages from the payment company
 
@@ -109,9 +110,10 @@ START: when the app offers free or discounted trials.
 GOAL: make conversion terms clear and apply them only as agreed.
 
 - [ ] 7.1 **Trial terms.** Show trial length, end date and time zone, automatic conversion, price, interval and how to stop. DONE WHEN the accepted offer matches the first scheduled charge or clearly promises no automatic charge.
-- [ ] 7.2 **Reminder.** Check required timings and channels for each market and network, including short trials. DONE WHEN simulated reminders show the correct deadline, price and cancellation route and stop after cancellation.
+- [ ] 7.2 **Reminder.** Check required timings and channels for each market and network, including short trials. DONE WHEN simulated reminders are sent inside each required window, show the correct deadline, price and cancellation route, and stop after cancellation.
 - [ ] 7.3 **Trial outcomes.** Exercise the configured end behaviour for missing, declined and accepted payment methods. DONE WHEN billing, access and messages match each supported outcome.
 - [ ] 7.4 **Trial eligibility.** Apply the published repeat-trial policy consistently. DONE WHEN eligible and ineligible accounts behave as intended without rejecting legitimate customers solely for a shared network.
+- [ ] 7.5 **Card network trial rules.** For trials paid by card, check the network requirements the provider lists beyond the reminder: trial terms and a cancellation link on the receipt, and the trial marker on the statement descriptor of the first full charge. DONE WHEN a sandbox trial shows the terms and cancellation link on its receipt and the first charge after the trial carries a readable descriptor, or redacted owner evidence shows the provider settings that do this.
 
 ## Task 8 of 15: Changing a plan
 
@@ -152,6 +154,7 @@ GOAL: resolve billing mistakes and respond to disputes before the actual deadlin
 - [ ] 10.5 **Name on the statement.** Compare configured statement descriptors with the trading name and receipt, including any truncation. DONE WHEN supported methods have a recognisable preview or redacted owner evidence.
 - [ ] 10.6 **Refund outcomes.** Follow pending, failed and successful refunds through notifications and reconciliation. DONE WHEN a pending refund is never reported as complete and a failure creates a tracked recovery case.
 - [ ] 10.7 **Dispute outcome.** Test wins, losses, a buyer requesting withdrawal and a simultaneous refund request. DONE WHEN the provider confirms the final result and amounts, fees and access reconcile without duplicate reimbursement.
+- [ ] 10.8 **Dispute and fraud rates.** Track monthly dispute and fraud counts and rates per card network against the current monitoring programme thresholds, and set an alert level below them. DONE WHEN a simulated month above the alert level reaches the responsible person with the network, count and rate, and the thresholds used are dated and sourced.
 
 ## Task 11 of 15: Receipts and tax
 

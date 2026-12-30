@@ -53,6 +53,8 @@ GOAL: detect user-visible failures and locate the affected component.
 - [ ] 3.4 **Event correlation.** Trace a synthetic action across logs, traces and jobs using safe identifiers and comparable timestamps. DONE WHEN the responder can reconstruct the sequence, version, timing and failed step without private payloads.
 - [ ] 3.5 **Diagnostic data.** Inspect collection, redaction, access, retention and storage limits for operational data. DONE WHEN test markers for sensitive fields are absent, unauthorised access is denied and expired test data is removed as intended.
 - [ ] 3.6 **Monitoring failures.** Simulate a missing data feed and an unavailable notification route. DONE WHEN an independent check reports the blind spot through a working test channel and recovery is visible.
+- [ ] 3.7 **Log fields.** Compare log entries from every service and job for the same field names, severity levels and timestamp format. Include the release and request identifier fields. DONE WHEN one query, with no per-service field mapping, returns a synthetic action's entries from each service it crossed, and one severity filter returns a seeded error from each service.
+- [ ] 3.8 **Readable browser errors.** Give the error tool the source maps for each production browser build, matched to that build. Trigger a controlled error in the minified build. DONE WHEN the report shows the original file, function and line, an error from the previous build still resolves against its own maps, and the public site serves map files only where the owner has chosen to publish source.
 
 ## Task 4 of 12: Alerts and coverage
 
@@ -61,10 +63,11 @@ START: when service failures require a human response.
 GOAL: get the right signal to someone who can act.
 
 - [ ] 4.1 **Urgency.** Separate urgent user impact from slower risks and routine notices. DONE WHEN sample events route to the intended urgent channel, work queue or dashboard with a concrete action.
-- [ ] 4.2 **Alert thresholds.** Test the rules with a brief fluctuation, a sustained fault and a fast rise in failures. DONE WHEN alerts arrive within the agreed response window for meaningful faults and clear after recovery without repeated noise.
+- [ ] 4.2 **Alert thresholds.** Test the rules with a brief fluctuation, a sustained fault and a fast rise in failures. DONE WHEN the brief fluctuation raises no urgent alert, the sustained fault and the fast rise each alert within the agreed response window, and every alert clears after recovery without repeating.
 - [ ] 4.3 **Grouping and silence.** Test correlated alerts and temporary maintenance suppression. DONE WHEN related symptoms group together, unrelated failures stay visible and silences expire as scheduled.
 - [ ] 4.4 **Escalation.** Check the response roster, promised hours, acknowledgement deadline and fallback route. DONE WHEN a test alert identifies the affected service, links to a procedure and escalates if unacknowledged.
 - [ ] 4.5 **Shift handover.** When coverage changes hands, review open incidents, risky changes and temporary controls. DONE WHEN the incoming responder acknowledges ownership, active risks and next deadlines in a recorded handover.
+- [ ] 4.6 **Responder load.** From alert history, count urgent alerts per shift and per responder over a stated period, including out-of-hours alerts and alerts that needed no action. DONE WHEN the audit shows the counts against an agreed limit per shift and records the owner's decision for each rota or alert source over the limit.
 
 ## Task 5 of 12: Dependency outages
 
@@ -99,6 +102,7 @@ GOAL: address predictable failures before they interrupt service.
 - [ ] 7.2 **Overload controls.** Rehearse a bounded demand spike and the response when scaling reaches its limit. DONE WHEN essential work meets the agreed degraded-service target, rejected requests are clear and normal operation resumes afterward.
 - [ ] 7.3 **Expiration and renewal.** List domains, certificates, signing credentials and other expiring dependencies. DONE WHEN each has an owner, renewal evidence, a warning for failures and a rehearsed replacement path.
 - [ ] 7.4 **Maintenance.** Take one component out of service in a representative test setup. DONE WHEN active work drains or resumes safely and the expected service level or agreed maintenance window is respected.
+- [ ] 7.5 **Long-lived connections.** For WebSocket, event-stream and similar connections, detect dead peers with a heartbeat. Make clients reconnect with growing, capped delays and a random offset. DONE WHEN a silently lost test connection is closed within the recorded heartbeat window, and after a server restart with many test clients the reconnects spread across the backoff window without exceeding the recorded connection limit.
 
 ## Task 8 of 12: Recoverable data
 
@@ -111,6 +115,7 @@ GOAL: show how much data and time recovery would cost.
 - [ ] 8.3 **Independent protection.** Check encryption, deletion permissions and isolation of recovery copies. DONE WHEN evidence shows encrypted backups and at least one usable copy protected from loss or compromise of the primary system.
 - [ ] 8.4 **Backup monitoring.** Check successful recovery points and simulate a failed or missed backup. DONE WHEN responders see the age of the last good backup and receive each warning while there is still time to meet the RPO.
 - [ ] 8.5 **Restore evidence.** Restore representative synthetic records and files into an isolated environment with outbound effects disabled. DONE WHEN recovery meets the RTO and RPO measured from the simulated outage, and consistency and user checks pass.
+- [ ] 8.6 **Point-in-time restore.** In an isolated copy, make a marked destructive change to synthetic data, such as a mistaken bulk deletion, then restore to a moment just before it. DONE WHEN the restored copy holds the records as they were before the change, writes made before the chosen moment are kept, and the record states the earliest and latest moments the system can restore to.
 
 ## Task 9 of 12: Service recovery
 
@@ -122,6 +127,7 @@ GOAL: recover the whole service and return to normal operation safely.
 - [ ] 9.2 **Recovery environment.** Compare recovery configuration, access, provider limits and available capacity with current requirements. DONE WHEN the exercise uses compatible versions and permissions and the recovery environment can handle required work.
 - [ ] 9.3 **Traffic transfer.** If traffic can move to a standby, rehearse the switch with outstanding writes and background work. DONE WHEN requests reach the standby, only permitted systems accept writes and old workers cannot duplicate actions.
 - [ ] 9.4 **Return to normal.** Rehearse the return or establish the recovered environment as the new primary. DONE WHEN recent changes reconcile, routing and monitoring agree on the active environment and recovery protection is restored.
+- [ ] 9.5 **Abrupt component loss.** In a representative test setup, stop one instance of each redundant component without warning while synthetic requests and jobs are running. DONE WHEN the journey keeps meeting its target or recovers within the agreed time without manual action, interrupted work completes exactly once, and any component with no spare instance is recorded as a single point of failure.
 
 ## Task 10 of 12: Response procedures
 

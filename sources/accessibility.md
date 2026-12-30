@@ -6,7 +6,7 @@ Find the same item number in the [Accessibility checklist](../checklists/accessi
 
 - **1.1 Scope.** A single template can miss a blocking step in a checkout or sign-in flow. [W3C, evaluation methodology](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/) · [W3C, WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - **1.2 Test matrix.** Behaviour can change across platforms even with identical markup. [W3C, evaluation methodology](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/) · [W3C, involving users](https://www.w3.org/WAI/test-evaluate/involving-users/)
-- **1.3 Findings.** An inaccessible test environment leaves a gap in evidence. [W3C, evaluation methodology](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/)
+- **1.3 Findings.** A finding without its criterion, location and evidence cannot be reproduced or retested. [W3C, evaluation methodology](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/)
 
 ## 2. Text alternatives and media
 
@@ -86,3 +86,5 @@ Find the same item number in the [Accessibility checklist](../checklists/accessi
 - **8.1 Regression.** A component fix can change focus or labels in other views. [W3C, evaluation methodology](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/)
 - **8.2 User evidence.** User feedback can reveal barriers missed by a standards review. [W3C, involving users](https://www.w3.org/WAI/test-evaluate/involving-users/)
 - **8.3 Scope of claims.** Formal conformance considers complete pages and processes, accessibility support and non-interference. [W3C, WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [W3C, evaluation methodology](https://www.w3.org/WAI/test-evaluate/conformance/wcag-em/)
+- **8.4 Accessibility statement.** A person who meets a barrier needs to know what is supported and how to report it, and some laws require a statement. [W3C, accessibility statements](https://www.w3.org/WAI/planning/statements/)
+- **8.5 Documents in scope.** A PDF fetched from its own URL is a web page under WCAG, so a result for a journey also covers the documents it hands out. [W3C, WCAG 2.2 definition of web page](https://www.w3.org/TR/WCAG22/#dfn-web-page-s) · [W3C, PDF techniques](https://www.w3.org/WAI/WCAG22/Techniques/#pdf)

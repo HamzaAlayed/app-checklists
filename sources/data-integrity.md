@@ -16,6 +16,7 @@ Find the same item number in the [Data integrity and migrations checklist](../ch
 - **2.4 Instants and local dates.** An offset alone cannot describe future changes to local time rules. [PostgreSQL, dates and times](https://www.postgresql.org/docs/current/datatype-datetime.html) · [RFC 3339, timestamps](https://www.rfc-editor.org/rfc/rfc3339.html)
 - **2.5 Relationships.** A valid parent ID can still point to the wrong customer. [PostgreSQL, constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) · [OWASP, tenant isolation](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html)
 - **2.6 Deletion behaviour.** An unexpected cascade can erase a much larger set than the user selected. [PostgreSQL, constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
+- **2.7 Integrity scan.** Rules applied at write time cannot find bad rows that older code, imports or manual fixes already left behind. [Google SRE, data integrity](https://sre.google/sre-book/data-integrity/)
 
 ## 3. Concurrent work
 
@@ -29,7 +30,7 @@ Find the same item number in the [Data integrity and migrations checklist](../ch
 - **4.1 Durable handoff.** A separate publish step can be lost between commit and enqueue. [AWS, transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 - **4.2 Duplicate delivery.** A successful consumer may fail before acknowledging delivery. [AWS, transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 - **4.3 Ordering.** Retry queues can reorder changes. [AWS, transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
-- **4.4 Freshness.** A fast stale result can be wrong for decisions that require current state. [AWS, transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Google SRE, monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+- **4.4 Freshness.** A fast stale result can be wrong for decisions that require current state. [Google SRE, implementing SLOs](https://sre.google/workbook/implementing-slos/)
 - **4.5 Rebuild.** Persisting expired or revoked data in a new index reintroduces an old problem. [OWASP, retrieval and access](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) · [Stripe, online migrations](https://stripe.com/blog/online-migrations)
 
 ## 5. Imports and exports
@@ -37,7 +38,7 @@ Find the same item number in the [Data integrity and migrations checklist](../ch
 - **5.1 Format contract.** CSV implementations differ on optional fields and escaping. [PostgreSQL, COPY](https://www.postgresql.org/docs/current/sql-copy.html) · [RFC 4180, CSV](https://www.rfc-editor.org/rfc/rfc4180.html)
 - **5.2 Preflight.** A syntactically valid file can still contain invalid references. [OWASP, input validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) · [PostgreSQL, constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
 - **5.3 Partial failure.** Restarting an import without stable identity can silently duplicate records. [AWS, transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS, timeouts and retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
-- **5.4 Scope and export safety.** A file designed for a spreadsheet may differ from a lossless interchange file. [OWASP, CSV exports](https://owasp.org/www-community/attacks/CSV_Injection) · [OWASP, property-level authorisation](https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/)
+- **5.4 Scope and export safety.** A file designed for a spreadsheet may differ from a lossless interchange file. [OWASP, CSV exports](https://community.owasp.org/attacks/CSV_Injection) · [OWASP, property-level authorisation](https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization/)
 - **5.5 Reconciliation.** An unchanged count can hide a missing record and a duplicate. [Stripe, online migrations](https://stripe.com/blog/online-migrations)
 
 ## 6. Schema changes and recovery
@@ -46,6 +47,7 @@ Find the same item number in the [Data integrity and migrations checklist](../ch
 - **6.2 Backfill.** Historical copying and live writes can reach the same row in either order. [Stripe, online migrations](https://stripe.com/blog/online-migrations) · [PostgreSQL, transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html)
 - **6.3 Resource limits.** Online changes can still consume space and delay other queries. [PostgreSQL, building indexes](https://www.postgresql.org/docs/current/sql-createindex.html) · [PostgreSQL, locking](https://www.postgresql.org/docs/current/explicit-locking.html)
 - **6.4 Cutover.** A successful data copy cannot establish application-level equivalence. [Stripe, online migrations](https://stripe.com/blog/online-migrations)
-- **6.5 Recovery choice.** Restoring an old snapshot can discard work users did after the snapshot. [Stripe, online migrations](https://stripe.com/blog/online-migrations) · [AWS, recovery drills](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html)
+- **6.5 Recovery choice.** Restoring an old snapshot can discard work users did after the snapshot. [Stripe, online migrations](https://stripe.com/blog/online-migrations) · [AWS, recovery drills](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp04.html)
 - **6.6 Retirement.** Removing the old form can eliminate the last rollback path. [Stripe, online migrations](https://stripe.com/blog/online-migrations)
 - **6.7 Close the audit.** A migration plan needs the observed limits of the tested case. [Stripe, online migrations](https://stripe.com/blog/online-migrations)
+- **6.8 Lock-heavy statements.** A schema change that waits for a table lock makes every later query on that table wait behind it. [PostgreSQL, ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html) · [PostgreSQL, building indexes](https://www.postgresql.org/docs/current/sql-createindex.html) · [PostgreSQL, lock timeout](https://www.postgresql.org/docs/current/runtime-config-client.html)
