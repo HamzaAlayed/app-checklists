@@ -10,6 +10,9 @@ Choose one checklist for the part of your website or web app you want to review.
 - **Building a customer journey** — Start with UI/UX. Use Accessibility for WCAG criteria and Internationalisation for languages and regions.
 - **Handling money or personal data** — Pair Payments with Privacy and legal pages, Security and Data integrity as appropriate.
 - **Reviewing a service** — Choose HTTP APIs for client contracts, Performance for delays or Cost and resource use for spend.
+- **Maintaining the code** — Start with Code health and maintenance. Use Tests and releases for merge checks and Security for dependency advisories.
+- **Sharing accounts or hosting posts** — Use Teams, roles and organisation access for workspaces and User content and moderation where people post.
+- **Staying in touch with users** — Use Support and help for requests and Notifications with Email delivery for messages. Add Installable and offline web apps when the app works without a connection.
 
 Items include task 1, which sets up the audit. The audit rows column counts the remaining items, including any that do not apply.
 
