@@ -2,7 +2,7 @@
 
 Choose one checklist for the part of your website or web app you want to review. Each file works on its own, whether you run the review yourself or use a coding agent such as Claude Code or Codex.
 
-**17 checklists** · **202 tasks** · **1,232 items**
+**18 checklists** · **209 tasks** · **1,264 items**
 
 ## Choose a starting point
 
@@ -32,6 +32,7 @@ Items include task 1, which sets up the audit. The audit rows column counts the 
 | [Email delivery](checklists/email.md) | Check sender identity, delivery, bounces and unsubscribes | 5 | 25 | 22 | [Reasons and sources](sources/email.md) |
 | [Internationalisation and localisation](checklists/internationalisation.md) | Support multiple languages, scripts and regions | 5 | 30 | 27 | [Reasons and sources](sources/internationalisation.md) |
 | [Cost and resource use](checklists/cost-resources.md) | Track spending and limit waste across services | 5 | 22 | 19 | [Reasons and sources](sources/cost-resources.md) |
+| [User content and moderation](checklists/user-content.md) | Check posting, safety tools, moderation and reporting duties | 7 | 32 | 28 | [Reasons and sources](sources/user-content.md) |
 
 ## Start with an audit
 
