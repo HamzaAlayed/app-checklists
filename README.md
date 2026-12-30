@@ -66,7 +66,9 @@ Use one pull request per approved implementation task. Update the audit after re
 
 Find the same number in the matching `sources/` file for the rationale and references. Check the standard, provider, version and jurisdiction that apply to your project. Some notes identify a project choice, such as how to prioritise findings. The checklists cannot establish legal compliance, security or accessibility conformance on their own.
 
-When editing the collection, keep existing numbers stable and update the paired note and counts. Run `python3 scripts/validate.py` from the repository root. The [validator](scripts/validate.py) checks structure, numbering, completion criteria, matching notes, local links and the index above. It runs offline. Review the meaning of each change and its external references separately.
+When editing the collection, keep existing numbers stable and update the paired note and counts. [GitHub Actions](.github/workflows/validate.yml) runs `python3 scripts/validate.py` on every push and pull request. Run the same command locally from the repository root.
+
+The [validator](scripts/validate.py) checks structure, numbering, completion criteria, matching notes, local links and the index above. It runs offline. Review the meaning of each change and its external references separately.
 
 ## Licence
 
