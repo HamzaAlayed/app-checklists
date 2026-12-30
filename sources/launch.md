@@ -1,151 +1,123 @@
 # Launch checklist: reasons and sources
 
-The reason and the source of each item in [the launch checklist](../checklists/launch.md). The numbers match. Sources were opened in December 2026, most of them read in summary. The items are in our own words, and some go further than the source or bring several together.
+Each number matches the [launch checklist](../checklists/launch.md). The owner sets launch gates and decides acceptable risk. Provider rules apply to those services, and legal examples depend on the market. Check current terms and get qualified advice where needed.
 
 ## 1. Audit first
 
-This task changes no code. A forgotten small thing can spoil a launch more than a missing feature. Start: always, and before any code.
+- **1.1 Launch scope.** A defined audience and release boundary make capacity and dependency assumptions testable. [Google SRE launch checklist](https://sre.google/sre-book/launch-checklist/)
+- **1.2 Priorities.** Ranking by harm is a project choice. A short priority list helps the owner act on the full audit. [Google SRE on reliable launches](https://sre.google/sre-book/reliable-product-launches/)
+- **1.3 Go or no go.** A staged launch needs explicit criteria for proceeding or stopping. [Google SRE on canary releases](https://sre.google/workbook/canarying-releases/)
+- **1.4 Service limits.** A launch can exhaust another service even when the app has spare capacity. [Google SRE launch checklist](https://sre.google/sre-book/launch-checklist/)
+- **1.5 Launch window.** Staff availability matters more than a blanket holiday rule. The team chooses the window based on its coverage and expected traffic. [Google SRE launch checklist](https://sre.google/sre-book/launch-checklist/) [Google SRE on call](https://sre.google/workbook/on-call/)
 
-- **1.1 Audit file:** Write docs/launch-audit.md: what is launched, for whom, in which countries and languages, and by which date. Done when the owner can read it in five minutes. ([Google SRE book, launch checklist](https://sre.google/sre-book/launch-checklist/))
-- **1.2 Must, should, later:** Sort what is open into three lists. "Must" holds only what would hurt a user, the money or the name. Done when the owner has agreed to the "must" list. (no source, a judgement call)
-- **1.3 Go or no go:** Write down what must be true on the day before, and who says go. Done when the list has at most ten lines that can be tested. ([Google SRE book, launch checklist](https://sre.google/sre-book/launch-checklist/); no source, a judgement call)
-- **1.4 Other people's services:** List each service that the launch needs, its limits and its plan. Done when each has a limit that fits the expected numbers. ([Google SRE book, launch checklist](https://sre.google/sre-book/launch-checklist/))
-- **1.5 Quiet days:** Pick a day when somebody can watch, and stop other changes shortly before. Done when the date avoids holidays in your countries. ([Google SRE book, launch checklist](https://sre.google/sre-book/launch-checklist/); no source, a judgement call)
+## 2. First visit
 
-## 2. The main path, as a stranger
+- **2.1 Fresh start.** An existing session can hide a broken registration step. Choose device coverage for this audience. [GOV.UK usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) [Playwright device emulation](https://playwright.dev/docs/emulation)
+- **2.2 Independent users.** Task observation reveals confusing steps. Sample size depends on the research question. [GOV.UK usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) [GOV.UK research consent](https://www.gov.uk/service-manual/user-research/getting-users-consent-for-research)
+- **2.3 Languages.** Encoding and direction affect input and layout as well as translated labels. [W3C internationalization tips](https://www.w3.org/International/quicktips/)
+- **2.4 First impression.** A comprehension question tests the entry page. The team defines success for this audience. [GOV.UK usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
+- **2.5 Recovery steps.** A visible error is useful only when the user can recover. Repeated writes need separate checks. [GOV.UK usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) [AWS on idempotent operations](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_prevent_interaction_failure_idempotent.html)
+- **2.6 Test content.** Removing seed data is a project safeguard. Fabricated endorsements also raise advertising concerns. [US FTC advertising guidance](https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business)
+- **2.7 Accessible journey.** These checks catch common barriers. They cannot establish full accessibility conformance. [W3C accessibility checks](https://www.w3.org/WAI/test-evaluate/preliminary/) [Playwright accessibility testing](https://playwright.dev/docs/accessibility-testing)
 
-Whoever built the app can't see it with new eyes. Start: always.
+## 3. Domains and addresses
 
-- **2.1 Fresh account:** Go the whole way with a new account, on a phone and on a computer. Done when it works without help, and each stop is written down. ([DEV, before launching any app](https://dev.to/shayy/my-checklist-before-launching-any-app-2a8h); [DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **2.2 Somebody else:** Two or three people who didn't build it try it while you watch and say nothing. Done when their stops are repaired or on a list. ([Vadim Kravcenko, launch day](https://vadimkravcenko.com/en/the-launch-day/))
-- **2.3 Every language:** The main path is tried in each language, with right-to-left if you have it. Done when no mixed text and no broken screen. (no source, a judgement call)
-- **2.4 What it is:** A stranger can say after a few seconds what the app does and for whom. Done when three people said it right. ([DEV, before launching any app](https://dev.to/shayy/my-checklist-before-launching-any-app-2a8h); [Indie Hackers, a launch checklist](https://www.indiehackers.com/post/the-saas-launch-checklist-i-share-with-every-founder-friend-382fa22573))
-- **2.5 Empty and wrong:** Screens without data, wrong input, a lost connection and a missing page all say what to do next. Done when each was opened once. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **2.6 Test data out:** No test accounts, made-up reviews or filler text on the live site. Done when a search finds none. (no source, a judgement call)
+- **3.1 Domain renewal.** Payment and contact changes can interrupt renewal. Account protection is a separate safeguard. [ICANN on domain renewal](https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en) [OWASP authentication guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
+- **3.2 Public addresses.** An HTTPS alias needs a valid certificate before it can redirect. Include active aliases even if they serve only a redirect. [Google Search on redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects) [Let’s Encrypt integration guide](https://letsencrypt.org/docs/integration-guide/)
+- **3.3 Private environments.** Search directives cannot protect confidential material from direct visitors. [Google Search on restricting access](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share)
+- **3.4 DNS changes.** Cached answers can continue pointing to the previous service. Preserve unrelated records during a move. [Route 53 DNS migration](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html)
 
-## 3. Domain and addresses
+## 4. Email delivery
 
-A domain that runs out takes the site, the mail and the sign-ins with it. Start: always.
-
-- **3.1 Renewal:** The domain renews by itself, on a card that is valid, in an account with two-factor sign-in. Done when the owner has looked at it. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f); no source, a judgement call)
-- **3.2 All forms:** With and without www, http and https all end at one address with a valid certificate that renews by itself. Done when a test of the four passes. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **3.3 Old and test sites:** Test sites are closed to the public and to search engines. Done when a stranger can't open them. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-
-## 4. Mail that arrives
-
-If sign-in codes land in spam, nobody gets in. Start: only if the app sends mail.
-
-- **4.1 Signed:** SPF, DKIM and DMARC are set for the sending domain. Gmail asks for SPF or DKIM from everyone, and for all three above 5,000 messages a day to its users. Done when a test mail shows all three passed. ([Google, rules for senders](https://support.google.com/mail/answer/81126); [DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **4.2 Real inboxes:** Send each kind of mail to Gmail, Outlook and one more that your users have. Done when none is in spam, and it reads well on a phone. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **4.3 Out of testing:** The sending service allows mail to everyone, and its daily limit fits the launch. Done when the owner has seen the limit. (no source, a judgement call)
-- **4.4 Answers:** Replies reach a person. Done when a test reply was read. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **4.5 One press to leave:** News and offers have a link that ends them at once. Done when it works without signing in. ([Google, rules for senders](https://support.google.com/mail/answer/81126))
+- **4.1 Sender authentication.** For personal Gmail, Google requires SPF or DKIM for all senders. Bulk senders need both and DMARC, with direct mail aligned through either method. Check Google's primary-domain volume rules. [Gmail sender guidelines](https://support.google.com/a/answer/81126?hl=en) [Gmail sender FAQ](https://support.google.com/a/answer/14229414?hl=en)
+- **4.2 Inbox checks.** Sample messages can expose filtering and rendering faults. They cannot guarantee future inbox placement. [Gmail sender guidelines](https://support.google.com/a/answer/81126?hl=en)
+- **4.3 Production access.** A test account may restrict both destinations and volume. SES is one example. [Amazon SES production access](https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html)
+- **4.4 Replies.** Users need a working contact route even when the sender mailbox cannot accept replies. [GOV.UK user support guidance](https://www.gov.uk/service-manual/helping-people-to-use-your-service/set-up-and-manage-user-support)
+- **4.5 Unsubscribe.** Applicable Gmail bulk marketing and subscription mail needs both routes. RFC 8058 requires an HTTPS endpoint and DKIM coverage of both list headers. [Gmail sender guidelines](https://support.google.com/a/answer/81126?hl=en) [RFC 8058](https://www.rfc-editor.org/rfc/rfc8058.html)
+- **4.6 Delivery failures.** Providers differ in how they report and suppress recipients. Check actual settings for each stream. [Amazon SES suppression lists](https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html)
 
 ## 5. Backups
 
-GitLab found out that its backups were empty only when it needed them. Start: always, if the app stores anything.
+- **5.1 Backup coverage.** The tolerated loss interval determines frequency. Back up or reproducibly rebuild all required state. [AWS on backup scope](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_identified_backups_data.html) [AWS on protecting backups](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp02.html)
+- **5.2 Restore rehearsal.** A successful job can still produce an unusable backup. Time the whole recovery. [AWS on restore drills](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html)
+- **5.3 Missed backups.** A failure-only notification misses a scheduler that never starts. [AWS on automated backups](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp03.html) [Prometheus alerting practices](https://prometheus.io/docs/practices/alerting/)
+- **5.4 Recovery owner.** A documented restore depends on someone being able to perform it during an outage. [AWS on runbooks](https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05-bp01.html) [AWS on emergency access](https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/ag.sad.5-implement-break-glass-procedures.html)
 
-- **5.1 They run:** The database and the files are saved every day, in another place than the server. Done when the newest one is less than a day old and not empty. ([GitLab, how its backups failed](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/); [DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **5.2 Tried:** One backup was restored to a test place, and the app opened with it. Done when the date and the time it took are written down. ([GitLab, how its backups failed](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/))
-- **5.3 Somebody hears:** A failed backup sends a message that arrives. Done when a failed run was tested. ([GitLab, how its backups failed](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/))
-- **5.4 Whose:** One person owns this. Done when the name is in the audit. ([GitLab, how its backups failed](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/))
+## 6. Monitoring at launch
 
-## 6. Watching
+- **6.1 Error reports.** Useful context and data minimisation both matter when collecting errors. [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+- **6.2 External checks.** A working home page can mask a broken service behind it. [Google SRE on monitoring](https://sre.google/sre-book/monitoring-distributed-systems/)
+- **6.3 Background work.** Completion age measures whether work is reaching users on time. [Prometheus alerting practices](https://prometheus.io/docs/practices/alerting/) [AWS on queue backlogs](https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/)
+- **6.4 Remaining capacity.** Saturation may predict failures before the error rate changes. [Google SRE on monitoring](https://sre.google/sre-book/monitoring-distributed-systems/)
+- **6.5 Alert routing.** Unnecessary interruptions make important alerts easier to miss. [Prometheus alerting practices](https://prometheus.io/docs/practices/alerting/) [Google SRE on call](https://sre.google/workbook/on-call/)
 
-On the day, nobody has time to look everywhere. Start: always.
+## 7. Traffic and costs
 
-- **6.1 Errors:** Errors on the server and in the browser are collected, without passwords or personal data. Done when a test error arrived. ([DEV, before launching any app](https://dev.to/shayy/my-checklist-before-launching-any-app-2a8h); [DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **6.2 Is it up:** A service outside your server opens the main page and one that uses the database, every few minutes. Done when switching the test site off sent a message. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f); [Vadim Kravcenko, launch day](https://vadimkravcenko.com/en/the-launch-day/))
-- **6.3 Jobs:** Scheduled jobs and queues send a message when they stop or grow. Done when a stopped job was noticed. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **6.4 Full:** A message before the disk, the memory or a plan's limit is full. Done when the limits are set. ([Google SRE book, launch checklist](https://sre.google/sre-book/launch-checklist/))
-- **6.5 Few alerts:** Each message needs an act. The rest goes to a list. Done when the owner has agreed to them. (no source, a judgement call)
+- **7.1 Demand estimate.** Visitor counts alone hide calls per visit and simultaneous work. Choose a surge based on campaign reach. [Google SRE launch checklist](https://sre.google/sre-book/launch-checklist/)
+- **7.2 Load rehearsal.** A safe rehearsal checks likely peaks and recovery without deliberately exhausting shared systems. [Google SRE launch checklist](https://sre.google/sre-book/launch-checklist/) [AWS on scalability testing](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel12-bp03.html)
+- **7.3 Usage limits.** Limits can apply to a user, tenant, operation or total spend. Pick boundaries appropriate to the risk. [OWASP on resource limits](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)
+- **7.4 Overload response.** Retries can amplify overload. A timeout leaves uncertainty about whether a write succeeded. [AWS on safe retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) [AWS on idempotent operations](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_prevent_interaction_failure_idempotent.html)
+- **7.5 Optional work.** Graceful degradation protects critical work when capacity is scarce. [Google SRE on overload](https://sre.google/sre-book/handling-overload/)
+- **7.6 Spending controls.** A budget notification alone cannot enforce a ceiling. Check each service's actual controls. [Google Cloud budget alerts](https://docs.cloud.google.com/billing/docs/how-to/budgets) [OWASP on resource limits](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)
 
-## 7. More visitors than usual
+## 8. Deployment and reversal
 
-Launches bring peaks, and Google writes of some that were many times larger than planned. Start: always.
+- **8.1 Release procedure.** Repeatable steps avoid relying on the original developer's memory. [DORA on deployment automation](https://dora.dev/capabilities/deployment-automation/)
+- **8.2 Fallback.** A first launch may have no previous version. The owner selects a viable fallback. [Microsoft on safe rollback](https://learn.microsoft.com/en-us/azure/well-architected/operational-excellence/safe-deployments)
+- **8.3 Data compatibility.** A code rollback can fail after an incompatible schema change. [AWS on compatible schema changes](https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/dl.ads.5-ensure-backwards-compatibility-for-data-store-and-schema-changes.html) [DORA on database changes](https://dora.dev/capabilities/database-change-management/)
+- **8.4 Rollout stages.** Limited exposure helps reveal problems before they affect everyone. Low traffic can make comparisons uncertain. [Google SRE on canary releases](https://sre.google/workbook/canarying-releases/)
+- **8.5 Production secrets.** A clean search cannot prove a key was never exposed. Publishable identifiers and credentials have different roles. [OWASP secrets management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)
+- **8.6 Production settings.** Environment-specific settings can differ from a tested build. OAuth redirects and payment callbacks warrant explicit checks. [DORA on deployment automation](https://dora.dev/capabilities/deployment-automation/) [OAuth 2.0 security practices](https://www.rfc-editor.org/rfc/rfc9700.html) [Stripe go-live checklist](https://docs.stripe.com/get-started/checklist/go-live)
 
-- **7.1 Expected number:** Write down how many visitors an hour you expect, and what ten times that would be. Done when the number is in the audit. ([Google SRE book, launch checklist](https://sre.google/sre-book/launch-checklist/); no source, a judgement call)
-- **7.2 Tried with load:** On a test copy with real sizes, play the main path with that number. Done when the first thing that gives way is known. ([Google SRE book, reliable launches](https://sre.google/sre-book/reliable-product-launches/))
-- **7.3 Limits:** Sign-in, codes, search and uploads have a limit for each person. Done when a script is stopped, and a normal user isn't. ([Google SRE book, reliable launches](https://sre.google/sre-book/reliable-product-launches/); no source, a judgement call)
-- **7.4 Polite failure:** When something is too busy, the app says so and doesn't try again in an endless loop. Done when repeated tries wait longer each time. ([Google SRE book, reliable launches](https://sre.google/sre-book/reliable-product-launches/))
-- **7.5 Something to switch off:** Heavy extras can be switched off without a deploy. Done when it was tried. ([Google SRE book, reliable launches](https://sre.google/sre-book/reliable-product-launches/))
-- **7.6 Bills:** Services that charge by use have a limit or an alert. Done when a surprise bill has a ceiling. (no source, a judgement call)
+## 9. Trust and safety
 
-## 8. Going live and going back
+- **9.1 Privacy information.** Timing and disclosures depend on applicable law and data source. CNIL illustrates GDPR transparency duties. [CNIL on GDPR transparency](https://cnil.fr/en/informing-data-subjects)
+- **9.2 Terms and policies.** Payment providers may impose disclosure rules alongside local law. Obtain qualified review for the applicable markets. [Stripe website checklist](https://docs.stripe.com/get-started/checklist/website)
+- **9.3 Tracking choices.** Which technologies need consent depends on jurisdiction and purpose. France's regulator illustrates how to test choices. [CNIL tracker guidance for France](https://www.cnil.fr/sites/default/files/atoms/files/recommandation-cookies-et-autres-traceurs.pdf)
+- **9.4 Business contact.** Required details depend on provider and market. Publish only approved business contacts. [Stripe website checklist](https://docs.stripe.com/get-started/checklist/website)
+- **9.5 Security review.** A scoped verification standard helps choose controls. Owner risk acceptance does not turn a failing test into a pass. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 
-Trouble often follows a change, so the way back matters as much as the way in. Start: always.
+## 10. Payments
 
-- **8.1 One command:** Deploying is one known command or button, and the steps are written down. Done when somebody else could do it. ([Google SRE book, launch checklist](https://sre.google/sre-book/launch-checklist/))
-- **8.2 Way back:** The last version can be brought back quickly, and that was tried. Done when the time it took is written down. ([Google SRE book, reliable launches](https://sre.google/sre-book/reliable-product-launches/))
-- **8.3 Database first:** Changes to the database fit the old and the new version. Done when going back loses no data. (no source, a judgement call)
-- **8.4 A few first:** Open to a small group, one city or one country, then to more. Done when the audit names the groups and what must be true between them. ([Google SRE book, reliable launches](https://sre.google/sre-book/reliable-product-launches/))
-- **8.5 Secrets:** Live keys are new, live only on the server and were never in the code. Done when a search of the history finds none. (no source, a judgement call)
+- **10.1 Provider readiness.** Charging and receiving payouts can have distinct eligibility checks. Stripe exposes separate account fields. [Stripe account fields](https://docs.stripe.com/api/accounts/object)
+- **10.2 Test purchase and refund.** Stripe prohibits testing with real payment details in live mode. Simulated refunds and failures exercise the integration safely. [Stripe test environments](https://docs.stripe.com/testing) [Stripe on refunds](https://docs.stripe.com/refunds)
+- **10.3 Prices and promises.** Clear pricing includes currency and material conditions. Use actual regional offers for the comparison. [Stripe website checklist](https://docs.stripe.com/get-started/checklist/website) [US FTC advertising guidance](https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business)
+- **10.4 Payment notifications.** Sandbox and live destinations can differ. Delivery order and uniqueness cannot be assumed. [Stripe go-live checklist](https://docs.stripe.com/get-started/checklist/go-live) [Stripe webhook guidance](https://docs.stripe.com/webhooks)
 
-## 9. Rules and trust
+## 11. Discovery and measurement
 
-Payment companies, app shops and users all look for this. Start: always.
+- **11.1 Search visibility.** Meeting technical requirements makes a page eligible. Search engines decide whether to index it. [Google Search technical requirements](https://developers.google.com/search/docs/essentials/technical) [Google Search on canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) [Google Search on restricting access](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share)
+- **11.2 Link previews.** Open Graph defines metadata fields. Image cropping and presentation depend on the receiving app. [Open Graph protocol](https://ogp.me/)
+- **11.3 Site icons.** Browsers choose among available icons. Home-screen installation applies only where supported. [HTML icon links](https://html.spec.whatwg.org/multipage/links.html#rel-icon) [W3C web application manifest](https://www.w3.org/TR/appmanifest/)
+- **11.4 Launch events.** A debug view can validate event delivery. Analytics tools and event names are project choices. [Google Analytics DebugView](https://support.google.com/analytics/answer/7201382?hl=en)
 
-- **9.1 Privacy page:** It says what the app really does. A lawyer reads it. Done when it opens from every page and at sign-up. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **9.2 Terms:** They cover price, ending, refunds and what isn't allowed. A lawyer reads them. Done when the owner has the lawyer's word. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **9.3 Cookies:** Where the law asks for a yes, nothing that needs one is set before it. Done when a fresh visit shows only what is needed. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **9.4 Contact:** A name, an address and a way to reach a person. Done when a test message was answered. (no source, a judgement call)
-- **9.5 Security basics:** Go through a security checklist before strangers come. Done when each open point has the owner's decision. ([Google SRE book, launch checklist](https://sre.google/sre-book/launch-checklist/); no source, a judgement call)
+## 12. Support readiness
 
-## 10. Money
+- **12.1 Help route.** A user who cannot sign in may still need help accessing the service. [GOV.UK user support guidance](https://www.gov.uk/service-manual/helping-people-to-use-your-service/set-up-and-manage-user-support)
+- **12.2 Common questions.** Use actual user questions and product risks to decide which answers to prepare. [GOV.UK user support guidance](https://www.gov.uk/service-manual/helping-people-to-use-your-service/set-up-and-manage-user-support)
+- **12.3 Incident messages.** Prepared language reduces delays when responders have incomplete information. [Atlassian incident message templates](https://www.atlassian.com/incident-management/incident-communication/templates)
+- **12.4 Launch coverage.** Staffing follows promised response times and expected demand. [Google SRE on call](https://sre.google/workbook/on-call/) [GOV.UK user support guidance](https://www.gov.uk/service-manual/helping-people-to-use-your-service/set-up-and-manage-user-support)
 
-A failed first payment is a lost customer. Start: only if people pay.
+## 13. Announcements
 
-- **10.1 Account open:** The payment company has confirmed the business, and payouts are set. Done when the owner has seen it. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **10.2 One real payment:** The owner buys once with a real card and refunds it. Done when money, receipt and access are right, both ways. (no source, a judgement call)
-- **10.3 Prices agree:** Price page, checkout, mail and terms say the same. Done when one comparison, no difference. (no source, a judgement call)
+- **13.1 Pilot feedback.** A small audience can identify unmet needs before support demand grows. [GOV.UK beta phase](https://www.gov.uk/service-manual/agile-delivery/how-the-beta-phase-works)
+- **13.2 Channels.** Channel choice is a project decision. Community rules vary and can change. [Y Combinator on launching](https://www.ycombinator.com/blog/startup-school-week-4-recap-kat-manalac-and-gustaf-alstromer)
+- **13.3 Announcement drafts.** A clear invitation should set expectations that the released product can meet. [Y Combinator on launching](https://www.ycombinator.com/blog/startup-school-week-4-recap-kat-manalac-and-gustaf-alstromer) [US FTC advertising guidance](https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business)
+- **13.4 Claims and endorsements.** US FTC guidance illustrates substantiation duties. Other markets and platforms may impose additional conditions. [US FTC advertising guidance](https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business)
+- **13.5 Mailing audience.** An opt-in launch list is a project safeguard. Sender requirements and applicable marketing rules still need review. [Gmail sender guidelines](https://support.google.com/a/answer/81126?hl=en) [Amazon SES suppression lists](https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html)
 
-## 11. Found and shared
+## 14. Launch day
 
-Everything you post on the day is a link. Start: always.
+- **14.1 Final decision.** A deliberate hold is a valid decision. Fresh evidence matters as configuration changes. [Google SRE launch checklist](https://sre.google/sre-book/launch-checklist/)
+- **14.2 Change control.** Concurrent changes complicate diagnosis. A release freeze is a project choice. [Google SRE on release engineering](https://sre.google/sre-book/release-engineering/) [DORA on small batches](https://dora.dev/capabilities/working-in-small-batches/)
+- **14.3 Support response.** A defined target makes missed requests visible without assuming continuous staffing. [GOV.UK user support guidance](https://www.gov.uk/service-manual/helping-people-to-use-your-service/set-up-and-manage-user-support)
+- **14.4 Launch log.** A shared record lets responders reconstruct what changed while investigating failures. [Google SRE on incident command](https://sre.google/sre-book/managing-incidents/) [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+- **14.5 Live verification.** A healthy build in staging cannot verify production routing or configuration. [DORA on deployment automation](https://dora.dev/capabilities/deployment-automation/) [Google SRE on canary releases](https://sre.google/workbook/canarying-releases/)
 
-- **11.1 Open to search:** The "keep out" setting from building is gone from public pages, and the sitemap is there. Done when a check of three pages passes. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **11.2 Preview:** Title, text and a picture of 1200 by 630 pixels for the home page and the pages that people share. Done when test links in two apps look right. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f); [Meta, pictures for shared links](https://developers.facebook.com/docs/sharing/webmasters/images))
-- **11.3 Icon:** The small icon shows in the browser and on a phone's home screen. Done when both were looked at. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **11.4 Numbers:** Sign-ups, first useful results and where people came from are counted. Done when a test visit shows in each. ([DEV, before launching any app](https://dev.to/shayy/my-checklist-before-launching-any-app-2a8h); [Vadim Kravcenko, launch day](https://vadimkravcenko.com/en/the-launch-day/))
+## 15. First week
 
-## 12. Ready for people
-
-Early users forgive faults when somebody answers. Start: always.
-
-- **12.1 One place:** One address or button for help and ideas, easy to find in the app. Done when a test message arrived. ([DEV, before launching any app](https://dev.to/shayy/my-checklist-before-launching-any-app-2a8h); [Vadim Kravcenko, launch day](https://vadimkravcenko.com/en/the-launch-day/))
-- **12.2 Answers ready:** Short true answers to the ten likely questions: price, data, safety, what is missing. Done when the owner has read them. ([Vadim Kravcenko, launch day](https://vadimkravcenko.com/en/the-launch-day/))
-- **12.3 Trouble messages:** Ready texts for "we're looking", "part of it is down" and "it's repaired", with the time of the next message. Done when they are where the owner can reach them if the site is down. ([Atlassian, messages in an incident](https://www.atlassian.com/incident-management/incident-communication/templates))
-- **12.4 Who watches:** Names and hours for the first three days. Done when nobody is alone for longer than they can be. (no source, a judgement call)
-
-## 13. Telling people
-
-One launch is rarely enough, and strangers teach more than friends. Start: always.
-
-- **13.1 Quiet launch first:** Friends first, then a small group of strangers, then everyone. Done when what each group said is written down. ([Y Combinator, launching and growth](https://www.ycombinator.com/blog/startup-school-week-4-recap-kat-manalac-and-gustaf-alstromer))
-- **13.2 One or two places:** Choose where your users already are, and read the rules there. Done when the list has at most three. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f); [Y Combinator, launching and growth](https://www.ycombinator.com/blog/startup-school-week-4-recap-kat-manalac-and-gustaf-alstromer))
-- **13.3 Texts ready:** One short text for each place, written as you talk: what it does, for whom, what is still rough. Done when the owner has approved each. The agent posts nothing. ([DEV, before launching any app](https://dev.to/shayy/my-checklist-before-launching-any-app-2a8h); [Vadim Kravcenko, launch day](https://vadimkravcenko.com/en/the-launch-day/); [Y Combinator, launching and growth](https://www.ycombinator.com/blog/startup-school-week-4-recap-kat-manalac-and-gustaf-alstromer))
-- **13.4 True words:** No invented numbers, users or praise. No asking for votes. Done when each claim has a source. ([Vadim Kravcenko, launch day](https://vadimkravcenko.com/en/the-launch-day/))
-- **13.5 Your own list:** Mail to people who asked to hear from you, and to nobody else. Done when the list shows when each said yes. ([Y Combinator, launching and growth](https://www.ycombinator.com/blog/startup-school-week-4-recap-kat-manalac-and-gustaf-alstromer); [Indie Hackers, a launch checklist](https://www.indiehackers.com/post/the-saas-launch-checklist-i-share-with-every-founder-friend-382fa22573))
-
-## 14. The day
-
-Fewer changes, more watching. Start: on the day.
-
-- **14.1 Last look:** Go or no go list, newest backup, alerts on, a fresh sign-up. Done when each line has a time. ([Google SRE book, launch checklist](https://sre.google/sre-book/launch-checklist/))
-- **14.2 Hands off:** Only repairs go live. Done when the list of changes for the day is short. (no source, a judgement call)
-- **14.3 Answer:** Reply fast and kindly in the first hours. Done when no question is older than the owner's own limit. ([Vadim Kravcenko, launch day](https://vadimkravcenko.com/en/the-launch-day/))
-- **14.4 Write it down:** What happened, when, and what people asked. Done when the notes exist the same evening. (no source, a judgement call)
-
-## 15. The week after
-
-A launch starts the work. Start: in the first week.
-
-- **15.1 Repair and say so:** Repair what people reported, and tell them. Done when each reporter got an answer. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **15.2 Look at the path:** How many came, signed up, got the first result and came back. Done when the biggest loss is named. ([Indie Hackers, a launch checklist](https://www.indiehackers.com/post/the-saas-launch-checklist-i-share-with-every-founder-friend-382fa22573); [Y Combinator, launching and growth](https://www.ycombinator.com/blog/startup-school-week-4-recap-kat-manalac-and-gustaf-alstromer))
-- **15.3 Where from:** Which place brought people who stayed. Done when the next step uses it. ([DEV, the launch checklist](https://dev.to/joncphillips/the-launch-checklist-2l9f))
-- **15.4 Take away:** Test switches, extra rights and temporary limits are gone. Done when the list is empty. (no source, a judgement call)
-- **15.5 Next launch:** Each larger feature or city is a small launch again. Done when the date and the group are chosen. ([Y Combinator, launching and growth](https://www.ycombinator.com/blog/startup-school-week-4-recap-kat-manalac-and-gustaf-alstromer))
-
-## What the sources are
-
-Google's book describes launches at a very large company. Two chapters were read in summary, and only what fits a small team was used. The posts by founders are one person's experience each. The page by Google on mail holds Gmail's own rules, and other mailboxes have theirs. Legal pages differ by country, so the list says what to ask a lawyer, not what the law is.
+- **15.1 Reported problems.** A recorded outcome prevents reports from disappearing between support and engineering. [GOV.UK user support guidance](https://www.gov.uk/service-manual/helping-people-to-use-your-service/set-up-and-manage-user-support) [DORA on test automation](https://dora.dev/capabilities/test-automation/)
+- **15.2 Journey results.** A return rate needs time to observe returning users. A completion rate depends on a clear start and end. [GOV.UK on completion rates](https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate)
+- **15.3 Channel results.** Incomplete attribution can distort comparisons. Treat observed associations cautiously. [GOV.UK on service data](https://www.gov.uk/service-manual/measuring-success/using-data-to-improve-your-service-an-introduction)
+- **15.4 Temporary changes.** Access granted for emergencies should expire. Some operational controls are worth retaining. [AWS on emergency access](https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/ag.sad.5-implement-break-glass-procedures.html) [Microsoft on feature flags](https://learn.microsoft.com/en-us/devops/operate/progressive-experimentation-feature-flags)
+- **15.5 Next launch.** A launch review can improve the next rollout even when no date has been set. [Google SRE on postmortems](https://sre.google/sre-book/postmortem-culture/) [Google SRE on reliable launches](https://sre.google/sre-book/reliable-product-launches/)

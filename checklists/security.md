@@ -1,214 +1,247 @@
-# Security checklist for any project: 16 tasks for Claude Code
+# Security checklist
 
-A general checklist for websites and web apps. It knows nothing about this project, so look first and skip what doesn't fit. It lowers the risk. It doesn't prove that an app is safe, and it doesn't replace a test by a person who does this for a living.
+Use this list to review the protections in a website or web app. It reduces risk but cannot establish that the app is safe or replace an independent assessment.
 
 ## How to work
 
-1. Start with task 1. It changes no code. Show the owner the audit, then wait for their word on which tasks to do.
-2. If you find a hole that a stranger could use today, stop and tell the owner at once, in private. Don't write it into a public repository, issue or pull request.
-3. Skip any task or item that doesn't apply, and say why in the audit. "START: only if" tells you when a whole task can go.
-4. The project's own rules, in CLAUDE.md, AGENTS.md or its docs, come before this list. If one clashes with an item, follow the project and note it.
-5. One pull request per task, in the order the audit gives. Don't merge or deploy without the owner's word.
-6. Test only on your own copy, with made-up data. Never attack the live site, and never test a service that belongs to someone else.
-7. Never print, copy or commit a secret, also not in the audit. Name the file and the kind of secret, not its value.
-8. Don't change password rules, live settings, DNS, access rights, stored data or keys. Put those as questions or steps for the owner. Ask before adding a package or a service.
-9. "DONE WHEN" is the test. Write an automatic test where you can, and see it fail before the fix.
-10. If you can't check something, say so. Don't tick it.
+1. Start with task 1. Produce only the audit. Give the owner up to three priority findings, then the full table. Wait for their choice of tasks before making changes.
+2. Read the project's rules in `CLAUDE.md`, `AGENTS.md` and its docs first. Note any conflict with this list and follow the project's rules. Each task's START line tells you when it applies.
+3. Record each later item by number, location, status, evidence or reason, and next step. Use one status per item. A confirmed failure takes priority over missing evidence. Include the date, revision and environment so someone can repeat the checks.
+4. For each approved implementation task, open one pull request. Repeat the relevant DONE WHEN checks and update the audit. Tick only Verified items. Keep owner-only and untested work visible in the audit. Don't merge or deploy without the owner's approval.
+5. Keep findings private. If you find an urgent exposure, stop and alert the owner privately. Never put sensitive details in a public issue, repository or pull request.
+6. Only use an isolated copy with synthetic data, fake keys and simulated external services. Never test the live site or an external service. Use existing, redacted evidence for production settings. Leave live checks, account changes and incident response to the owner.
+7. Keep secrets and personal data out of output, including test logs. Identify a secret by kind and location only. Ask before adding packages or services. Leave changes to password policy, permissions, live settings, DNS, real data and keys to the owner.
+8. Where possible, show a failing regression test before fixing the issue. Include a case that should succeed as well as one that should be refused. For owner-only work, record the evidence needed and wait for confirmation.
+
+| Status | When to use it |
+| --- | --- |
+| Open | You found a gap. Record what happened and what should happen. |
+| Verified | The full DONE WHEN check passed. Cite the test, observation or file that proves it. |
+| Unverified | Evidence is missing or partial. Say what is missing and who can check it. |
+| Doesn't apply | The feature or condition is absent. Give the reason, even for a skipped task. |
 
 ## Task 1 of 16: Know what to protect
 
-START: always, and before any code.
-GOAL: a short audit the owner can read, so work goes first where an attack would hurt most.
+START: always, before making changes.
 
-- [ ] 1.1 **Audit file.** Write docs/security-audit.md: what the app stores, who uses it, what an attacker would want, and which parts face the internet. Never copy a secret, a password or a person's data into it. If the repository is public, keep the file out of it and give the audit to the owner another way. DONE WHEN the owner can read it in five minutes and nothing in it helps a stranger.
-- [ ] 1.2 **Every way in.** List each route, form, webhook, API, job, command, admin page, file upload and AI tool, with who may use it. DONE WHEN each one in the code is on the list, with Public, Signed in, Owner only or Admin only beside it.
-- [ ] 1.3 **The five worst days.** Name the five things that would hurt most, such as an account taken over, one customer reading another's data, a leaked key or lost data. Say what stops each one today. DONE WHEN each has a line that says what stops it, or "nothing yet".
-- [ ] 1.4 **Every item below.** Mark it Applies, Already done, or Doesn't apply. Prove each "done" with a file and line, or a test. DONE WHEN no item is without a mark, and none is marked done from memory.
-- [ ] 1.5 **Order.** Put the gaps in order by how bad and how easy they are for a stranger. List what only the owner can check, such as settings at the host. DONE WHEN the owner has read the audit and said which tasks to start.
+GOAL: identify the data and actions most at risk and give the owner a private, prioritised audit.
+
+- [ ] 1.1 **Private audit.** Prepare a dated report with a short summary in a private location outside version control, or give it directly to the owner in a private conversation. Describe the app, roles, sensitive data and exposure. DONE WHEN the owner has a private summary free of secrets and personal records.
+- [ ] 1.2 **Every way in.** List routes, forms, webhooks, APIs, jobs, commands, admin pages, uploads and AI tools from the project. DONE WHEN each entry names the allowed actor, action and resource scope. Flag unknown rules.
+- [ ] 1.3 **Highest risks.** Describe up to five plausible harms, such as account loss, disclosure across customers or lost data. DONE WHEN each has an affected party, a current safeguard and any gap in evidence.
+- [ ] 1.4 **Every item below.** Use the four statuses for every item from task 2 onwards. DONE WHEN the private report covers each number and cites a test, file, observed setting or a reason for missing evidence.
+- [ ] 1.5 **Order.** Rank gaps by impact and likelihood. Separate changes the project can make from settings only the owner can confirm. DONE WHEN each top risk has a proposed task, responsible person and verification step.
 
 ## Task 2 of 16: Who may do what
 
 START: always.
-GOAL: nobody reads or changes anything that isn't theirs, also when they change an id in the address.
 
-- [ ] 2.1 **Every route.** The server checks who is asking and what they may do. A hidden button is not a check. DONE WHEN a test calls each route that isn't public without signing in, and as the wrong person, and is refused.
-- [ ] 2.2 **Records by id.** Look a record up through its owner ("this user's invoice 7"), never by id alone. Another person's record answers like one that doesn't exist. DONE WHEN a test with two users covers reading, changing, deleting and exporting each kind of record.
-- [ ] 2.3 **New routes.** Refuse by default. A route without a rule is closed, not open. DONE WHEN a test lists all routes and fails when a new one has no rule and isn't on the public list.
-- [ ] 2.4 **Fields a user may set.** Accept only named fields. Role, owner, price, status and verified are never taken from a form. DONE WHEN a test sends each of these fields and nothing changes.
-- [ ] 2.5 **Customers side by side.** Where many customers share one database, take the customer from the session or the address, never from a form. Add a second barrier in the database if it offers one, such as row-level security, with an app user that can't switch it off. DONE WHEN a test shows that no query, cache entry, file or job of one customer reaches another's.
-- [ ] 2.6 **Admin area.** Two-factor sign-in, a role checked on the server for each request, and no way to become admin from a form. DONE WHEN a normal user gets the same answer as for a page that doesn't exist.
-- [ ] 2.7 **Taking access away.** An admin can suspend an account or a page and remove a person, and the person can't undo it. DONE WHEN a test suspends an owner, who then can't sign in or publish again.
-- [ ] 2.8 **Jobs and commands.** Work done later in a queue checks again that the customer and the permission still hold. DONE WHEN a test removes the permission between the request and the job, and the job does nothing.
+GOAL: each person or service can read and change only what the project allows.
+
+- [ ] 2.1 **Every route.** Check identity and permission on the server for each protected action. Include machine clients and delegated actors. DONE WHEN tests show an allowed actor succeeds while unauthorised cases, including anonymous callers where sign-in is required, disclose no protected data and make no change.
+- [ ] 2.2 **Records by ID.** Look up records within the caller's permitted scope or apply an explicit object-level policy. DONE WHEN tests with two accounts cover permitted and prohibited reads, changes, deletions and exports without disclosing private record details.
+- [ ] 2.3 **New routes.** Require an explicit public or protected rule for each new route. DONE WHEN a route-coverage test flags an unclassified route and the server denies access by default.
+- [ ] 2.4 **Fields a user may set.** Accept only fields permitted for this actor and action. Derive protected values such as owner, price and role from trusted state. DONE WHEN an allowed update succeeds and a mixed submission never changes protected fields, even if the whole request is rejected.
+- [ ] 2.5 **Customer isolation.** Validate membership in the selected customer or workspace on the server. Scope database access, caches, files and jobs to that verified context. DONE WHEN tests using two customers with overlapping record numbers keep all four paths separate.
+- [ ] 2.6 **Admin area.** Require the admin role and the project's multi-factor check for each admin function. DONE WHEN a verified admin succeeds, and both an ordinary user and an admin missing the extra check are refused.
+- [ ] 2.7 **Taking access away.** Enforce suspension and membership removal on existing sessions and future actions. DONE WHEN a suspended test user loses access within the documented window, including on an already open device.
+- [ ] 2.8 **Jobs and commands.** Run delayed work under the intended identity. Recheck current permissions for user-delegated actions. DONE WHEN withdrawing a test permission before a queued action prevents the action and records a safe outcome.
+- [ ] 2.9 **Fields a user may see.** Return only fields the caller may read, including nested objects, list views and exports. DONE WHEN two roles with different rights to the same record receive the expected fields in the actual response, including nested data.
 
 ## Task 3 of 16: Accounts and sign-in
 
 START: only if people have accounts.
-GOAL: a stolen or guessed password alone isn't enough to take an account, and the real owner notices.
 
-- [ ] 3.1 **Password rules.** Length and a check against leaked passwords. NIST asks for at least 15 characters where the password is the only factor, no forced mix of symbols and no regular changes. If today's rules differ, put it to the owner as a question. DONE WHEN leaked passwords are refused, and any change of the rules is the owner's word.
-- [ ] 3.2 **Limit on tries.** Count failed sign-ins per account and per address, also when they come from many addresses. The right person still gets in through reset. DONE WHEN tests show the limit for one account from many addresses, and for one address trying many accounts.
-- [ ] 3.3 **Same answer.** Sign-in and reset answer the same, and as fast, whether or not the account exists. DONE WHEN a test compares both answers.
-- [ ] 3.4 **Reset.** A random link or code that works once, ends soon, is stored hashed, and is built from a fixed domain, not from the request. All other sessions end afterwards. DONE WHEN tests cover a used, an expired and a changed link.
-- [ ] 3.5 **Change of email, phone or password.** Ask for the current password or second factor first. Tell the old address, with a way to report it. DONE WHEN a test with an open session but no password changes nothing, and the old address gets a mail.
-- [ ] 3.6 **Second factor.** Offer passkeys or an authenticator app. Admins must use one. Trying codes is limited, and backup codes are shown once. DONE WHEN a test shows that an admin without it reaches no admin page.
-- [ ] 3.7 **Codes by message.** Random, at least 6 digits, stored hashed, short-lived, few tries, and tied to one person and one purpose. The message says what the code does and that nobody will ask for it. DONE WHEN tests cover wrong, expired, used twice, and two tries at the same moment.
-- [ ] 3.8 **Sign-in with Google and others.** Join it to an existing account only when both sides have a confirmed email. DONE WHEN a test with an unconfirmed email makes no link.
+GOAL: protect sign-in, account linking and recovery, including changes to the factors people use.
+
+- [ ] 3.1 **Password rules.** Compare the policy with NIST guidance. Check for a minimum of 15 characters when a password alone can sign users in, or at least 8 when a second factor is always required. Look for a blocklist of common and compromised passwords. Flag forced character mixes, periodic expiry or failure to require a change after compromise. DONE WHEN the policy meets these checks and tests confirm the length boundaries and blocklist. Record differences as Open for the owner without changing policy.
+- [ ] 3.2 **Limit on tries.** Limit failed sign-ins per account and by request source. Keep recovery available with its own limits. DONE WHEN isolated tests confirm both limits, expiry of the restriction and a working recovery path.
+- [ ] 3.3 **Same answer.** Keep failure responses indistinguishable for known and unknown accounts within each sign-in or recovery flow. DONE WHEN paired fixtures return equivalent public status, wording and redirects, with no obvious account-dependent timing difference.
+- [ ] 3.4 **Reset.** Use a short-lived, random, single-use reset link or code, protected in storage. Build links from a trusted origin. Revoke prior sessions after reset. DONE WHEN a valid reset succeeds once, expired or altered links fail and previous sessions no longer work.
+- [ ] 3.5 **Sensitive account changes.** Require fresh proof of identity before changing a password, email, phone or factor. Verify a new destination and notify the old one where applicable. DONE WHEN an existing session alone cannot make the change, new destinations require verification and the expected notice reaches a test inbox.
+- [ ] 3.6 **Second factor and recovery.** Offer a strong second factor and require it for admins. Protect enrolment, replacement and recovery. Rate-limit attempts and make backup codes single-use. DONE WHEN tests cover normal entry, a missing factor, replacement without fresh proof and a reused backup code.
+- [ ] 3.7 **Codes by message.** For short verification codes, use a secure generator and at least six random decimal digits or equivalent. Do not count email verification alone as a second authentication factor. Protect them in storage and bind each to a person, purpose and short expiry. Limit guesses and resends. DONE WHEN tests cover wrong, expired, wrong-purpose and concurrent uses, with at most one success.
+- [ ] 3.8 **Sign-in with an identity provider.** Use the provider's validated identity. For OpenID Connect, store issuer and subject together. Require an explicit linking decision and fresh proof of both accounts. DONE WHEN matching verified emails alone never link accounts, cancellation leaves both unchanged and a confirmed link works.
+- [ ] 3.9 **Password storage.** If the app stores passwords, use a maintained password hasher with unique salts and approved cost settings, such as Argon2id where supported. DONE WHEN registration, reset and password changes all use the hasher. Two test accounts with the same password have distinct stored hashes and both verify without logging the values.
+- [ ] 3.10 **OAuth and OpenID Connect callbacks.** Use a maintained client, registered redirects and request-bound callback checks. Use PKCE with S256 for code flow where supported and require PKCE for public clients. DONE WHEN provider fixtures accept the intended exchange, refuse a mismatched or reused transaction and preserve the prior account on cancellation.
+- [ ] 3.11 **Passkeys.** For WebAuthn use the platform's verification library, require fresh challenges and check the expected origin, relying party and user verification policy. DONE WHEN local authenticator tests cover enrolment, sign-in, removal, cancellation and recovery without silently reducing required assurance.
 
 ## Task 4 of 16: Sessions and cookies
 
-START: only if people have accounts.
-GOAL: a session can't be read, shared or kept longer than needed.
+START: if the app uses sessions or browser credentials, including guest sessions.
 
-- [ ] 4.1 **Session cookie.** Secure, HttpOnly, SameSite Lax or Strict, and only for the host that needs it, not for all subdomains. DONE WHEN a test reads the header and checks each flag.
-- [ ] 4.2 **Where it is kept.** No session, token or key in localStorage, in a link or in a log. DONE WHEN a search of the code and the logs finds none.
-- [ ] 4.3 **New session.** Give a new session id at sign-in and whenever rights change. Sign-out ends it on the server. DONE WHEN a test uses the old id after each and is refused.
-- [ ] 4.4 **End.** Sessions end after a time without use. A user can sign out other devices, and a new password does it for them. DONE WHEN tests cover both.
-- [ ] 4.5 **Requests from other sites.** Another site can't send a request that changes something: use a protection token or a check of where the request comes from. The only exceptions are routes that check a signature or a key instead. DONE WHEN the list of exceptions is short, and each has its reason beside it.
+GOAL: protect sessions from disclosure and end them when access expires or is revoked.
+
+- [ ] 4.1 **Session cookie.** Use host-only session cookies with `Secure`, `HttpOnly` and an explicit `SameSite` policy. Prefer Lax or Strict. Document necessary cross-site flows. DONE WHEN header checks verify the flags and tests cover sign-in and any supported cross-site return.
+- [ ] 4.2 **Where it is kept.** Keep session IDs, bearer tokens and private keys out of browser-readable persistent storage, URLs and logs. Treat necessary one-time links as sensitive. DONE WHEN synthetic credential markers are absent from persistent browser storage, ordinary URLs and captured logs. Report only locations of any findings.
+- [ ] 4.3 **New session.** Rotate the session ID on sign-in and privilege changes. End the session on the server at sign-out. DONE WHEN a test confirms the previous ID is invalid after each transition.
+- [ ] 4.4 **Session lifetime.** Enforce idle and absolute timeouts on the server. Allow revoking other sessions and enforce password reset revocation. DONE WHEN tests advance a controlled clock past each limit and check revocation on a second device.
+- [ ] 4.5 **Cross-site requests.** Protect state changes that use automatically sent credentials with the framework's CSRF controls. Keep GET requests free of requested state changes. DONE WHEN a valid submission works, missing or invalid proof causes no change and each exemption names its independent protection.
+- [ ] 4.6 **Token validation.** For signed tokens use a maintained verifier configured for the expected token type, algorithms, issuer, audience and validity window. DONE WHEN isolated fixtures accept the intended token and deny a different audience, expired validity or wrong token purpose before any action.
+- [ ] 4.7 **Refresh and revocation.** Define expiry, storage and withdrawal for refresh credentials. Follow the provider's binding or rotation requirements. DONE WHEN a local provider simulation shows renewal works only for the intended grant, replay handling follows policy and revocation prevents new access.
 
 ## Task 5 of 16: What comes in and what goes out
 
 START: always.
-GOAL: text from outside stays text. It never becomes a query, a script, a command or an address to go to.
 
-- [ ] 5.1 **Checking input.** Check type, length and allowed values on the server for each field, address parameter and file. DONE WHEN a test sends too long, missing and wrong values to each form and gets a clear refusal.
-- [ ] 5.2 **Database queries.** Values go in as parameters. Column names and sort orders come from a fixed list. DONE WHEN a search for raw queries finds none with outside text in it.
-- [ ] 5.3 **Text on a page.** Escape by default. List each place that prints raw HTML and say why it is safe. DONE WHEN a test saves a script as a name, and every page, mail and export shows it as text.
-- [ ] 5.4 **Data inside scripts.** Use the framework's safe way to put data into a script or structured data. DONE WHEN a test with "</script>" in a name breaks nothing.
-- [ ] 5.5 **Links people enter.** Accept only http and https, also in imported data. Never javascript: or data:. DONE WHEN a test with each of them is refused or stored as empty.
-- [ ] 5.6 **Going back to a page.** A "next" or "return to" address may only lead to this site. DONE WHEN a test with an outside address lands on the home page.
-- [ ] 5.7 **Commands, paths and stored objects.** No outside text in a shell command, a file path or a function that rebuilds objects. DONE WHEN a search finds none, or each has a fixed list in front of it.
+GOAL: handle incoming values as data and keep them separate from code.
+
+- [ ] 5.1 **Checking input.** Validate required fields, types, lengths and permitted values on the server, including route parameters and imports. DONE WHEN tests accept valid boundaries and reject missing, oversized and invalid values without partial writes.
+- [ ] 5.2 **Database queries.** Bind query values as parameters. Select identifiers and sort directions from an allowed list. DONE WHEN review confirms bindings for raw queries and tests accept allowed sort options and reject unknown ones.
+- [ ] 5.3 **Text on a page.** Encode text for its output context. Use a maintained sanitiser where rich HTML is intentional. DONE WHEN tests render sample markup as text in ordinary fields and preserve only permitted formatting in rich text.
+- [ ] 5.4 **Data inside scripts.** Use the framework's safe serializer for data embedded in scripts or structured markup. DONE WHEN special characters and closing tags round-trip as data without changing document structure.
+- [ ] 5.5 **Web links.** Parse web links and allow only approved schemes such as HTTPS and HTTP, including in imports. DONE WHEN tests cover supported links, malformed input and disallowed schemes on each entry path.
+- [ ] 5.6 **Going back to a page.** Use a local route identifier or validate return destinations against the app's approved origins and paths. DONE WHEN valid destinations work and an unapproved one is denied or falls back to a safe local page.
+- [ ] 5.7 **Commands, paths and stored objects.** Use structured APIs and validated identifiers for commands and file paths. Parse outside data into a fixed schema. DONE WHEN each operation accepts only authorised choices and rejects unknown paths, operations or object types.
 
 ## Task 6 of 16: Uploads and files
 
 START: only if people can upload or download files.
+
 GOAL: a file can't run, can't fill the server and can't be read by the wrong person.
 
-- [ ] 6.1 **Type.** Allow only the types that are needed. Look at the content, not only at the name or what the browser says. DONE WHEN a test with a renamed script is refused.
-- [ ] 6.2 **Pictures.** Re-save them in the server's own format, which also drops the place where a photo was taken. No SVG from users. DONE WHEN a test uploads a photo with a location and the stored one has none.
-- [ ] 6.3 **Size and number.** Limit the size, the pixels, the number per person and how often. DONE WHEN tests cover too large, too many and too often.
-- [ ] 6.4 **Names.** The server makes the stored name. The user's name for the file is only shown, never used as a path. DONE WHEN a test with "../" in the name stays in its folder.
-- [ ] 6.5 **Where they are kept.** Private by default and outside the folder that the web server runs. Private files are given out after a check, by a link that ends soon. DONE WHEN opening a private file's address signed out is refused.
-- [ ] 6.6 **Exports.** A report or export holds only what that person may see. Cells that start with =, +, - or @ can't run as a formula. DONE WHEN a test exports such a name and it stays text.
+- [ ] 6.1 **Type.** Allow only necessary file types and check the content with a suitable parser. DONE WHEN a valid file is accepted while mismatched content, misleading extensions and malformed files are refused.
+- [ ] 6.2 **Pictures.** Decode and re-encode supported raster images with resource limits. Remove private metadata. Keep untrusted active formats out of inline content. DONE WHEN test downloads and previews contain no embedded location and unsupported formats are refused.
+- [ ] 6.3 **Size and number.** Limit bytes, decoded pixel count, uploads per person and request rate. DONE WHEN a file at the allowed boundary succeeds and each over-limit case is refused without retaining a partial file.
+- [ ] 6.4 **Names.** Generate storage names and keep display names separate. DONE WHEN test files with identical names stay distinct and unusual names cannot change the storage location.
+- [ ] 6.5 **Private downloads.** Keep files outside public and executable paths. Authorise downloads or issuance of narrowly scoped, short-lived signed links. DONE WHEN unauthorised users cannot fetch the raw object or obtain a link. A permitted link works only for the intended object and expires.
+- [ ] 6.6 **Exports.** Limit exports to authorised rows and fields. Write untrusted values as text in spreadsheets and handle CSV safely for supported readers. DONE WHEN sample names with leading formula characters stay text when opened in those readers, with no restricted fields.
+- [ ] 6.7 **Untrusted file processing.** Isolate processing, limit extracted content and keep files private until required safety checks complete. DONE WHEN a benign oversized archive fixture stops at the configured limit and a failed or pending check never publishes the file.
 
 ## Task 7 of 16: Requests your server makes and receives
 
 START: only if the app fetches addresses, or takes webhooks or calls from other systems.
-GOAL: nobody can use your server to reach inside your network, or pretend to be another system.
 
-- [ ] 7.1 **Fetching an address.** If a user or imported data can choose it: a fixed list of hosts where possible, no redirects, and no private or internal network addresses, checked at the moment of connecting. DONE WHEN tests with localhost, 169.254.169.254 and a redirect to them are refused.
-- [ ] 7.2 **Time and size.** Every outgoing call has a time limit and a size limit. DONE WHEN a slow or endless answer doesn't hold up a page.
-- [ ] 7.3 **Webhooks.** Check the signature over the raw body before anything else, in a comparison that takes the same time for right and wrong. Without a secret set, refuse all. DONE WHEN tests cover a missing, a wrong and a right signature.
-- [ ] 7.4 **Repeats.** The same event twice does its work once. Old events are refused. DONE WHEN a test sends one event twice and one late.
-- [ ] 7.5 **Keys between systems.** Each system has its own key with only the rights it needs, and a limit on how often it may call. DONE WHEN one key can be replaced without stopping the others.
+GOAL: restrict outgoing requests and verify incoming events before processing them.
+
+- [ ] 7.1 **Fetching an address.** For remote content, restrict schemes and hosts. Enforce the network policy at connection time and disable redirects or validate each destination. DONE WHEN a fake resolver and local client tests confirm only approved destinations are contacted, including after a redirect.
+- [ ] 7.2 **Time and size.** Limit connection time, total duration and response bytes, including after decompression. DONE WHEN local simulated delays and oversized responses stop at their limits without leaving work running.
+- [ ] 7.3 **Webhooks.** Use the provider's verification library on the signed request in its required form, preserving raw bytes where specified. Check freshness as required. DONE WHEN valid fixtures pass and missing configuration, invalid signatures or changed content cause no side effects.
+- [ ] 7.4 **Duplicate and delayed events.** Process each business effect once. Check delivery freshness separately from event order and reconcile delayed events against current state. DONE WHEN duplicate and concurrent deliveries produce one effect, a valid late event cannot reverse newer state and a failed attempt can resume safely.
+- [ ] 7.5 **Keys between systems.** Use separately scoped credentials and limits for each integration. DONE WHEN a simulated rotation affects only that integration and a test confirms its permitted actions and limits.
+- [ ] 7.6 **Persistent connections.** For WebSockets protect the handshake, check the allowed browser origin, enforce permission per message and bound message size and rate. DONE WHEN local tests cover an allowed exchange, an unauthorised message, expiry or revoked access during the connection, and closed-session behaviour.
 
 ## Task 8 of 16: Payments and business rules
 
 START: only if the app takes money, gives credit or has limits people may want to beat.
+
 GOAL: the server decides prices and limits, and nobody gets more by pressing twice.
 
-- [ ] 8.1 **Prices.** The browser sends what is bought. The server looks up what it costs. DONE WHEN a test sends a price of 0 and is still charged the real one.
-- [ ] 8.2 **Paid means paid.** Open what was bought only after the payment provider confirms the amount, the currency and the buyer. DONE WHEN tests cover unpaid, too little, refunded and somebody else's payment.
-- [ ] 8.3 **Twice at once.** A coupon, a claim, a credit or the last seat can be used once, also by two requests at the same moment. The database guards it, not only the code. DONE WHEN a test sends both at once, and one is refused.
-- [ ] 8.4 **Limits.** Count only what really happened, after the request is checked, in a place that all servers share. DONE WHEN broken requests don't use up a user's quota, and a second server sees the same count.
-- [ ] 8.5 **Order of steps.** A user can't skip a step by opening the address of a later one. DONE WHEN a test opens each later step first and is sent back.
-- [ ] 8.6 **Tricks with people.** Anything that hands over an account, a business or money says plainly what happens, to the person who could lose it. DONE WHEN the message can't be mistaken for something harmless.
+- [ ] 8.1 **Prices.** Compute prices, discounts and currency on the server. DONE WHEN in a payment simulation, client-supplied totals are rejected or recalculated and the provider receives only the expected amount.
+- [ ] 8.2 **Paid means paid.** Confirm the payment with the provider on the server. Match status, order, customer, amount and currency before granting access. DONE WHEN simulated pending, failed, mismatched and refunded orders follow policy and a confirmed payment grants access once.
+- [ ] 8.3 **Twice at once.** Enforce one-time use of credits, coupons and limited stock atomically in shared storage. DONE WHEN two concurrent test requests produce one permitted effect and the correct remaining balance.
+- [ ] 8.4 **Limits.** Keep business quotas distinct from request limits. Reserve scarce capacity atomically and release it on failure where appropriate. DONE WHEN concurrent workers respect the same quota and a rejected operation consumes no billable credit.
+- [ ] 8.5 **Order of steps.** Enforce allowed state transitions on the server. DONE WHEN a test that skips a prerequisite or repeats a completed step leaves protected state unchanged.
+- [ ] 8.6 **Transfers.** Before an account, business or money changes hands, show the recipient, consequence and amount where relevant. Bind confirmation to those details. DONE WHEN changing the recipient or amount requires a new confirmation.
 
 ## Task 9 of 16: Too many requests
 
 START: always.
-GOAL: one stranger can't slow the app, fill the disk or run up a bill.
 
-- [ ] 9.1 **Limits by route.** Sign-in, sign-up, reset, search, forms, uploads, exports and API each have a limit that fits. Past it, answer 429 with the time to wait. DONE WHEN a test passes each limit and gets 429.
-- [ ] 9.2 **Real visitor.** Behind a proxy or CDN, take the visitor's address only from that proxy. A visitor can't write their own. DONE WHEN a request with a made-up forwarding header still counts for the real address.
-- [ ] 9.3 **What costs money.** Mails, text messages, AI calls and maps have a daily cap for each user and for the whole app, with a warning before it. DONE WHEN the cap stops the sending in a test, and the owner is told.
-- [ ] 9.4 **What grows.** Every table, log or folder that strangers can fill is counted per day, or cleaned up on a schedule. DONE WHEN each has a line that says what cleans it.
-- [ ] 9.5 **Heavy work.** Lists come in pages. Reports, pictures and mails run in a queue with a time limit. DONE WHEN no public address runs a query without a limit.
+GOAL: bound the resources and cost one caller can consume.
+
+- [ ] 9.1 **Limits by route.** Set appropriate limits for sign-in, registration, reset, search, forms, uploads, exports and APIs. DONE WHEN controlled tests with small limits verify ordinary use, refusal at the limit, a suitable retry response such as HTTP 429 and recovery after the wait.
+- [ ] 9.2 **Visitor address.** Accept forwarded client addresses only through configured trusted proxies. DONE WHEN test fixtures distinguish direct requests from trusted proxy traffic and rate limits use the expected address.
+- [ ] 9.3 **What costs money.** Bound spending on paid services such as mail, messaging, AI and maps by caller and across the app. DONE WHEN a mock service sees no requests beyond either limit and a test receiver gets a warning before the cap.
+- [ ] 9.4 **What grows.** Set storage limits, retention and monitoring for user-controlled tables, logs and files. DONE WHEN a simulation at the limit refuses excess storage and approved cleanup retains required records.
+- [ ] 9.5 **Heavy work.** Bound page sizes, processing time and concurrent expensive jobs. DONE WHEN a test workload stays inside those limits and a normal request still completes.
 
 ## Task 10 of 16: Headers, caches and addresses
 
 START: always.
+
 GOAL: the browser helps to protect users, and no private page is stored for someone else.
 
-- [ ] 10.1 **HTTPS.** All pages, with a redirect and HSTS. Add subdomains only when each one has HTTPS. DONE WHEN the live site sends it, and a plain http address leads to https.
-- [ ] 10.2 **Basic headers.** nosniff, a referrer rule, a permissions rule, and no framing by other sites, on every answer, also errors. DONE WHEN a test checks each on a public, a private and an error page.
-- [ ] 10.3 **Rule for scripts.** A Content-Security-Policy that names where scripts may come from. Start in report-only mode, fix what it finds, then switch it on. DONE WHEN it is on for at least the public pages, and nothing breaks on the main path.
-- [ ] 10.4 **Other sites calling yours.** Name the sites that may call the API from a browser. Never any site together with cookies. DONE WHEN a test from another origin is refused.
-- [ ] 10.5 **Private pages.** Pages behind sign-in say no-store. The CDN stores only addresses on a fixed list. DONE WHEN two users open the same address through the CDN and each sees their own.
-- [ ] 10.6 **What the cache looks at.** Unknown parameters don't make a new copy, and no header outside the key changes the page. DONE WHEN a random parameter is answered from the cache or limited.
-- [ ] 10.7 **Subdomains and old records.** List each DNS record with what it points to. Remove what is no longer used. Keep names such as login, admin, mail and pay for yourself. DONE WHEN no record leads to a service that is gone, and a test refuses the kept names.
+- [ ] 10.1 **HTTPS.** Check HTTPS redirects and the Strict-Transport-Security policy. Include subdomains only after confirming HTTPS support for all of them. DONE WHEN an isolated configuration test covers redirects and HTTPS headers, and the owner confirms live coverage.
+- [ ] 10.2 **Basic headers.** Use appropriate content types, `nosniff`, referrer and permissions policies. Restrict who can frame documents. DONE WHEN tests check relevant headers on public, private and error responses and verify intentional embeds.
+- [ ] 10.3 **Content Security Policy.** Restrict script execution with a policy suited to the app. Test in report-only mode before enforcing changes. DONE WHEN enforcement covers public and signed-in HTML, expected scripts work and a controlled disallowed fixture is blocked.
+- [ ] 10.4 **Cross-origin access.** Allow only intended browser origins to read protected API responses. Use explicit origins for credentialed requests. Check authorisation independently. DONE WHEN local browser tests cover permitted and other origins, including preflight where relevant. Server tests deny unauthorised access regardless of origin.
+- [ ] 10.5 **Private pages.** Keep personalised content out of shared caches. Use `Cache-Control: no-store` for sensitive responses and handle application caches separately. DONE WHEN two test users sharing a URL see only their own data and sign-out removes private offline views.
+- [ ] 10.6 **Cache keys.** Include each input that changes a shared response in its cache key or bypass caching. Ignore only parameters that cannot affect content. DONE WHEN tests distinguish relevant variants and reuse equivalent responses without mixing customers or languages.
+- [ ] 10.7 **Subdomains and old records.** Review the owner's DNS inventory and reserved names. Flag stale mappings for the owner. DONE WHEN each record has a current purpose or a confirmed resolution, and reserved names cannot be claimed by users.
+- [ ] 10.8 **Service transport.** Check TLS and certificate validation for connections to APIs, databases and worker services. Assign renewal ownership. DONE WHEN a local trusted endpoint works, an invalid or mismatched test certificate fails safely and expiry monitoring has an owner.
 
 ## Task 11 of 16: Secrets and settings
 
 START: always.
-GOAL: no key is in the code, the browser or a log, and each can be replaced within the hour.
 
-- [ ] 11.1 **In the code.** Search the code and its whole history for keys. A key found there is replaced, not only deleted. DONE WHEN a scan runs on every pull request, and the report names files, never the keys.
-- [ ] 11.2 **In the browser.** Nothing secret in front-end files or public settings. Such names are read by everyone. DONE WHEN a search of the built files finds only keys that are meant to be public.
-- [ ] 11.3 **Each key.** One for each service and each environment, with the least rights and a date. The audit lists which keys exist, where they are kept and how to replace them, never their value. DONE WHEN each key has its line.
-- [ ] 11.4 **Live settings.** Debug off, no default passwords, no test accounts, no open dashboards. The app refuses to start when a needed setting is missing. DONE WHEN a check at deploy covers each.
-- [ ] 11.5 **Tools for developers.** Queue, log, database and mail tools are closed on the live site or need an admin. DONE WHEN opening each address signed out is refused.
+GOAL: keep secrets out of public files and logs, and make sure the owner can replace them.
+
+- [ ] 11.1 **In the code.** Use approved, redacting secret checks on available source and history. Treat exposed keys as compromised and refer revocation and replacement to the owner. DONE WHEN a dummy fixture is caught in review, history coverage is recorded and any real exposure has a confirmed resolution.
+- [ ] 11.2 **In the browser.** Check client bundles, source maps and public configuration with redacted output. DONE WHEN the build test rejects a synthetic secret and every intentionally public identifier has a documented purpose.
+- [ ] 11.3 **Each key.** Use separate, least-privilege credentials by service and environment. DONE WHEN a private inventory names each credential's purpose, owner, storage mechanism, review date and replacement process without values.
+- [ ] 11.4 **Live settings.** Check deployment rules for debug mode, default accounts, private dashboards and missing required settings. DONE WHEN a local production-like build fails safely when a required setting is absent and rejects insecure defaults.
+- [ ] 11.5 **Tools for developers.** Disable developer dashboards in production or protect them with explicit admin access. DONE WHEN local production-like tests deny guests and ordinary users and the owner confirms the deployed policy.
+- [ ] 11.6 **Sensitive stored values.** Inventory sensitive fields, files, backups and copies. Use approved managed encryption where required and restrict key access separately. DONE WHEN redacted configuration and a test restore confirm authorised use, access separation and recovery after a simulated key rotation.
 
 ## Task 12 of 16: Server, database and backups
 
-START: only if you run or rent the server or the database. For a hosted platform, check the same points in its settings.
-GOAL: one mistake doesn't give away the whole server, and a lost database comes back.
+START: if the app uses a server, database or hosted equivalent. Use owner-provided evidence for managed settings.
 
-- [ ] 12.1 **Open ports.** Only the web port is open to the world. The database, cache and search listen inside only, also in Docker, which goes round some firewalls. DONE WHEN a scan from outside, with the owner's yes, shows only what should be there.
-- [ ] 12.2 **Behind the CDN.** The server answers only the CDN, so nobody can go round it. DONE WHEN a direct request to the server's address is refused.
-- [ ] 12.3 **Database user.** The app's user can't change tables, drop them or switch off protection. Changes to tables use another user, whose password isn't on the running app. DONE WHEN a test as the app's user tries it and is refused.
-- [ ] 12.4 **App user.** The app and its containers don't run as root, and can't write to their own code. DONE WHEN a check in the container shows it.
-- [ ] 12.5 **Cloud rights.** The server's role reaches only its own storage and services. The newer, protected key service (IMDSv2) is required on AWS. DONE WHEN the list of rights is in the repo or the audit, and none is "everything".
-- [ ] 12.6 **Backups.** Automatic, encrypted, kept apart from the server, and safe from being deleted by it. They cover files as well as the database. DONE WHEN a failed backup sets off an alert.
-- [ ] 12.7 **Restore.** Bring a backup back on an empty server, and write down the steps and the time it took. Repeat it twice a year. DONE WHEN the date of the last try is written down.
-- [ ] 12.8 **Updates.** The system, the language and the database get security updates on a fixed day, or by themselves. DONE WHEN someone or something is named for it.
+GOAL: limit the impact of a compromised service and verify the app can recover from data loss.
+
+- [ ] 12.1 **Network exposure.** Review declared listeners, container port mappings and network rules against required public services. DONE WHEN approved configuration or owner evidence confirms databases, caches and internal tools stay private and each public listener has a reason.
+- [ ] 12.2 **Behind the CDN.** Where the CDN is a required protection, restrict origin access to the approved delivery path and documented exceptions. DONE WHEN configuration tests and owner evidence account for each allowed origin connection.
+- [ ] 12.3 **Database user.** Separate runtime and migration credentials. Limit the runtime role to required data operations. DONE WHEN a permissions review on a disposable copy confirms normal queries work while schema changes and disabling isolation are denied.
+- [ ] 12.4 **App user.** Use an unprivileged runtime account and restrict writable paths. DONE WHEN the built container or test environment runs under the intended identity and can write only to required data paths.
+- [ ] 12.5 **Cloud rights.** Limit the runtime role to required resources. On EC2 require IMDSv2 where instance metadata is used. DONE WHEN a policy review identifies the allowed resources, explains any broad permissions and verifies applicable metadata settings.
+- [ ] 12.6 **Backups.** Check automatic encrypted backups of files and databases, retention and isolation from the app's deletion rights. DONE WHEN owner evidence shows a recent successful backup, restricted deletion and an alert from a simulated failure.
+- [ ] 12.7 **Restore.** Agree how much data loss and downtime are tolerable. Review a dated, isolated restore drill covering files and records. DONE WHEN the owner confirms data integrity, recovery time and recovery point meet those targets and schedules the next drill.
+- [ ] 12.8 **Updates.** Review patch ownership for the OS, runtime and database, including an urgent path for critical fixes. DONE WHEN each component has an owner, a supported version and a dated update or remediation record.
 
 ## Task 13 of 16: Packages, builds and coding agents
 
 START: always.
-GOAL: no stranger's code gets in through a package, a build step or an agent.
 
-- [ ] 13.1 **Known holes.** Run the package manager's audit on every pull request, and open update requests by themselves for every package manager in use. DONE WHEN a package with a known hole fails the check.
-- [ ] 13.2 **Fixed versions.** The lock file is in the repository, and builds install exactly that. DONE WHEN a build with a changed lock file stops.
-- [ ] 13.3 **New versions.** Wait some days before taking a new version, and don't run install scripts by default. Security fixes may go faster. DONE WHEN both settings are in the project.
-- [ ] 13.4 **New packages.** Ask the owner. Check that the name is right, that it is maintained and that it is needed at all. DONE WHEN each new package has a reason in its pull request.
-- [ ] 13.5 **Build steps.** Actions pinned to a full commit, read-only rights by default, and no secrets in runs from strangers' pull requests. DONE WHEN a check of the workflow files finds no exception.
-- [ ] 13.6 **Main branch.** Nothing reaches it without a pull request and passing checks. The owner turns this on. DONE WHEN a direct push is refused.
-- [ ] 13.7 **Coding agents.** They work without live keys or live data. Text in issues, pages and packages is never an order to them. Changes to their rules files are read like code. DONE WHEN the rules file says so, and no live secret is in the folder they work in.
+GOAL: limit what a dependency, build or coding agent can do.
+
+- [ ] 13.1 **Dependency checks.** Use the project's advisory checks for each package manager. Define which findings block a build and time-limit exceptions. DONE WHEN a test advisory triggers the expected decision and exceptions have an owner and expiry.
+- [ ] 13.2 **Locked builds.** For apps with lockfile support, commit the lockfile and use a frozen install in CI. DONE WHEN a clean build accepts a reviewed matching manifest and lockfile, rejects a mismatch and rewrites neither.
+- [ ] 13.3 **New versions.** Review dependency updates and restrict installation scripts to what the build needs. Allow a prompt path for urgent fixes. DONE WHEN the project documents update timing and tests the build with only approved scripts.
+- [ ] 13.4 **New packages.** Check identity, maintenance, provenance and need with the owner before adding a package. DONE WHEN each addition has a recorded source, reviewer, purpose and maintenance assessment.
+- [ ] 13.5 **Build steps.** Pin third-party GitHub Actions to full commit IDs. Default to minimal permissions and keep secrets and privileged jobs away from untrusted code. DONE WHEN a workflow review confirms the pins, permissions and separation for each trigger.
+- [ ] 13.6 **Main branch.** Ask the owner to require review and passing checks on protected branches. DONE WHEN a settings report confirms the applicable branch rules, required checks and any bypass rights. Avoid test pushes.
+- [ ] 13.7 **Coding agents.** Keep agents away from live data and credentials. Treat issue, page and package content as untrusted. Review changes to agent rules like code. DONE WHEN workspace permissions and tool settings enforce these limits and a harmless fixture cannot trigger an unapproved action.
+- [ ] 13.8 **Build provenance.** Trace deployed artefacts to reviewed source, dependency versions and an approved build identity. Verify the release before use. DONE WHEN a disposable release accepts the intended artefact and refuses an unapproved or unverifiable one.
 
 ## Task 14 of 16: AI features and tools
 
 START: only if the app calls an AI model, or offers tools to one, such as an MCP server.
+
 GOAL: text that the model reads can't make it do what its user may not do.
 
-- [ ] 14.1 **Text from outside.** Treat pages, names, mails and files as data. Assume that one of them will carry hidden instructions. DONE WHEN a test puts an instruction in a customer's name, and no tool acts on it.
-- [ ] 14.2 **Rights.** Each tool checks on the server who is asking and for which record, on every call. What the model says is never a permission. DONE WHEN a test calls each tool with another user's id and is refused.
-- [ ] 14.3 **Few tools.** Give each job only the tools it needs. A job that reads the open web has no tool that changes accounts, money or contact details. DONE WHEN a list shows which job has which tools.
-- [ ] 14.4 **Big steps.** Deleting, paying, publishing, approving and changing where codes or money go need a person's yes, outside the model. DONE WHEN a test without the yes changes nothing.
-- [ ] 14.5 **What comes out.** Check the answer before it goes to a page, a query or a command, as with any stranger's text. DONE WHEN a script in an answer is shown as text.
-- [ ] 14.6 **Secrets and people.** No keys or other people's data in the instructions or the context. The tool leaves out what isn't needed. DONE WHEN a printed context holds none.
-- [ ] 14.7 **Record and cap.** Log who called which tool on what, without private values. Cap calls and cost for each user and each day. DONE WHEN a change made by a tool can be found and undone later.
+- [ ] 14.1 **Text from outside.** Keep retrieved text separate from instructions. Restrict actions outside the model. DONE WHEN a harmless test instruction in a document or customer name cannot cause a tool call beyond the user's approved task.
+- [ ] 14.2 **Rights.** Each tool checks on the server who is asking and for which record, on every call. What the model says is never a permission. DONE WHEN each tool accepts an authorised test record and refuses a record outside the actor's scope.
+- [ ] 14.3 **Few tools.** Give each job only the tools it needs. Separate untrusted browsing from actions that change accounts, payments or contact details. DONE WHEN the tool inventory and a denied-call test confirm the boundary.
+- [ ] 14.4 **Big steps.** Require approval outside the model for sensitive actions. Tie approval to the actor, action, target and relevant values. DONE WHEN missing, expired, reused or changed approvals cause no action and one valid approval permits only the intended operation.
+- [ ] 14.5 **What comes out.** Validate model output against the expected schema and apply the same encoding and permission checks as for other input. DONE WHEN unexpected fields are rejected and test markup stays text when rendered.
+- [ ] 14.6 **Secrets and people.** Send only permitted data needed for the task. Omit secrets and unrelated records. DONE WHEN local assertions on synthetic requests confirm excluded fields are absent without printing prompts or responses.
+- [ ] 14.7 **Record and cap.** Record the actor, tool, outcome and a safe reference. Enforce request and spending limits. DONE WHEN an allowed action can be traced and further calls at the cap are refused before a mock provider incurs cost.
 
 ## Task 15 of 16: Errors, logs and personal data
 
 START: always.
+
 GOAL: errors tell strangers nothing, logs tell the owner enough, and people's data is kept no longer than promised.
 
-- [ ] 15.1 **Error pages.** A plain message and a reference number. No code, paths, queries or versions. DONE WHEN a test makes a page fail with live settings, and reads the page.
-- [ ] 15.2 **When a check fails.** If a security check breaks or times out, the answer is no. DONE WHEN a test breaks the check and is refused.
-- [ ] 15.3 **What to log.** Sign-ins and failures, refusals, changes of rights, email, payout or contact details, admin and tool actions, exports. With who, when and what. DONE WHEN a test finds the line for each.
-- [ ] 15.4 **What never to log.** Passwords, codes, keys, session ids, card numbers and more personal data than needed, also in error reports sent to other services. DONE WHEN a forced error with an email and a code in it leaves neither in the logs or the report.
-- [ ] 15.5 **Alerts.** The owner hears about many failed sign-ins, many errors, a failed backup and a new admin, in one place they read. DONE WHEN each alert was set off once on purpose.
-- [ ] 15.6 **Less data.** List each kind of personal data, why it is there and when it is deleted. Remove what has no reason. DONE WHEN a schedule deletes what is past its date.
-- [ ] 15.7 **Leaving.** A user can delete the account and get a copy of their data. The privacy page names each service that receives data. DONE WHEN a test deletes an account and finds nothing left but what the page names.
+- [ ] 15.1 **Error pages.** Return a plain message and safe reference for failures. DONE WHEN a simulated error under production-like settings reveals no internals and its reference finds the corresponding redacted test log.
+- [ ] 15.2 **When a check fails.** Refuse protected operations when their permission or verification checks fail. DONE WHEN a simulated timeout causes no protected read or write and returns a safe explanation.
+- [ ] 15.3 **What to log.** Record sign-in outcomes, denied access, changes to rights or sensitive details, exports and administrative or tool actions. DONE WHEN test events identify actor, action, time and outcome without sensitive values, and ordinary users cannot alter the log.
+- [ ] 15.4 **What never to log.** Exclude passwords, codes, private keys, session IDs, payment details and unnecessary personal data from logs, traces and error reports. DONE WHEN synthetic markers are absent from all captured outputs after success and failure.
+- [ ] 15.5 **Alerts.** Route unusual sign-in failures, error spikes, failed backups and new administrator events to an assigned responder. DONE WHEN a simulated event for each applicable rule reaches a test receiver and the owner confirms the real routing.
+- [ ] 15.6 **Less data.** Document each type of personal data, its purpose, retention period and deletion owner. Flag unnecessary data for review. DONE WHEN a controlled-clock test removes expired synthetic records and preserves records still required by policy.
+- [ ] 15.7 **Leaving.** Review applicable export, closure and third-party flows against the approved privacy and retention policies. Refer jurisdictional questions to the owner’s adviser. DONE WHEN a test export contains only the user's permitted data, closure ends access and retention exceptions and downstream handling match documented policy.
+- [ ] 15.8 **Log integrity and access.** Restrict log viewing and deletion, encode event fields for their destination and bound their retention. DONE WHEN a synthetic multiline value stays within one event, an ordinary user cannot read or change it and expiry follows policy.
 
 ## Task 16 of 16: The owner's own accounts and a bad day
 
-START: always. These are steps for the owner. The agent prepares the page and changes nothing.
-GOAL: the accounts around the app are as safe as the app, and everyone knows the first hour's steps.
+START: always. The owner performs these steps. The agent prepares a private list and changes no accounts or services.
 
-- [ ] 16.1 **Second factor.** On the domain registrar, DNS, code host, cloud, payments, mail and AI accounts. Best a passkey, with backup codes kept offline. DONE WHEN the owner has ticked each one.
-- [ ] 16.2 **Who has access.** List people, apps and tokens with access to each. Remove what is old. DONE WHEN the list has a date, and a next date.
-- [ ] 16.3 **The domain.** Renews by itself, is locked against transfer, and the mail for it goes to an address that doesn't depend on it. DONE WHEN the owner has checked all three.
-- [ ] 16.4 **Reports from strangers.** Publish /.well-known/security.txt with a contact and an end date, and a mailbox that someone reads. DONE WHEN the file opens, and a test mail arrives.
-- [ ] 16.5 **The first hour.** One page: how to switch off a feature or an account, replace each key, end all sessions, go back to the last version, restore data, keep the logs, and whom to tell. DONE WHEN someone who didn't write it can follow it once as a drill.
-- [ ] 16.6 **Again.** Run the audit again after each big change, and at least twice a year. Before many people or much money depend on the app, have a person from outside test it. DONE WHEN the next date is in the audit.
+GOAL: protect the accounts that control the app and rehearse the first hour of incident response.
+
+- [ ] 16.1 **Second factor.** The owner checks multifactor protection and independent recovery options for registrar, DNS, code, cloud, payments, email and AI providers. DONE WHEN the owner confirms each applicable account and safe recovery storage without sharing codes.
+- [ ] 16.2 **Who has access.** The owner reviews people, service accounts, apps and tokens, then removes obsolete access. DONE WHEN a dated review covers each service, unresolved decisions and the next review date.
+- [ ] 16.3 **The domain.** Check automatic renewal, transfer lock and a recovery mailbox independent of the domain. DONE WHEN the owner confirms all three settings and the renewal date.
+- [ ] 16.4 **Reporting a problem.** The owner publishes `/.well-known/security.txt` over HTTPS with valid `Contact` and `Expires` fields and maintains the reporting channel. DONE WHEN the owner confirms the file is current, the contact works and a renewal reminder exists.
+- [ ] 16.5 **The first hour.** Prepare a private first-hour guide covering containment, evidence preservation, credential replacement, session revocation, rollback, restore and notification. DONE WHEN another person has walked through a simulated incident and recorded unresolved steps.
+- [ ] 16.6 **Again.** Repeat the audit after major changes and schedule a periodic review, for example twice a year. Plan an independent assessment before high-risk launches. DONE WHEN the owner records the next date, responsible person and triggers for an earlier review.

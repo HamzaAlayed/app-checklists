@@ -1,153 +1,133 @@
-# SEO and AI answers checklist: reasons and sources
+# SEO and AI answers checklist – reasons and sources
 
-The reason and the source of each item in [the SEO and AI answers checklist](../checklists/seo.md). The numbers match. Sources were opened in December 2026, most of them read in summary. The items are in our own words, and some go further than the source or bring several together.
+Numbers match the [SEO and AI answers checklist](../checklists/seo.md). Google's recommendations describe Google Search. Other providers have separate policies and reporting limits. Recheck live controls before changing them.
+
+The audit format, evidence requirements and approval steps are project choices. Examples and suggested tests show one way to apply the linked guidance.
 
 ## 1. Audit first
 
-This task changes no code. Better words don't help a page that search engines can't open. Start: always, and before any code.
+- **1.1 Audit file.** The inventory defines which pages should be counted. Public access alone does not establish an intention to rank. [Google Search technical requirements](https://developers.google.com/search/docs/essentials/technical) · [Google content controls](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share)
+- **1.2 Index coverage.** Google warns that the operator can omit indexed URLs. Its indexing report helps explain exclusions. [Google site operator](https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site) · [Search Console indexing report](https://support.google.com/webmasters/answer/7440203?hl=en)
+- **1.3 Search language.** Readers with different levels of expertise may search for the same thing using different words. [Google SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- **1.4 AI visibility.** Google measures visibility across supported features and Bing reports citations. A few prompts cannot measure overall coverage. [Search Console generative AI report](https://support.google.com/webmasters/answer/16984139?hl=en) · [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
+- **1.5 Priorities.** Project choice. Start with problems that expose data or affect entire sections before editing individual pages.
 
-- **1.1 Audit file:** Write docs/seo-audit.md: the kinds of public pages, how many of each, who looks for them and in which words. Done when the owner can read it in five minutes. (no source, a judgement call)
-- **1.2 What is found today:** Search for site: and the domain. Read Search Console and Bing Webmaster Tools if the owner gives you an export. Done when the audit says how many pages should be found and how many are. ([Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide))
-- **1.3 Words people use:** List ten to twenty real questions that these pages should answer, in the languages of the users. Think of newcomers and experts. Done when each question has one page that should answer it, or is marked as missing. ([Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide))
-- **1.4 AI answers today:** The owner asks the same questions in two or three AI chats and writes down which sites they name. Answers change from one try to the next, so ask each three times. Done when the audit has a small table with the date. (no source, a judgement call)
-- **1.5 Order:** Mark each item below Applies, Already good, or Doesn't apply. Pages that can't be opened or found come first. Done when the owner has read it and said which tasks to start. (no source, a judgement call)
+## 2. Crawling and indexing
 
-## 2. Pages that can be opened and found
+- **2.1 robots.txt.** Google scopes the file to its origin and treats errors differently. A missing file can be intentional. [Google robots.txt rules](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec) · [RFC 9309 robots exclusion](https://www.rfc-editor.org/rfc/rfc9309.html)
+- **2.2 Accidental exclusions.** Google can receive indexing restrictions in HTML or HTTP headers, including headers for non-HTML files. [Google noindex guide](https://developers.google.com/search/docs/crawling-indexing/block-indexing) · [Google robots directives](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+- **2.3 Deliberate exclusions.** A blocked URL can still appear in results. A crawler cannot obey a directive it cannot fetch, and exclusion cannot secure private content. [Google content controls](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share) · [Google noindex guide](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- **2.4 HTTP responses.** Search engines interpret HTTP responses before processing page content. Google treats 301 and 308 as permanent and 302, 303 and 307 as temporary for indexing. Repeated server errors can slow crawling. [Google HTTP status handling](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes) · [Google redirect types](https://developers.google.com/search/docs/crawling-indexing/301-redirects) · [RFC 9110 HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+- **2.5 Mobile content.** Google indexes the mobile version. Different layouts are fine if essential content remains available. [Google mobile indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)
+- **2.6 Crawler access.** A successful status alone can hide an interstitial. URL Inspection distinguishes a live fetch from stored index evidence. [Search Console URL Inspection](https://support.google.com/webmasters/answer/9012289?hl=en) · [Google crawler verification](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests)
+- **2.7 Indexed versus live.** A passing live test cannot demonstrate inclusion in the index or which duplicate the engine selected. [Search Console URL Inspection](https://support.google.com/webmasters/answer/9012289?hl=en)
 
-A page that isn't in the index can't appear in search or in Google's AI answers. Start: always.
+## 3. JavaScript and discovery
 
-- **2.1 robots.txt:** It blocks no public page and none of the CSS or scripts that they need. Done when a test of each kind of page passes. ([Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide); [Google, JavaScript and search](https://developers.google.com/search/docs/ajax-crawling))
-- **2.2 Hidden by mistake:** No public page carries noindex, and none sends it in a header. Done when a script checks one page of each kind. ([Google, controls for AI answers](https://developers.google.com/search/docs/fundamentals/gen-ai-controls))
-- **2.3 Kept out on purpose:** Test sites, search results inside the app, carts and account pages carry noindex or need a sign-in. robots.txt alone doesn't keep a page out. Done when the list of such pages is in the audit. ([Google, titles](https://developers.google.com/search/docs/appearance/title-link))
-- **2.4 Right answer codes:** A missing page answers 404, a moved one redirects, a page that needs a sign-in answers 401 or sends people there. Done when a made-up address answers 404, not 200. ([Google, JavaScript and search](https://developers.google.com/search/docs/ajax-crawling))
-- **2.5 Same page on a phone:** The phone version has the same text, headings, links and structured data as the wide one. Done when nothing important waits behind a tap that loads it. ([Google, phones first](https://developers.google.com/search/mobile-sites/faq))
-- **2.6 Protection that blocks too much:** The firewall or bot protection lets the search engines' own crawlers in. Done when the logs show them getting 200. ([Perplexity, its crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md); no source, a judgement call)
+- **3.1 Rendered content.** Google can render scripts after fetching. Server rendering can also serve clients that do not run scripts. [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- **3.2 Real links.** Google can discover anchors inserted by script but cannot reliably follow event handlers alone. [Google link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- **3.3 Direct URLs.** Hash-based routes can leave different pages sharing a single fetched address. [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- **3.4 Missing routes.** Google documents redirecting to a real 404 or adding an exclusion for client-rendered soft errors. [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) · [Google HTTP status handling](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+- **3.5 Rendering failures.** Blocked resources and reliance on local state can leave the crawler with only a shell. [Google JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) · [Google mobile indexing](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)
 
-## 3. Content without scripts
+## 4. Preferred URLs and moves
 
-Google can run scripts, but it takes longer, and many other crawlers don't. Start: only if pages are built in the browser with JavaScript.
+- **4.1 Preferred origin.** Google generally prefers HTTPS. Host and trailing slash choices depend on which paths really are equivalent. [Google canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) · [Google URL structure](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+- **4.2 Canonical target.** Canonical declarations are preferences. Conflicting tags or a target with different content weaken the signal. [Google canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- **4.3 Consistent URLs.** Consistent hints help the engine recognise which duplicate the site prefers. [Google canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- **4.4 Filters and sorting.** Facets can create an enormous crawl space. Pointing every filter to a broader page can discard meaningful distinctions. [Google faceted navigation](https://developers.google.com/crawling/docs/faceted-navigation) · [Google canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- **4.5 Stable paths.** Descriptive words help people interpret links. Numeric identifiers alone do not justify a migration. [Google URL structure](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+- **4.6 Permanent moves.** Google advises keeping move redirects long enough to transfer signals. Sending every obsolete address to the home page can produce soft errors. [Google site migrations](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) · [Google HTTP status handling](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+- **4.7 Migration checks.** Testing replacements alone misses inherited exclusions and loss of access to reports for the old site. [Google site migrations](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
 
-- **3.1 Text from the server:** Title, main text, links and prices are in the first HTML, by server rendering or pages made ahead. Done when they are there with scripts switched off. ([Google, JavaScript and search](https://developers.google.com/search/docs/ajax-crawling))
-- **3.2 Real links:** Every link that matters is an a element with an href. No click handler takes its place. Done when a crawler that runs no scripts reaches each kind of page. ([Google, links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable); [Google, JavaScript and search](https://developers.google.com/search/docs/ajax-crawling))
-- **3.3 No addresses after a hash:** Each page has its own address, without #. Done when opening the address directly shows the same page. ([Google, JavaScript and search](https://developers.google.com/search/docs/ajax-crawling))
-- **3.4 Error screens:** A page that shows "not found" also answers 404, or carries noindex. Done when no error screen answers 200 without it. ([Google, JavaScript and search](https://developers.google.com/search/docs/ajax-crawling))
+## 5. Links and sitemaps
 
-## 4. One address for each page
-
-Copies of a page split its value and waste the crawler's time. Start: always.
-
-- **4.1 One form:** Choose http or https, with or without www, with or without a last slash. The others redirect. Done when the four forms of the home page end at one address in one step. ([Google, duplicate addresses](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls); [Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide))
-- **4.2 Named address:** Each page names its own address in a canonical link, in full, and only once. Done when the check finds one per page, and it opens. ([Google, duplicate addresses](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls))
-- **4.3 Same signal everywhere:** Sitemap, canonical link and links inside the site all use the same address. Done when a script finds no mismatch. ([Google, duplicate addresses](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls))
-- **4.4 Filters and sorting:** Pages that differ only by filter, order or tracking tags name the main page as their address. Done when the number of addresses in the index stays close to the number of pages. ([Google, duplicate addresses](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls))
-- **4.5 Readable:** Addresses use words that a person understands, not numbers alone. Done when the owner can guess the page from its address. ([Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide))
-- **4.6 Moved pages:** Each old address redirects for good to its own new page, in one step, and stays for at least a year. Don't send them all to the home page. Done when a list of old addresses passes a test. ([Google, moving addresses](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes))
-
-## 5. Links and the sitemap
-
-Crawlers find pages by links first. A sitemap helps large and new sites. Start: always.
-
-- **5.1 No page alone:** Every public page is linked from at least one other public page. Done when a crawl from the home page finds them all. ([Google, links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable))
-- **5.2 Link words:** The words of a link say what is behind it. No "click here". Done when a list of link texts makes sense on its own. ([Google, links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable); [Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide))
-- **5.3 Sitemap:** It holds only public pages that answer 200, under their main address, with a true date of change. Google says small sites, up to about 500 pages, may not need one. Done when a script opens a sample, and all pass. ([Google, sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview))
-- **5.4 Announced:** The sitemap is named in robots.txt. The owner adds it in Search Console and Bing Webmaster Tools. Done when both show it as read. ([Google, sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview); no source, a judgement call)
-- **5.5 Told about changes:** If Bing and others matter, send new, changed and removed addresses with IndexNow. Google isn't on its list. Done when a changed page is sent once, and not again within five minutes. ([IndexNow, questions](https://www.indexnow.org/faq))
+- **5.1 Reachable pages.** Google recommends at least one internal link to pages the publisher cares about. [Google link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- **5.2 Link text.** Descriptive anchors and the surrounding sentence tell readers and crawlers what to expect. [Google link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- **5.3 Sitemap contents.** Google accepts several sitemap formats. Dates are optional and must reflect significant updates to be useful. [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+- **5.4 Sitemap discovery.** These are alternative submission methods. A successful fetch does not promise indexing. [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+- **5.5 IndexNow.** Participating engines acknowledge submissions independently of indexing. Key placement affects which paths can be submitted. [IndexNow protocol](https://www.indexnow.org/documentation) · [IndexNow FAQ](https://www.indexnow.org/faq)
+- **5.6 Pagination.** Search crawlers generally follow anchors without pressing buttons or scrolling to request another batch. [Google pagination](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)
+- **5.7 Broken destinations.** Direct links reduce the cost of repeated redirects and keep the destination usable after a move. [Google site migrations](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) · [Google link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
 
 ## 6. Titles, descriptions and headings
 
-The title and the short text are what people see before they choose. Start: always.
+- **6.1 Document title.** Google may generate the displayed title from several signals. There is no fixed brand position or character limit. [Google title links](https://developers.google.com/search/docs/appearance/title-link)
+- **6.2 Descriptions.** Google often builds snippets from the content itself. A useful summary can be generated from page data. [Google snippets](https://developers.google.com/search/docs/appearance/snippet)
+- **6.3 Main heading.** Google considers prominent visible text as well as titles. A fixed heading count is unnecessary for this test. [Google title links](https://developers.google.com/search/docs/appearance/title-link)
+- **6.4 Language.** A mismatch between a title and its content can lead Google to choose other text. [Google title links](https://developers.google.com/search/docs/appearance/title-link) · [Google multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+- **6.5 Keyword stuffing.** Google prohibits keyword stuffing and distinguishes deceptive hidden content from legitimate accessible text. [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- **6.6 Preview rules.** Page and text controls have different scopes. Restricting snippets can also affect Google's AI features. [Google robots directives](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) · [Google AI controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)
 
-- **6.1 Title:** Each page has its own, short and exact, with the name of the thing first and the site's name last. Done when no two public pages share one. ([Google, titles](https://developers.google.com/search/docs/appearance/title-link); [Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide))
-- **6.2 Description:** One or two sentences on what this page holds. On sites with many pages, make it from the page's own data. Done when none is empty or the same as another. Google may still show other text. ([Google, descriptions](https://developers.google.com/search/docs/appearance/snippet))
-- **6.3 Main heading:** One clear main heading that fits the title. Done when the two don't contradict each other. ([Google, titles](https://developers.google.com/search/docs/appearance/title-link))
-- **6.4 Same language:** Title, description and heading are in the language of the page. Done when a sample in each language passes. ([Google, titles](https://developers.google.com/search/docs/appearance/title-link))
-- **6.5 No word lists:** No row of keywords in titles, text or hidden places. Forget the keywords tag. Done when nothing reads as if it were written for a machine. ([Google, spam policies](https://developers.google.com/search/docs/essentials/spam-policies); [Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide); [GEO study, 2024](https://arxiv.org/html/2311.09735v2))
+## 7. Useful, trustworthy content
 
-## 7. Content worth naming
+- **7.1 Purpose.** Promotional overlays can hide useful content. Required consent or age checks can serve a legitimate purpose. [Google helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) · [Google interstitial guidance](https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials)
+- **7.2 Distinct value.** Google asks publishers to consider originality and added value when evaluating a page. [Google helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- **7.3 Evidence.** Clear sourcing helps readers assess reliability. Verification may use confidential records without publishing them. [Google helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- **7.4 Navigation within pages.** Organised content helps people scan and interpret longer answers. A table is optional. [Google SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- **7.5 Current facts.** Changing a date without a substantive update can create a misleading impression of freshness. [Google helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- **7.6 Accountability.** Google encourages clear authorship where appropriate. Contact and correction paths are project trust checks. [Google helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- **7.7 Machine-only content.** Google Search needs no special AI file or schema. Other consumers may use such files, so review their actual purpose. [Google AI optimisation guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
 
-This is what Google asks for in search and in AI answers. The study on AI answers saw gains from facts, sources and quotes, and a loss from repeating keywords. Start: always.
+## 8. Pages generated at scale
 
-- **7.1 Answer first:** The page answers its main question near the top, in plain sentences. Done when a reader finds the answer without scrolling on a phone. ([CXL, review of the research](https://cxl.com/blog/generative-engine-optimization/); no source, a judgement call)
-- **7.2 Own knowledge:** Say something that others can't: own numbers, tests, photos, prices, experience. Done when each important page has at least one such thing. ([Google, optimising for AI answers](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide))
-- **7.3 Facts with a source:** Numbers have a date and a source with a link. Never invent a number, a quote or a review to look trustworthy. Done when the owner can show where each one comes from. ([GEO study, 2024](https://arxiv.org/html/2311.09735v2); [CXL, review of the research](https://cxl.com/blog/generative-engine-optimization/))
-- **7.4 Clear parts:** Headings that name what follows, short paragraphs, and a table where people compare. Done when a reader can find a part by its heading. ([Google, optimising for AI answers](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide); [Bing, AI performance report](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview))
-- **7.5 Kept true:** Prices, hours, names and rules are right. The page shows when it was last checked, if that matters. Done when there is an owner and a rhythm for the check. ([Google, optimising for AI answers](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide); [Bing, AI performance report](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview))
-- **7.6 Who stands behind it:** The site says who runs it and how to reach them. Done when the page is linked from every page. (no source, a judgement call)
-- **7.7 No trick for machines:** No page written only for AI, no text cut into bits, no extra file promised to help with Google. An llms.txt does no harm, and Google doesn't use it. Done when the audit lists what was left out and why. ([Google, optimising for AI answers](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide); [CXL, review of the research](https://cxl.com/blog/generative-engine-optimization/))
+- **8.1 Publication criteria.** Project-specific quality tests work better than a fixed word or fact count. Google evaluates the value of scaled content. [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies) · [Google helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- **8.2 Near duplicates.** Google's doorway rules cover pages made to capture similar queries without a useful destination of their own. [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- **8.3 Source rights and accuracy.** Scraping and automated rewrites with little added value can violate search policies. Rights clearance is a separate owner check. [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- **8.4 Browsing paths.** A browsable hierarchy helps discovery without a universal maximum click count. [Google link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- **8.5 Staged release.** Project choice. A pilot limits the number of pages affected by a bad template.
 
-## 8. Many pages made from data
+## 9. Languages and regions
 
-Google counts many pages of little value as spam, however they are made. Start: only if pages are made from a database, a template or by AI.
-
-- **8.1 A bar for each page:** Write down what a page must hold before it may be found, such as five true facts that aren't on the page above it. Done when a page under the bar carries noindex by itself. ([Google, spam policies](https://developers.google.com/search/docs/essentials/spam-policies); no source, a judgement call)
-- **8.2 No copies with another name:** No page for each town or word that says the same and leads to one place. Done when a sample of ten pages side by side shows real differences. ([Google, spam policies](https://developers.google.com/search/docs/essentials/spam-policies))
-- **8.3 Own words:** Text isn't copied or translated from other sites. Done when the source of each fact is stored. ([Google, spam policies](https://developers.google.com/search/docs/essentials/spam-policies))
-- **8.4 Room for browsing:** Lists lead from the general to the exact, with pages that people can walk through. Done when each made page is at most a few steps from the home page. ([Google, spam policies](https://developers.google.com/search/docs/essentials/spam-policies); [Google, links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable))
-- **8.5 Start small:** Open a part first, watch how it is found, then open more. Done when the audit says what must be seen before the next part. (no source, a judgement call)
-
-## 9. Languages and countries
-
-Wrong language links are ignored, and a forced redirect can hide versions from people and crawlers. Start: only if the site has more than one language or country.
-
-- **9.1 Own address:** Each language has its own address. A cookie alone doesn't change the language of a page. Done when each version opens directly. ([Google, sites in several languages](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites))
-- **9.2 Language links:** Each version names itself and all the others with hreflang, in full addresses, and the others name it back. Done when a script finds no missing link back. ([Google, language versions](https://developers.google.com/search/docs/advanced/crawling/localized-versions))
-- **9.3 Right codes:** Language code first, country second if needed, such as en-GB. Add x-default for everyone else. Done when a check finds no unknown code. ([Google, language versions](https://developers.google.com/search/docs/advanced/crawling/localized-versions))
-- **9.4 No forced change:** Suggest the visitor's language. Don't send them there by force. Done when every version can be reached from anywhere. ([Google, sites in several languages](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites))
-- **9.5 Checked translation:** A person who speaks the language reads the main pages. Half translated pages stay out of search. Done when the audit names who checked which language. (no source, a judgement call; [Google, spam policies](https://developers.google.com/search/docs/essentials/spam-policies))
+- **9.1 Distinct URLs.** Google may miss versions served only through browser preferences or location detection. [Google multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+- **9.2 Alternate links.** A single supported method can suffice. Google may ignore unpaired annotations. [Google localised versions](https://developers.google.com/search/docs/specialty/international/localized-versions)
+- **9.3 Locale codes.** A country alone cannot identify the language. The fallback is optional. [Google localised versions](https://developers.google.com/search/docs/specialty/international/localized-versions)
+- **9.4 Language choice.** Forced redirection can hide a version from crawlers and people whose preferred language differs from their location. [Google multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+- **9.5 Translation quality.** Translating navigation alone can leave the main text duplicated. Human review is a project safeguard. [Google multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+- **9.6 Local canonicals.** Google recommends selecting a canonical in the same language where possible. A global default can suppress intended local pages. [Google canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) · [Google localised versions](https://developers.google.com/search/docs/specialty/international/localized-versions)
 
 ## 10. Structured data
 
-It can bring richer results. Google says that AI answers need no special markup. Start: only if a type fits what the page shows.
+- **10.1 Type and format.** Google's rich result tests cover supported features. Schema.org validation checks broader syntax and vocabulary. Neither guarantees display. [Google structured data rules](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) · [Schema.org validator](https://schema.org/docs/validator.html)
+- **10.2 Visible facts.** Syntactically valid markup can still misrepresent what a page contains. [Google structured data rules](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+- **10.3 Ratings and reviews.** Google excludes self-serving review snippets for an organisation or local business reviewing itself, including through embedded widgets. [Google review snippets](https://developers.google.com/search/docs/appearance/structured-data/review-snippet)
+- **10.4 Freshness.** Separate caches can leave stale facts in search even when the visible content looks correct. [Google structured data rules](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
 
-- **10.1 Right type:** Use the most exact type that fits, as JSON-LD, with the fields that it requires. Done when Google's test finds no error for each kind of page. ([Google, structured data rules](https://developers.google.com/search/docs/appearance/structured-data/sd-policies))
-- **10.2 Same as the page:** It says only what a visitor sees on that page. Done when a script compares name, price and date with the page. ([Google, structured data rules](https://developers.google.com/search/docs/appearance/structured-data/sd-policies))
-- **10.3 No false stars:** No review, rating or answer that isn't on the page and real. Done when the source of each rating is known. ([Google, structured data rules](https://developers.google.com/search/docs/appearance/structured-data/sd-policies))
-- **10.4 Kept up:** It changes with the data. Done when it is made from the same data as the page. ([Google, structured data rules](https://developers.google.com/search/docs/appearance/structured-data/sd-policies); no source, a judgement call)
+## 11. AI search and model training
 
-## 11. AI search crawlers
+- **11.1 Owner policy.** Providers group uses differently. Google separates Search AI controls from the token covering specified training and non-Search uses. [Google AI controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) · [OpenAI crawler guide](https://developers.openai.com/api/docs/bots) · [Anthropic crawler guide](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
+- **11.2 Search crawlers.** These agents support discovery in their respective products. Allowing access cannot guarantee a citation. [OpenAI crawler guide](https://developers.openai.com/api/docs/bots) · [Anthropic crawler guide](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Perplexity crawler guide](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)
+- **11.3 User-requested access.** User-triggered retrieval is distinct from crawling. OpenAI says robots rules may not apply to these requests. Other providers document their own controls. [OpenAI crawler guide](https://developers.openai.com/api/docs/bots) · [Anthropic crawler guide](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Perplexity crawler guide](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)
+- **11.4 Training choices.** Google-Extended is a product token covering specified training and non-Search grounding uses. It does not control ordinary Search ranking. [OpenAI crawler guide](https://developers.openai.com/api/docs/bots) · [Anthropic crawler guide](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) · [Google-Extended](https://developers.google.com/crawling/docs/google-extended)
+- **11.5 Google Search AI.** A property can inherit its parent's choice. This control covers specified features in Search and Discover. Model training has separate controls. [Search Console AI settings](https://support.google.com/webmasters/answer/16908024?hl=en) · [Google AI controls](https://developers.google.com/search/docs/fundamentals/gen-ai-controls)
+- **11.6 Crawler identity.** User-agent strings can be copied. Verification options differ, and some providers may not offer stable address ranges. [Google crawler verification](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) · [Perplexity crawler guide](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) · [Anthropic crawler guide](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
 
-Search crawlers and training crawlers are separate, so a site can allow one and refuse the other. Start: always.
+## 12. Pictures, videos and shared links
 
-- **11.1 Decision:** Ask the owner two questions: may AI search show our pages, and may our pages train models? Done when both answers are written in the audit. ([OpenAI, its crawlers](https://developers.openai.com/api/docs/bots); [Anthropic, its crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler); [Google, controls for AI answers](https://developers.google.com/search/docs/fundamentals/gen-ai-controls))
-- **11.2 Search crawlers:** To be named in AI answers, let OAI-SearchBot, Claude-SearchBot and PerplexityBot in. Done when robots.txt allows them, and the logs show 200. ([OpenAI, its crawlers](https://developers.openai.com/api/docs/bots); [Anthropic, its crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler); [Perplexity, its crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md))
-- **11.3 Visits for a person:** ChatGPT-User, Claude-User and Perplexity-User come when somebody asks. Blocking them keeps your page out of that answer. Done when they get the public pages. ([OpenAI, its crawlers](https://developers.openai.com/api/docs/bots); [Anthropic, its crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler); [Perplexity, its crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md))
-- **11.4 Training crawlers:** GPTBot, ClaudeBot and Google-Extended follow the owner's answer. Refusing Google-Extended doesn't change a place in Google Search. Done when robots.txt matches the decision, on every subdomain. ([OpenAI, its crawlers](https://developers.openai.com/api/docs/bots); [Anthropic, its crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler); [Google, controls for AI answers](https://developers.google.com/search/docs/fundamentals/gen-ai-controls))
-- **11.5 Google's own setting:** Search Console has a setting for AI answers. The owner checks that it says what they want. Done when the setting is written in the audit. ([Google, controls for AI answers](https://developers.google.com/search/docs/fundamentals/gen-ai-controls); [Google, optimising for AI answers](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide))
-- **11.6 Real or fake:** Where the firewall lets a crawler through, check its name and its published addresses together. Done when a request with only the name doesn't get special treatment. ([Perplexity, its crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md))
+- **12.1 Shared previews.** Open Graph defines the core properties. Individual clients decide what to display and may rely on early HTML. [Open Graph protocol](https://ogp.me/) · [WhatsApp link previews](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/)
+- **12.2 Preview images.** WhatsApp recommends an absolute URL, under 600 KB, width at least 300 px and aspect ratio no wider than 4 to 1. Other apps differ. [WhatsApp link previews](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/)
+- **12.3 Image alternatives.** The same picture can be informative or decorative depending on context. Complex diagrams may need a longer equivalent nearby. [W3C image alternatives](https://www.w3.org/WAI/tutorials/images/decision-tree/)
+- **12.4 Image discovery.** Google discovers images from HTML image elements. A CSS background alone is unreliable for image search. [Google image SEO](https://developers.google.com/search/docs/appearance/google-images)
+- **12.5 Video pages.** Google distinguishes a page dedicated to watching a video from a page with a supplementary clip. [Google video SEO](https://developers.google.com/search/docs/appearance/video)
 
-## 12. Pictures and shared links
+## 13. Local businesses
 
-Many people first see a page as a preview in a chat. Start: only if pages are shared or show pictures.
+- **13.1 Profiles.** Google Business Profile and Bing Places are separate services. The owner decides where a listing is useful. [Google Business Profile](https://support.google.com/business/answer/7091?hl=en) · [Bing Places](https://blogs.bing.com/search/2025/10/Introducing-the-New-Bing-Places-for-Business-Built-for-Business-Owners%2C-Powered-by-Research/)
+- **13.2 Consistent details.** Google asks service-area businesses without a customer-facing location to hide the business address. [Google business guidelines](https://support.google.com/business/answer/3038177?hl=en)
+- **13.3 Honest reviews.** Google Maps prohibits paid, fabricated and selectively solicited positive reviews. [Google Maps review policies](https://support.google.com/contributionpolicy/answer/7400114?hl=en)
 
-- **12.1 Preview:** Title, short text and picture for each kind of page, in the page's language. Done when a test link in two chat apps shows them. ([Meta, pictures for shared links](https://developers.facebook.com/docs/sharing/webmasters/images); [Meta, WhatsApp link previews](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/))
-- **12.2 Picture size:** 1200 by 630 pixels suits most apps. Keep it under 600 KB, or WhatsApp may leave it out. Done when a script checks size and weight. ([Meta, pictures for shared links](https://developers.facebook.com/docs/sharing/webmasters/images); [Meta, WhatsApp link previews](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/))
-- **12.3 Words for pictures:** Pictures that carry meaning have a short alternative text and stand near the text about them. Done when each has one, and decoration has an empty one. ([Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide))
+## 14. External links and user content
 
-## 13. A local business
+- **14.1 Paid links.** Google prefers sponsored for paid links. Search markup alone cannot inform readers about a commercial relationship. [Google link qualifiers](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) · [US FTC endorsement guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
+- **14.2 User links.** Google supports marking links from user submissions. An attribute alone does not moderate abuse. [Google link qualifiers](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) · [Google abuse prevention](https://developers.google.com/search/docs/monitor-debug/prevent-abuse)
+- **14.3 Link schemes.** Google identifies several kinds of link manipulation and deceptive third-party publishing as spam. [Google spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- **14.4 Spam response.** Early review of untrusted submissions reduces opportunities for spam to accumulate on public hosts. [Google abuse prevention](https://developers.google.com/search/docs/monitor-debug/prevent-abuse)
 
-Google weighs how well a place fits, how near it is and how well known it is. Nobody can buy a better place. Start: only if customers come to a place, or the business serves an area.
+## 15. Monitoring and regression tests
 
-- **13.1 Profile:** The owner claims and fills the Google and Bing business profiles: category, hours, special hours, photos. Done when both are complete, and the date is in the audit. ([Google, local ranking](https://support.google.com/business/answer/7091); [Bing, AI performance report](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview))
-- **13.2 Same facts:** Name, address, phone and hours are the same on the site and in the profiles. Done when a comparison finds no difference. ([Google, local ranking](https://support.google.com/business/answer/7091); [Bing, AI performance report](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview))
-- **13.3 Real reviews:** Ask all customers for a review, not only the happy ones, and answer them. Never write, buy or reward one. Done when the way of asking is written down. ([Google, local ranking](https://support.google.com/business/answer/7091); no source, a judgement call)
-
-## 14. Links and content from others
-
-Paid links that aren't marked and spam from users count against the site that shows them. Start: only if users can post, or the site pays or is paid for links.
-
-- **14.1 Paid links:** Mark paid links as sponsored. Buy none to climb in search. Done when a list of such links is marked. ([Google, spam policies](https://developers.google.com/search/docs/essentials/spam-policies); [Google, links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable))
-- **14.2 Links from users:** Mark them as ugc or nofollow, and look at new accounts that post many. Done when a test post gets the mark. ([Google, links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable); [Google, spam policies](https://developers.google.com/search/docs/essentials/spam-policies))
-- **14.3 Offers of quick wins:** Refuse sellers of links, made-up mentions and guaranteed first places. Done when the audit says so in one line. ([Google, optimising for AI answers](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide); [Google, spam policies](https://developers.google.com/search/docs/essentials/spam-policies))
-
-## 15. Look back and keep
-
-Changes take from hours to months to show, so numbers need patience. Start: always.
-
-- **15.1 Tests:** A test in the pipeline checks title, canonical link, noindex and answer code for one page of each kind. Done when a pull request that hides the site from search fails. (no source, a judgement call)
-- **15.2 Monthly look:** Once a month: pages found, searches, clicks, and which pages AI answers name, from Search Console and Bing. Done when the numbers are in one table with dates. ([Google, optimising for AI answers](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide); [Bing, AI performance report](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview); [Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide))
-- **15.3 Wait before judging:** Give a change a few weeks. Change one kind of thing at a time. Done when each entry says what changed and when. ([Google, SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide))
-- **15.4 What to improve:** Look at pages that are found and rarely chosen or named, and improve those first. Done when the next month's list comes from the numbers. ([Bing, AI performance report](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview); no source, a judgement call)
-
-## What the sources are
-
-Google, Bing, OpenAI, Anthropic and Perplexity describe their own systems, so they are the best source on those and silent on how pages are chosen. The GEO study ran in 2023 on a test set-up of its own and on a small sample in Perplexity. Its gains show a direction, not a forecast, and pages already in first place lost with the same changes. CXL is a marketing company that sums up studies by others. "Five true facts" in the task on pages made from data is our own rule of thumb.
+- **15.1 Regression tests.** Project choice. Test both directions of a visibility change using safe fixtures. [Google Search technical requirements](https://developers.google.com/search/docs/essentials/technical) · [Google content controls](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share)
+- **15.2 Visibility trends.** Google AI data overlaps broader performance reporting. Bing citations describe appearances within supported experiences, not visits. [Search Console generative AI report](https://support.google.com/webmasters/answer/16984139?hl=en) · [Bing AI Performance](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
+- **15.3 Review timing.** Search changes can take different amounts of time. Demand and reporting changes can also move the numbers. [Google SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) · [Google traffic diagnosis](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)
+- **15.4 Priorities for improvement.** Breaking results down by page and query helps distinguish changing demand from a site problem. [Google traffic diagnosis](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)
+- **15.5 Manual actions and security.** Policy actions and signs of compromise have different reports and remedies. A lack of access cannot establish a clean result. [Search Console manual actions](https://support.google.com/webmasters/answer/9044175?hl=en) · [Search Console security issues](https://support.google.com/webmasters/answer/9044101?hl=en)
+- **15.6 Page experience.** Core Web Vitals describe user experience. Good scores alone do not ensure visibility. [Google Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)

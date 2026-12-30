@@ -1,181 +1,204 @@
-# Performance checklist for any project: 14 tasks for Claude Code
+# Performance checklist
 
-A general checklist for websites and web apps. It knows nothing about this project, so measure first and skip what is already fast. Work without a number before and after is a guess.
+Measure where people wait in a website or web app. For a check asking for an improvement, an existing result within the agreed target plus evidence that the relevant safeguard works can count as Verified. Skip the change and record that baseline.
 
 ## How to work
 
-1. Start with task 1. It changes no code. Show the owner the audit, then wait for their word on which tasks to do.
-2. Every pull request says what was measured, how, before and after. If a change brings no gain, take it out again.
-3. Skip any task or item that doesn't apply, or that is already good, and say so in the audit. "START: only if" tells you when a whole task can go.
-4. The project's own rules, in CLAUDE.md, AGENTS.md or its docs, come before this list. If one clashes with an item, follow the project and note it.
-5. One pull request per task, in the order the audit gives. Don't merge or deploy without the owner's word.
-6. Test with made-up data on your own copy. Never put load on the live site, or on a service that belongs to someone else, without the owner's yes.
-7. Speed never costs safety. A cache must not show one person's page to another, and a check of rights is never skipped to save time.
-8. Don't remove features, change the look, delete data or buy a larger server. Put those as questions to the owner. Ask before adding a package or a service.
-9. Prefer the smallest change: an index, a smaller picture, one query less. A new system comes last.
-10. If you can't measure something, say so. Don't tick it.
+1. Start with task 1. Produce only the audit. Give the owner up to three priority findings, then the full table. Wait for their choice of tasks before making changes.
+2. Read the project's rules in `CLAUDE.md`, `AGENTS.md` and its docs first. Note any conflict with this list and follow the project's rules. Each task's START line tells you when it applies.
+3. Record each later item by number, location, status, evidence or reason, and next step. Use one status per item. A confirmed failure takes priority over missing evidence. Include the date, revision and environment so someone can repeat the checks.
+4. For each approved implementation task, open one pull request. Repeat the relevant DONE WHEN checks and update the audit. Tick only Verified items. Keep owner-only and untested work visible in the audit. Don't merge or deploy without the owner's approval.
+5. Use synthetic data on an isolated copy. Simulate external services and disable outgoing messages, payments and tracking. Never generate load against production or someone else's service. Use only existing, approved, aggregate visitor data.
+6. Keep access checks and privacy protections in place. Never change live settings or clear live caches during a test. Ask before adding a package, service or tracking. Leave changes to features, appearance, real data and infrastructure spending to the owner.
+7. Start with the smallest change. Compare like runs using the same route, data, build settings, device, network and cache state. Record units, run counts and spread. Compare cold and warm cache runs separately. Set a target before testing and use it for every claim of improvement. If the difference is within normal variation, repeat the test or mark the claimed improvement Unverified. Leave changes without a demonstrated benefit out of the pull request.
+
+| Status | When to use it |
+| --- | --- |
+| Open | You found a gap. Record what happened and what should happen. |
+| Verified | The full DONE WHEN check passed. Cite the test, observation or file that proves it. |
+| Unverified | Evidence is missing or partial. Say what is missing and who can check it. |
+| Doesn't apply | The feature or condition is absent. Give the reason, even for a skipped task. |
 
 ## Task 1 of 14: Measure first
 
-START: always, and before any code.
-GOAL: a short audit with numbers, so work goes where users wait.
+START: always, before making changes.
 
-- [ ] 1.1 **Audit file.** Write docs/performance-audit.md: the screens on the main path, who uses them, on which phones and connections, and from which countries. DONE WHEN the owner can read it in five minutes.
-- [ ] 1.2 **Real visitors.** Look for numbers from real visitors first: Google's report on real Chrome users, the CDN or the host. A test in a lab comes second. DONE WHEN the audit says which numbers are from real people and which from a test.
-- [ ] 1.3 **Targets.** For three visits out of four: main content within 2.5 seconds, an answer to a press within 0.2 seconds, a layout shift of 0.1 or less, first byte within 0.8 seconds. DONE WHEN each screen on the main path has its four numbers beside these.
-- [ ] 1.4 **A slow phone.** Test with a mid-range phone setting and a slow 4G setting, three runs, and take the middle one. Test signed-in screens too. DONE WHEN the audit names the setting, the date and the tool.
-- [ ] 1.5 **Where the time goes.** For each slow screen, split it: the way to the server, the server's work, the database, the download, the browser's work. DONE WHEN each has one biggest part, with its number.
-- [ ] 1.6 **Order.** Mark each item below Applies, Already good, or Doesn't apply. Put the ones that apply in order by how many users wait and for how long. Leave out what is already fast. DONE WHEN the owner has read it and said which tasks to start.
+GOAL: a short audit shows where people wait and what a meaningful improvement would look like.
+
+- [ ] 1.1 **Audit file.** Write `docs/performance-audit.md`. List the main journeys, routes, device types and connection assumptions. DONE WHEN a short summary identifies the slowest steps and links to the baseline measurements.
+- [ ] 1.2 **Real visitors.** Look for existing data from real users, such as the Chrome UX Report (CrUX). Separate page, origin and server measurements. DONE WHEN each figure has a source, scope, time window and sample size if available. Flag missing coverage.
+- [ ] 1.3 **Core Web Vitals.** For real visits, compare the 75th percentile on mobile and desktop separately. Aim for Largest Contentful Paint (LCP) ≤ 2.5 s, Interaction to Next Paint (INP) ≤ 200 ms and Cumulative Layout Shift (CLS) ≤ 0.1. DONE WHEN the audit lists all three for each measured group, identifies missed targets and labels missing field evidence Unverified. Track time to first byte (TTFB) separately, using 0.8 s as a guide.
+- [ ] 1.4 **Repeatable lab runs.** Use a production build with a mid-range phone profile and throttled network. Repeat each case at least three times, including signed-in paths. DONE WHEN the results include the tool, settings, cache state, actions, median and range. Keep Total Blocking Time (TBT) and scripted interactions separate from field INP.
+- [ ] 1.5 **Where the time goes.** Trace each slow screen through the network, server, database, downloads and rendering. DONE WHEN the audit points to the largest measured delay on the critical path and identifies any missing timings.
+- [ ] 1.6 **Order.** Classify each item from task 2 onwards using the four statuses. Prioritise by users affected, delay and confidence. DONE WHEN every number is covered and each proposed change names a baseline, target and retest for the owner to consider.
+- [ ] 1.7 **Journey timing.** Define a start and completion signal for a key action, including any background step the user waits for. DONE WHEN a repeatable trace reports time to feedback, time to the completed result and failure rate separately.
 
 ## Task 2 of 14: The first view
 
 START: always.
-GOAL: the main text or picture shows within 2.5 seconds on a slow phone.
 
-- [ ] 2.1 **Main content in the page.** The largest text or picture is in the HTML that the server sends, not added later by a script. DONE WHEN it is there with scripts switched off.
-- [ ] 2.2 **Main picture.** It loads at once, with a high priority, and never late. Give a high priority to one or two pictures at most. DONE WHEN the network view shows it among the first files.
-- [ ] 2.3 **What blocks the page.** No script stops the page in the head. The CSS needed for the first view is small, and the rest comes later. DONE WHEN the report on blocking files is empty, or each has a reason.
-- [ ] 2.4 **Redirects.** The usual address opens without one. Links inside the app point to the final address. DONE WHEN a test of the main links finds none.
-- [ ] 2.5 **Other hosts.** Few hosts are needed for the first view. Connect early only to one or two that it really needs. DONE WHEN the first view works from the app's own address.
+GOAL: find what determines when the main text or picture appears and remove avoidable delay.
+
+- [ ] 2.1 **Main content in the page.** Identify the LCP element. Make its content or resource discoverable early where the architecture permits. DONE WHEN a trace shows less delay before it loads or renders and the same content is visible to the right user.
+- [ ] 2.2 **Main picture.** Load the likely LCP image eagerly. Raise its priority only if the trace shows it competing with less important files. DONE WHEN the trace shows earlier discovery or less queueing, a single download and LCP within target or measurably improved without delaying other essential resources.
+- [ ] 2.3 **What blocks the page.** Defer avoidable blocking scripts and trim styles needed for the first view. DONE WHEN a trace identifies remaining blockers, records their purpose and shows the first view is styled correctly.
+- [ ] 2.4 **Redirects.** Point internal links at the final URL where possible. Preserve required HTTPS, language and sign-in redirects. DONE WHEN each remaining redirect on the main path has a documented purpose.
+- [ ] 2.5 **Other hosts.** Check which external hosts the first view needs. Keep early connections only where they save time and respect consent. DONE WHEN the trace shows each early connection being used and the effect on load time.
 
 ## Task 3 of 14: Pictures and video
 
-START: only if the app shows pictures or video.
-GOAL: nobody downloads more picture than their screen can show.
+START: if the app shows pictures, video, maps or other embeds.
 
-- [ ] 3.1 **Size.** Store two or three widths and let the browser choose. Never send the original from a phone's camera. DONE WHEN a 360 px screen downloads a picture made for it.
-- [ ] 3.2 **Format.** A modern format such as WebP or AVIF, with a sensible quality. Drawings and icons as SVG. DONE WHEN the total before and after is in the pull request.
-- [ ] 3.3 **Late loading.** Pictures below the first view load when they come near. The first ones don't wait. DONE WHEN the network view shows only the visible ones at the start.
-- [ ] 3.4 **Space kept.** Width and height, or a fixed shape, on every picture, video and frame. DONE WHEN nothing jumps when they arrive.
-- [ ] 3.5 **Made once.** Sizes are made at upload, in a queue, and kept. No request makes a picture while a visitor waits. DONE WHEN opening a page makes no picture.
-- [ ] 3.6 **Same address.** A picture keeps its address, so that the browser can use it again. Links that change on every visit defeat that. DONE WHEN the second visit downloads none again.
-- [ ] 3.7 **Video and maps.** A still picture first. The player or the map loads on a press, or when it comes near. DONE WHEN a page with one weighs about the same until then.
+GOAL: deliver the detail users need without making them wait for unnecessary downloads.
+
+- [ ] 3.1 **Size.** Serve responsive sizes for the displayed width and pixel density. DONE WHEN phone and desktop traces identify the chosen files, dimensions and bytes, and high-density screens retain sharp detail.
+- [ ] 3.2 **Format.** Compare formats such as WebP and AVIF against the existing file. Use trusted vector artwork where appropriate. DONE WHEN a supported version loads in each target browser, preserves detail and reduces bytes.
+- [ ] 3.3 **Late loading.** Defer offscreen images and eagerly load visible ones. DONE WHEN the main image starts promptly and distant images wait until the browser approaches them.
+- [ ] 3.4 **Space kept.** Width and height, or a fixed shape, on every picture, video and frame. DONE WHEN a throttled load shows no layout shift caused by those elements.
+- [ ] 3.5 **Made once.** Reuse generated image variants. Precompute common sizes if on-demand generation is a measured delay. DONE WHEN a repeat request uses the existing variant and replacing the source updates it.
+- [ ] 3.6 **Same address.** Keep stable, versioned URLs for public images. Preserve expiry and authorisation for private images. DONE WHEN unchanged public images are reused, replacements appear and private access still expires.
+- [ ] 3.7 **Video and maps.** Show a lightweight preview before loading an optional player or map. Respect consent and offer a keyboard action. DONE WHEN the initial trace excludes the heavy embed and activating it works with keyboard and touch.
 
 ## Task 4 of 14: Styles and fonts
 
 START: always.
+
 GOAL: text can be read at once, and nothing jumps when the font arrives.
 
-- [ ] 4.1 **How many.** One or two families, few weights. The system's font is a good choice for plain text. DONE WHEN each font file has a use on the page that loads it.
-- [ ] 4.2 **Files.** WOFF2, cut to the letters that the language needs. A page doesn't load the font of another language. DONE WHEN the Arabic page loads no font it doesn't use, and the same for each language.
-- [ ] 4.3 **While it loads.** Text shows in another font first, close in size. Choose whether to swap or to keep it. DONE WHEN text is there with the font blocked, and nothing jumps.
-- [ ] 4.4 **Early loading.** Ask early for only the one font that the first view needs. DONE WHEN no unused early file is reported.
-- [ ] 4.5 **Unused styles.** Remove styles that no page uses. Load large extra parts only where they are needed. DONE WHEN size before and after is in the pull request.
+- [ ] 4.1 **How many.** Check actual font use and avoid unnecessary weights and families. Preserve script coverage and brand requirements. DONE WHEN each font file has a use on the page that loads it.
+- [ ] 4.2 **Files.** Use compressed web fonts and language subsets where useful. Keep fallback coverage for mixed text. DONE WHEN language samples, names, digits and punctuation render correctly and no unused subset is fetched.
+- [ ] 4.3 **While it loads.** Text shows in another font first, close in size. Choose whether to swap or to keep it. DONE WHEN text remains readable when the font is blocked and replacing it stays within the layout budget.
+- [ ] 4.4 **Early loading.** Preload a font only if it delays the first view. DONE WHEN the browser uses the preload once, gives no unused-preload warning and the first text appears sooner.
+- [ ] 4.5 **Unused styles.** Remove unused styles only after checking conditional states, themes and locales. DONE WHEN CSS bytes decrease and an error state, an open menu and each theme still render correctly.
 
 ## Task 5 of 14: Scripts
 
-START: always.
-GOAL: a page loads only the code it uses, and stays free to answer.
+START: only if the site runs scripts.
 
-- [ ] 5.1 **What each page loads.** Look at the bundle. Split it by page, so that a public page doesn't carry the signed-in app. DONE WHEN the list of the ten largest parts is in the pull request.
-- [ ] 5.2 **Large packages.** Import only the parts used, or use what the browser can do itself. Dates, icons, charts and editors are the usual ones. DONE WHEN each package over 30 KB has a reason.
-- [ ] 5.3 **Heavy parts.** Editors, charts and maps load when they are opened. DONE WHEN they are absent from the first load.
-- [ ] 5.4 **Other people's scripts.** List each with its owner and its worth: counting, chat, ads, fonts. Remove what nobody uses. The rest loads after the main content, and where consent is needed, after a yes. DONE WHEN the first view is as fast with them as without.
-- [ ] 5.5 **Long work.** No piece of work holds the page for more than 50 ms while people may press something. Split it or put it off. DONE WHEN the report on blocking time is under 200 ms on the slow phone.
+GOAL: keep the main thread available while the page loads and responds to input.
+
+- [ ] 5.1 **What each page loads.** Inspect the largest scripts by route and split out code used only elsewhere. DONE WHEN the public page transfers fewer bytes and the first signed-in navigation still meets its target.
+- [ ] 5.2 **Large packages.** Find the largest dependencies by transferred size. Import only the parts used or use an existing browser feature where equivalent. DONE WHEN bytes decrease and tests cover the affected behaviour, including locales where relevant.
+- [ ] 5.3 **Heavy parts.** Defer optional editors, charts and maps until needed. DONE WHEN unused code stays out of the first view and opening the feature shows timely feedback, including on failure.
+- [ ] 5.4 **Other people's scripts.** List third-party scripts by owner, purpose, consent and cost. Defer optional ones and flag unused ones for removal. DONE WHEN runs with the scripts enabled and blocked show their cost, and no consent-dependent request starts early.
+- [ ] 5.5 **Long work.** Trace main-thread tasks longer than 50 ms that delay input. Treat TBT as a lab diagnostic. Split or defer the expensive work. DONE WHEN repeating the same interaction shows shorter blocking periods and quicker feedback.
+- [ ] 5.6 **Repeated use.** Repeat navigation, opening and closing a heavy view, and leaving it idle. Observe retained resources and duplicate work. DONE WHEN after warm-up, memory stays within the stated budget and each interaction triggers the expected number of handlers and requests.
 
 ## Task 6 of 14: Presses and moving layout
 
 START: always.
-GOAL: a press is answered at once, and nothing moves under the finger.
 
-- [ ] 6.1 **Answer to a press.** Show that it was received within 0.2 seconds, then do the work. DONE WHEN tried on the slow phone for each button on the main path.
-- [ ] 6.2 **Typing.** A search field waits a moment after the last letter, stops the older request, and never shows an older answer over a newer one. DONE WHEN fast typing sends one or two requests.
-- [ ] 6.3 **Long lists and tables.** Show a page of rows, not all of them. Skip drawing what is far below. DONE WHEN the largest account's list still scrolls smoothly.
-- [ ] 6.4 **What comes late.** Banners, messages and loaded parts have their space kept, or lie over the page. DONE WHEN the layout shift is 0.1 or less on each main screen.
-- [ ] 6.5 **Movement.** Move things with transform. Respect the setting for less movement. DONE WHEN no layout work during the movement.
-- [ ] 6.6 **Back button.** Going back shows the page at once and at the same place. DONE WHEN the browser reports no reason against keeping the page.
+GOAL: users get prompt feedback and controls stay in place.
+
+- [ ] 6.1 **Answer to a press.** Measure delay from a click, tap or keypress to the next visual response. Show progress while longer work runs. DONE WHEN the same scripted actions meet the agreed response target and completion remains clear.
+- [ ] 6.2 **Typing.** Avoid redundant searches. Cancel or ignore stale responses. Simulate out-of-order replies and clearing the field during a search. DONE WHEN only the latest input determines the results and an old response never repopulates a cleared field.
+- [ ] 6.3 **Long lists and tables.** Page or virtualise large lists if rendering holds up the user. DONE WHEN a large synthetic list meets the scrolling target and keyboard navigation, selection and screen reader access still work.
+- [ ] 6.4 **What comes late.** Reserve space for late content and keep overlays clear of controls. DONE WHEN a trace through load and interaction shows the source of shifts and a repeat run meets the layout budget.
+- [ ] 6.5 **Movement.** Prefer transforms and opacity for motion where appropriate. Respect reduced motion. DONE WHEN the trace shows less layout work and reduced motion leaves every action usable.
+- [ ] 6.6 **Back button.** Check Back and Forward through a list and detail view. Fix avoidable blockers to the browser's back/forward cache. DONE WHEN position and filters return, and going Back after sign-out reveals no private content.
 
 ## Task 7 of 14: Caches and delivery
 
 START: always.
-GOAL: what was fetched or worked out once isn't done again, and nobody sees another person's page.
 
-- [ ] 7.1 **Files with a fingerprint.** Scripts, styles and fonts have a new name when they change and are kept for a year. DONE WHEN the second visit downloads none.
-- [ ] 7.2 **Each kind of page.** Say for every answer how long it may be kept and by whom. Private pages: never by a shared cache. DONE WHEN a table in the audit covers all kinds.
-- [ ] 7.3 **Public pages near the visitor.** A CDN keeps public pages, and the app clears a page when it changes. DONE WHEN a second visit from the target country is answered by the CDN.
-- [ ] 7.4 **Clearing.** Clear only what changed. A large change goes in parts, and each part can fail and run again alone. DONE WHEN a test clears thousands of addresses without losing the end of the list.
-- [ ] 7.5 **Empty cache.** The page is still bearable when the cache is empty, such as after a deploy. When many ask at once, one builds it and the others wait or get the older one. DONE WHEN measured right after clearing.
-- [ ] 7.6 **Results of work.** Keep results that are costly and asked for often, with a time or an event that ends them. First make the work itself fast. DONE WHEN each kept result has a line that says what clears it.
-- [ ] 7.7 **Compression and protocol.** Text is sent compressed all the way to the visitor, also from the app's server, over HTTP/2 or 3. DONE WHEN the headers show it for a public and a signed-in page.
+GOAL: reuse work where it is safe and serve the right version to the right person.
+
+- [ ] 7.1 **Files with a fingerprint.** Give public, fingerprinted assets long cache lifetimes and change the URL when the content changes. DONE WHEN a warm visit reuses unchanged files and a new build fetches the changed version.
+- [ ] 7.2 **Each kind of page.** List each response type, who may store it, its lifetime and how it expires. Exclude private responses from shared caches. DONE WHEN header checks and two test accounts on the same URL confirm the policy.
+- [ ] 7.3 **Public pages near the visitor.** Use an existing CDN for genuinely public pages where it reduces delay. DONE WHEN a cache hit returns the correct language and content, a change becomes visible on schedule and personalised pages bypass the shared cache.
+- [ ] 7.4 **Clearing.** Invalidate affected entries in bounded, retryable batches. DONE WHEN a simulated failure mid-batch can resume and the last affected address eventually serves fresh content.
+- [ ] 7.5 **Empty cache.** Measure a cold start on the isolated copy. Coordinate simultaneous rebuilds of popular entries. DONE WHEN a burst stays within the agreed limit for latency and rebuilds, without serving expired permissions or private data.
+- [ ] 7.6 **Results of work.** Cache costly, repeated results only with a clear key, lifetime and invalidation rule. DONE WHEN tests cover an update, expiry, changes of permissions and two customers asking for the same record number.
+- [ ] 7.7 **Compression and protocol.** Check compression for eligible text assets and the protocol negotiated with the browser. Preserve exclusions for sensitive responses. DONE WHEN the report compares encoding, negotiated protocol and transferred bytes for representative assets and pages.
+- [ ] 7.8 **Offline and application caches.** If a service worker or client cache stores responses, limit stored data and clear private state when access ends. DONE WHEN after sign-out and an account switch, online and offline views reveal no previous user's data. A version update also replaces stale public assets.
 
 ## Task 8 of 14: The database
 
 START: only if the app has one.
-GOAL: each screen asks few questions, and each is answered through an index.
 
-- [ ] 8.1 **Find the slow ones.** Turn on the database's own statistics of queries and a log of slow ones. Take the ones with the most time in total, not only the slowest. DONE WHEN the audit lists the top ten with calls and times.
-- [ ] 8.2 **Look at the plan.** Read how the database runs each of them, with real numbers. Do it on a copy with as much data as you expect in a year, since small tables behave differently. DONE WHEN the plan before and after is in the pull request.
-- [ ] 8.3 **Indexes.** One for each frequent filter and order, in that order of columns, and for the links between tables. Remove those that nothing uses. DONE WHEN no frequent query reads a whole large table.
-- [ ] 8.4 **Queries in a loop.** A list of 50 rows doesn't send 51 queries. Load what belongs together in one go, and let the tests fail when a loop asks again. DONE WHEN a test counts the queries of each main list with 1 and with 50 rows.
-- [ ] 8.5 **Only what is shown.** Read the columns and rows that the screen uses. Leave large text and JSON out of lists. DONE WHEN no list reads a large column it doesn't show.
-- [ ] 8.6 **Pages of lists.** Numbered pages are fine for short lists. For long or fast-growing ones, go on from the last row seen. DONE WHEN page 1,000 is as fast as page 1, or can't be reached.
-- [ ] 8.7 **Counts and totals.** Don't count a large table on each visit. Keep the number and change it with the rows, or show "more than 1,000". DONE WHEN no main screen counts a large table.
-- [ ] 8.8 **Search.** A search inside words uses an index made for it, over one ready column. It doesn't work through every row and every language. DONE WHEN tested with a rare word, a frequent word and three words on a year's data.
-- [ ] 8.9 **Changes to large tables.** New indexes are built without locking, and large changes run in parts. DONE WHEN tried on the copy, with the time it took.
+GOAL: find expensive queries and improve them without changing results or slowing writes unduly.
+
+- [ ] 8.1 **Find the slow ones.** Use existing aggregate query statistics or collect them on the test copy. Rank by total time. DONE WHEN the audit lists frequent costly query patterns, call counts and durations without query values or customer data.
+- [ ] 8.2 **Look at the plan.** Compare execution plans on representative synthetic data. Use an isolated, disposable database for tools that execute the statement, including `EXPLAIN ANALYZE`. DONE WHEN the report compares estimated and actual rows, work and time for the same inputs.
+- [ ] 8.3 **Indexes.** Test candidate indexes against actual filter, join and ordering patterns. Keep a faster scan when appropriate. Check existing indexes before adding one. DONE WHEN the report compares plans, read times, write cost and storage against the target and flags proposed removals for review.
+- [ ] 8.4 **Queries in a loop.** Batch related lookups and guard against a query per row. DONE WHEN a test counts queries for 1 and 50 rows, checks the results and fails on a new per-row lookup.
+- [ ] 8.5 **Only what is shown.** Select the rows and fields each view needs, including those required for access checks. DONE WHEN a trace confirms unused large fields are absent and permissions and displayed results are unchanged.
+- [ ] 8.6 **Pages of lists.** For slow deep pages consider a cursor with a stable order and unique tie-breaker. DONE WHEN early and deep pages meet the budget and rows with equal sort values appear exactly once across pages on a fixed data set.
+- [ ] 8.7 **Counts and totals.** Optimise expensive counts only where measured. Keep exact totals where required and label approximations. DONE WHEN tests compare the displayed total with the permitted rows after inserts and deletes, within the agreed freshness window.
+- [ ] 8.8 **Search.** Choose a search strategy that matches the language, data and query types. DONE WHEN representative rare, common and multi-word searches meet the target and still return the expected permitted results.
+- [ ] 8.9 **Changes to large tables.** Plan large changes in resumable steps. Use the database's online index options where suitable. DONE WHEN a rehearsal on a copy records duration, lock waits, write impact, free space and a recovery plan for an interrupted run.
 
 ## Task 9 of 14: Work behind the scenes
 
 START: only if the app sends mail, makes files, imports or calls other services.
+
 GOAL: nobody waits on a screen for work that can be done after the answer.
 
-- [ ] 9.1 **Out of the request.** Mails, pictures, exports, imports and calls to others run in a queue. The screen says that it is under way. DONE WHEN no request on the main path does them.
-- [ ] 9.2 **Time limits.** Each job has a time limit that fits the largest case, and is cut into parts when it could pass it. DONE WHEN a test runs the largest case.
-- [ ] 9.3 **Run again.** A job can run twice without doing its work twice. Retries wait longer each time, a little unevenly, and end. DONE WHEN a test stops a job half-way and starts it again.
-- [ ] 9.4 **Only what changed.** A nightly job or an import works on the rows that changed. DONE WHEN a second run right after the first does almost nothing.
-- [ ] 9.5 **In portions.** Large tables are read in portions, so memory stays level. DONE WHEN memory is about the same for 1,000 and 100,000 rows.
-- [ ] 9.6 **One at a time.** A scheduled job doesn't start while the last one still runs. Heavy ones run when few people are there. DONE WHEN each has its line in the audit.
+- [ ] 9.1 **Out of the request.** Queue slow work that can finish later. Keep required decisions in the request and enqueue after any dependent transaction commits. DONE WHEN the screen reports progress and eventual success or failure, and a rolled-back change triggers no work.
+- [ ] 9.2 **Time limits.** Set bounded job timeouts and divide work that may exceed them. DONE WHEN the largest supported case completes and a forced timeout leaves a recoverable state.
+- [ ] 9.3 **Run again.** Make retries safe after partial completion. Limit attempts and increase the delay with some randomness. Interrupt a test job after a side effect and replay it. DONE WHEN the replay leaves one completed effect and persistent failure stops at the retry limit.
+- [ ] 9.4 **Only what changed.** Process only changes where practical. DONE WHEN a repeat run produces no duplicate results and a late change is picked up on the next run.
+- [ ] 9.5 **In portions.** Read large inputs in batches. DONE WHEN small and large runs process every row and their recorded peak memory fits the same budget.
+- [ ] 9.6 **One at a time.** Prevent unsafe overlap between scheduled runs. Provide recovery if one worker stops. DONE WHEN two simultaneous starts cannot duplicate work and a later run can recover after an interruption.
+- [ ] 9.7 **Queue delay.** Measure oldest pending work and end-to-end completion under a bounded burst. DONE WHEN after the burst the queue returns to its target within the recovery window and stale jobs follow expiry rules.
 
 ## Task 10 of 14: Calls to other services
 
 START: only if the app calls other services while it works.
-GOAL: another company's slow hour isn't yours.
 
-- [ ] 10.1 **Time limit.** Every call has one for connecting and one for the whole, chosen from how long the service really takes. DONE WHEN a search of the code finds no call without it.
-- [ ] 10.2 **Without them.** The screen still works when the service is slow or down, and says what is missing. DONE WHEN tested with the service switched off.
-- [ ] 10.3 **Side by side.** Calls that don't need each other run at the same time, or their results are kept. DONE WHEN the time is that of the slowest one, not the sum.
-- [ ] 10.4 **Trying again.** Only once or twice, in one place in the code, and only for calls that can safely run twice. DONE WHEN a test counts the tries.
+GOAL: a slow or unavailable service has a predictable effect on the app.
+
+- [ ] 10.1 **Time limit.** Set connection and overall deadlines from measured latency and the time available to the caller. DONE WHEN a simulated slow connection and slow response both stop within the budget.
+- [ ] 10.2 **Without them.** Degrade optional features when a service fails. Stop actions that require an unavailable permission or payment decision. DONE WHEN a simulated outage leaves unrelated work usable and no unconfirmed action marked successful.
+- [ ] 10.3 **Side by side.** Run independent calls together only within agreed concurrency and service limits. DONE WHEN elapsed time improves and peak simultaneous calls stay within the limit, even with one slow dependency.
+- [ ] 10.4 **Trying again.** Retry only transient failures on safe operations. Bound attempts and total time in one layer. DONE WHEN simulated failures show the expected attempts, no retries on a permanent error and no duplicate side effect.
 
 ## Task 11 of 14: Signed-in screens and APIs
 
-START: only if people sign in or other programs call the app.
-GOAL: the daily screens are as fast as the public ones.
+START: if people sign in, views share data or the app provides APIs.
 
-- [ ] 11.1 **Weight of the answer.** Look at what each screen sends: texts of the whole app, whole records, lists nobody sees. Send what the screen uses. DONE WHEN the ten heaviest answers are listed, and each has a reason.
-- [ ] 11.2 **Shared data.** What goes with every screen, such as the menu or the user, is small and cheap to get. DONE WHEN its queries and its size are counted.
-- [ ] 11.3 **Next screen.** Fetch the likely next screen early, when a pointer or a finger comes to its link, if opening it changes nothing. DONE WHEN moving between the main tabs feels instant.
-- [ ] 11.4 **Asking again.** Prefer a message from the server, or ask seldom, stop when the tab is hidden, and stop after a while. DONE WHEN an open tab left alone for an hour sends few requests.
-- [ ] 11.5 **API lists.** A largest page size, a choice of fields, and a limit on calls. DONE WHEN asking for a million rows gets one page.
+GOAL: signed-in screens and APIs meet their own response and size budgets.
+
+- [ ] 11.1 **Weight of the answer.** Compare the largest responses to what their consumers use. Preserve documented API contracts. DONE WHEN the before and after sizes show a reduction and existing clients still receive the required fields.
+- [ ] 11.2 **Shared data.** Measure shared menu and user data on each main view. DONE WHEN the query count and transferred bytes stay within the agreed per-view budgets.
+- [ ] 11.3 **Next screen.** Consider prefetching a likely next page only for safe, read-only requests. Respect permissions, data-saving preferences and connection limits. DONE WHEN the measured navigation gain meets its target, extra bytes stay within budget and unused requests cause no changes.
+- [ ] 11.4 **Asking again.** Set a refresh interval and a freshness target. Pause unnecessary polling in hidden tabs and avoid duplicate subscriptions. DONE WHEN a timed background test stays within the request budget and the view catches up once on return.
+- [ ] 11.5 **API lists.** Bound list size and request rate on the server. Allow only permitted fields. DONE WHEN omitted and excessive sizes stay bounded, invalid sizes follow the contract, excess calls are limited and restricted fields stay hidden.
 
 ## Task 12 of 14: Room to grow
 
-START: always.
-GOAL: you know what breaks first and at what size.
+START: when the app has traffic, storage or data growth to plan for.
 
-- [ ] 12.1 **A year's data.** A command fills a copy with made-up data, ten times and a hundred times today's. DONE WHEN one command does it, and never on the live site.
-- [ ] 12.2 **What breaks first.** Run the main screens and jobs on it and write down the size at which each passes its target. DONE WHEN the audit has the table.
-- [ ] 12.3 **Many at once.** Send the expected number of visitors, then three times as many, to a copy, not to the live site without the owner's yes. Note the slowest one in a hundred, not only the average. DONE WHEN the first limit is known: server, database or another service.
-- [ ] 12.4 **What grows without end.** For each table, log and folder: how fast it grows, and what cleans or moves it. DONE WHEN each has a line.
-- [ ] 12.5 **Limits you pay for.** Rows, connections, storage and calls included in the plan, and how near they are. DONE WHEN the owner has the list.
+GOAL: find the first limit within a safe test range, or record how far the test went.
+
+- [ ] 12.1 **Representative data.** Prepare a repeatable way to fill a disposable copy with synthetic data. Choose sizes from expected growth and available capacity. DONE WHEN the generator refuses a non-test target and records row counts and distribution.
+- [ ] 12.2 **What breaks first.** Run the same journeys and jobs at increasing data sizes. DONE WHEN a table shows latency and errors at each size, the first missed target or the largest passing case tested.
+- [ ] 12.3 **Many at once.** On the isolated copy, set ceilings for load, duration and resource use. Increase gradually and stop at the first limit. DONE WHEN the report gives workload, concurrency, duration, throughput, error rate, latency percentiles (p50, p95 and p99 where sample size permits) and the first bottleneck or highest safe run.
+- [ ] 12.4 **What grows without end.** Estimate growth for tables, logs and files. Check existing retention and cleanup rules. DONE WHEN the audit identifies growth rate, capacity and cleanup responsibility for each major store.
+- [ ] 12.5 **Limits you pay for.** Compare expected use with plan limits for connections, requests and storage. DONE WHEN the owner has the current limits and remaining capacity for each applicable resource. Mark missing figures Unverified.
+- [ ] 12.6 **Sustained demand.** Run a time-bounded workload on the isolated copy with defined abort thresholds. DONE WHEN the report records throughput, errors, resource trends and recovery after demand stops, with any threshold breach left Open.
 
 ## Task 13 of 14: The server
 
-START: only if you run or rent the server. On a hosted platform, check the same points in its settings.
-GOAL: the server uses what it has, and one heavy task doesn't stop the rest.
+START: if you operate a server or have access to equivalent hosting settings.
 
-- [ ] 13.1 **Close to people.** The server and the database are in the same place, near most users. DONE WHEN the audit gives the round trip from the main country.
-- [ ] 13.2 **Workers.** The number of workers is chosen on purpose, from the cores and the memory, for the web and for the queue. DONE WHEN the settings file says the number and why.
-- [ ] 13.3 **Live settings.** Debug off, code cache on, ready-made configuration, new workers after a deploy. DONE WHEN a check at deploy covers each.
-- [ ] 13.4 **Database settings.** Memory and connections fit the server. A pool stands between when many workers connect. DONE WHEN the numbers are written down with the reason.
-- [ ] 13.5 **How full it is.** Processor, memory, disk and connections are watched, with an alert before they are full. DONE WHEN each alert was tried once.
+GOAL: keep capacity available for interactive work even while heavy jobs run.
+
+- [ ] 13.1 **Close to people.** Measure the round trip from the main user regions and between the app and its database, using approved reports. DONE WHEN the audit identifies the costly link and any region or data residency constraints.
+- [ ] 13.2 **Workers.** Size web and queue workers against available memory, CPU and database connections. DONE WHEN a mixed test stays inside all three budgets and interactive requests still meet latency targets.
+- [ ] 13.3 **Live settings.** Check the production build and deployment configuration for debug settings, appropriate caches and worker reloads. DONE WHEN a rehearsal picks up the new version with debug off and no stale configuration.
+- [ ] 13.4 **Database settings.** Budget database connections and memory across all app instances, workers and pools. DONE WHEN peak demand leaves room for maintenance and measured connection waits meet the target.
+- [ ] 13.5 **How full it is.** Watch processor, memory, disk and connection use. DONE WHEN a simulated threshold crossing reaches the test alert receiver and recovery clears the alert.
 
 ## Task 14 of 14: Keep it fast
 
 START: always.
-GOAL: a slow change is noticed before users notice it.
 
-- [ ] 14.1 **Budget.** A largest size for scripts, styles and pictures on each main page, a little above today's. A pull request that passes it fails, or gives its reason. DONE WHEN a test with a file that is too large fails.
-- [ ] 14.2 **Count of queries.** Tests count the queries of the main screens. DONE WHEN adding a loop breaks one.
-- [ ] 14.3 **Real visitors over time.** Collect the four numbers from real visits, without personal data, by page type and country. DONE WHEN the owner can see last week and the week before.
-- [ ] 14.4 **Server over time.** Time, number, errors and how full it is, for each main route and job. Look at the slowest visits, not the average. DONE WHEN an alert comes for what people notice, and only then.
-- [ ] 14.5 **After each deploy.** Compare the main numbers with those before. DONE WHEN the pull request that made it slower can be found.
-- [ ] 14.6 **Stop.** When the targets are met, stop. Write down what was left out and why. DONE WHEN the audit ends with that list.
+GOAL: catch regressions in testing and monitor the results after release.
+
+- [ ] 14.1 **Budget.** Set route budgets for scripts, styles and images based on acceptable load times. Specify whether sizes are compressed. DONE WHEN a test build over budget identifies the route, resource and excess, and an in-budget build passes.
+- [ ] 14.2 **Count of queries.** Set a query budget for each main list. DONE WHEN the test passes for normal data and fails on a simulated extra query per row.
+- [ ] 14.3 **Real visitors over time.** Use approved aggregate field data by page type and device. Exclude identifiers and sensitive URLs. DONE WHEN the report compares equivalent time windows and states coverage. If data is missing, mark this Unverified and propose a collection plan for approval.
+- [ ] 14.4 **Server over time.** Track request volume, latency percentiles, errors and resource saturation for important routes and jobs. DONE WHEN a simulated user-visible failure triggers a useful test alert and recovery clears it.
+- [ ] 14.5 **After each deploy.** Use release markers to compare like periods before and after an authorised deploy. DONE WHEN the report names the versions, affected routes, measured change and any confounding factors. Keep pending field checks Unverified.
+- [ ] 14.6 **Stop.** Stop when agreed targets are met. Update `docs/performance-audit.md` with results, remaining gaps and reasons to defer further work. DONE WHEN each item from task 2 onwards retains a status and the owner can see what still needs evidence.

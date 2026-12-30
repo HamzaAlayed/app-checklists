@@ -1,191 +1,222 @@
-# Tests and releases checklist for any project: 17 tasks for Claude Code
+# Tests and releases checklist
 
-A general checklist for testing a website or app and releasing it safely. It knows nothing about this project, so audit first and skip what is already good. More tests isn't the goal. Fewer nasty surprises is.
+Check whether tests catch costly mistakes and whether the team can release and recover safely. Apply the checks to a specific revision and release path.
 
 ## How to work
 
-1. Start with task 1. It changes no code. Show the owner the audit, then wait for their word on which tasks to do.
-2. Skip any task or item that doesn't apply, or that is already good, and say so in the audit. "START: only if" tells you when a whole task can go.
-3. The project's own rules, in CLAUDE.md, AGENTS.md or its docs, come before this list. If one clashes with an item, follow the project and note it.
-4. One pull request per task, in the order the audit gives. Don't merge or deploy without the owner's word.
-5. Never skip, loosen or delete a test to get a green result. If a test is wrong, show why and ask.
-6. Never test on live data, real people's data or real cards, and never on a service that belongs to someone else.
-7. Show the output of what you ran. "Tests pass" isn't enough.
-8. Use the test tools that the project already has. Ask before adding a new one.
+1. Start with task 1. Produce only the audit. Show up to three priority findings, then the full table. Ask the owner which tasks to do and wait before making changes.
+2. Follow the project's rules in `CLAUDE.md`, `AGENTS.md` and its docs. Note any conflicts. Each START line tells you when a task applies.
+3. Record the date, revision and environment. Give every item from task 2 onwards one row with its number, location, status, evidence or reason, and next step. A confirmed failure takes priority over missing evidence.
+4. Open one pull request per approved implementation task. Repeat the relevant checks and update the audit. Tick only Verified items. Don't merge or deploy without the owner's approval.
+5. Use isolated test systems, test accounts and made-up data. Keep credentials, personal data and sensitive findings out of shared reports and version control. Use private, redacted evidence for owner-only checks.
+6. Use the project's test tools. Ask before adding packages or services. Block live credentials and side effects. Use approved sandboxes or local substitutes for external services. Review existing owner evidence for production checks.
+7. Never bypass a check or weaken a test to get a passing build. Show the relevant command, exit status, test counts and redacted results, including skipped cases, retries and failures.
+
+| Status | When to use it |
+| --- | --- |
+| Open | You found a gap. Record what happened and what should happen. |
+| Verified | The full DONE WHEN check passed. Cite the test, observation or file that proves it. |
+| Unverified | Evidence is missing or partial. Say what is missing and who can check it. |
+| Doesn't apply | The feature or condition is absent. Give the reason, even for a skipped task. |
 
 ## Task 1 of 17: Audit first
 
-START: always, and before any code.
-GOAL: the owner knows what is tested, what isn't, and what a bad release costs.
+START: always, before making changes.
 
-- [ ] 1.1 **Audit file.** Write docs/test-audit.md: how tests run, how long they take, how often they fail for no reason, and how a release goes today. DONE WHEN the owner can read it in five minutes.
-- [ ] 1.2 **What must not break.** List five to ten things that would hurt most: signing in, paying, saving, one person seeing another's data. DONE WHEN each has a test, or is marked as open.
-- [ ] 1.3 **Last failures.** Look at the last ten bugs that reached users. Which test would have caught each? DONE WHEN the list shows the pattern.
-- [ ] 1.4 **Order.** Mark each item below Applies, Already good, or Doesn't apply. The open ones from the list above come first. DONE WHEN the owner has said which tasks to start.
+GOAL: identify which failures matter most and which checks can detect them.
 
-## Task 2 of 17: One command
+- [ ] 1.1 **Current workflow.** Trace the documented test, build, deployment and recovery steps using available run records. DONE WHEN the audit names commands, environments, timings, failures, retries and unknowns for the revision.
+- [ ] 1.2 **Critical outcomes.** List the journeys and rules whose failure could harm users, expose data, lose work or charge the wrong amount. DONE WHEN each risk has an expected result, a description of the harm and test evidence or a named gap.
+- [ ] 1.3 **Escaped defects.** Review recent user-visible defects and incidents over a stated period. DONE WHEN the audit identifies missed scenarios and possible detection points or records that history is unavailable.
+- [ ] 1.4 **Audit and priorities.** Assess every later item and rank gaps by impact, likelihood and exposure. DONE WHEN each item has one row and the owner can see which risks each proposed task would reduce.
 
-START: always.
-GOAL: anyone, person or agent, can test the work with one command.
+## Task 2 of 17: Repeatable test runs
 
-- [ ] 2.1 **One command.** One command sets up and runs the usual tests, and is named in the README and in the file for agents. DONE WHEN it works on a fresh copy.
-- [ ] 2.2 **Fast.** The usual run takes less than ten minutes. Slow tests have their own command. DONE WHEN the time is written down.
-- [ ] 2.3 **Clear failure.** A failed test says what was expected, what came and where. DONE WHEN somebody else finds the place without asking.
-- [ ] 2.4 **Same everywhere.** The same versions of language, database and tools run on each computer and in the pipeline. DONE WHEN a test never passes in one place only.
+START: for every project.
 
-## Task 3 of 17: The dangerous things first
+GOAL: make a clean run and its failures easy to reproduce.
 
-START: always.
-GOAL: each of the five to ten things is guarded.
+- [ ] 2.1 **Documented command.** Follow setup instructions in a fresh isolated checkout, then run the documented test command. DONE WHEN the command finds the intended suites, runs the expected tests and returns the correct exit status on success and failure.
+- [ ] 2.2 **Feedback time.** Time routine local and continuous integration (CI) runs and identify slower suites. DONE WHEN normal runs meet the team's budget and slower checks have a documented trigger and release gate where needed.
+- [ ] 2.3 **Failure details.** Inspect a controlled failure for a representative test. DONE WHEN the output identifies the case, location, expected and actual behaviour, and a way to rerun it without exposing secrets.
+- [ ] 2.4 **Comparable environments.** Compare supported runtimes, dependency locks, database versions, locale and test configuration locally and in CI. DONE WHEN the same revision reproduces the expected results and any intentional differences are documented and covered.
 
-- [ ] 3.1 **Main path.** One test goes the whole main path as a user would. DONE WHEN it fails if any step breaks.
-- [ ] 3.2 **Who may see what.** For each kind of private data, one test signs in as somebody else and is refused. DONE WHEN removing the check in the code makes it fail.
-- [ ] 3.3 **Money.** Prices, discounts, taxes, roundings and repeated messages from the payment service have tests. DONE WHEN the edges are in it: zero, one, the largest.
-- [ ] 3.4 **Time.** Tests cover the end of a month, a change of the clock and another time zone, if dates matter. DONE WHEN the clock in the tests can be set.
-- [ ] 3.5 **When others fail.** What happens if mail, payment or another service is slow, wrong or away. DONE WHEN each has a test with a false answer.
-- [ ] 3.6 **Languages.** Names and text in each script that you support, and right-to-left if you have it. DONE WHEN a test saves and shows them unchanged.
+## Task 3 of 17: Critical behaviour
 
-## Task 4 of 17: The right size
+START: for each risk identified in task 1.
 
-START: always.
-GOAL: most tests are small and fast, and a few go the whole way.
+GOAL: prove the important outcomes and failure cases.
 
-- [ ] 4.1 **Smallest that proves it.** Write the smallest test that would catch the fault. DONE WHEN a rule is tested without a browser.
-- [ ] 4.2 **Middle ones.** Test the app with its real kind of database, not with a false one. DONE WHEN queries and rules in the database are tested.
-- [ ] 4.3 **Few large ones.** Whole-way tests only for the main paths. DONE WHEN the owner can name each.
-- [ ] 4.4 **Not only one kind.** Neither nearly all large tests, nor many small and large ones with nothing between. DONE WHEN the counts are in the audit.
+- [ ] 3.1 **Main path.** Run each critical journey from a clean start through the real application layers in scope. DONE WHEN the test verifies the user-visible result and any durable effect after a fresh read.
+- [ ] 3.2 **Access boundaries.** Use synthetic accounts to check allowed and denied reads and changes across roles and tenants, including signed-out access. DONE WHEN authorised cases work and denied cases reveal no protected data and cause no change.
+- [ ] 3.3 **Money.** Test price, discount, tax, rounding and currency boundaries plus repeated and out-of-order payment events. DONE WHEN totals match independently calculated examples and each accepted payment creates the intended benefit once.
+- [ ] 3.4 **Dates and time.** Control the clock and time zone around relevant expiry, month-end, leap-day and daylight-saving boundaries. DONE WHEN each fixture produces the agreed instant, local display and number of scheduled actions.
+- [ ] 3.5 **Provider failure.** Simulate slow, malformed and unavailable responses for critical external calls. DONE WHEN each run ends within its deadline, shows the expected state and avoids duplicate effects on retry.
+- [ ] 3.6 **Languages.** Save and display representative names and text for supported scripts and writing directions. DONE WHEN values survive the round trip under the stated normalisation rules and display in the intended direction.
+- [ ] 3.7 **Concurrent actions.** Submit competing changes to the same test record and repeat a timed-out request. DONE WHEN the final state respects the business rule, conflicts are reported and no accepted change silently disappears.
 
-## Task 5 of 17: Tests worth having
+## Task 4 of 17: Test scope
 
-START: always.
-GOAL: a test fails when the app is wrong, and only then.
+START: for every suite.
 
-- [ ] 5.1 **What it does, not how.** Test what a user or another part sees. Changing the inside without changing the result breaks no test. DONE WHEN a small clean-up broke none.
-- [ ] 5.2 **It can fail.** Break the code on purpose once, and see the test fail. DONE WHEN the pull request says so for each important test.
-- [ ] 5.3 **Checks a result.** Each test checks a value. Running a line isn't testing it. DONE WHEN none ends without a check.
-- [ ] 5.4 **Alone.** Each test makes its own data and needs no other test before it. DONE WHEN they pass in any order.
-- [ ] 5.5 **Few false parts.** Replace only what is outside your app. Too many false parts test the false parts. DONE WHEN a changed function breaks few tests.
-- [ ] 5.6 **Name.** The name says the case and the result. DONE WHEN the list of names reads like a description of the app.
-- [ ] 5.7 **Coverage.** Use it to find what nobody tests. Look at the changed lines, not at one number for everything. DONE WHEN no fixed number is a goal by itself.
+GOAL: test each risk at a level that can reveal the bug.
 
-## Task 6 of 17: Tests that fail for no reason
+- [ ] 4.1 **Small tests.** Exercise rules with focused input, boundary and invalid cases where they can run independently. DONE WHEN a wrong result is caught without starting unrelated services.
+- [ ] 4.2 **Database integration.** Run representative queries, constraints, transactions and migrations against a disposable supported database engine. DONE WHEN invalid records are rejected, expected data persists and failed transactions leave the agreed state.
+- [ ] 4.3 **End-to-end tests.** Run the journeys that depend on several components working together. DONE WHEN each full test names an integration risk and checks the result across the relevant boundaries.
+- [ ] 4.4 **Gaps between layers.** Map unit, integration and full-path checks to the critical outcomes. DONE WHEN every critical outcome has evidence at a suitable level and critical integrations are checked against actual contracts or test environments.
+- [ ] 4.5 **Service contracts.** For independently released components, compare requests, responses and events with supported consumer expectations. DONE WHEN compatible changes pass and an incompatible sample is detected before release.
+- [ ] 4.6 **Exploratory testing.** For high-risk changes, investigate unfamiliar paths and recovery cases outside scripted tests. DONE WHEN a dated session identifies the build, scenarios, observations and actions for any findings.
 
-START: only if some do.
-GOAL: a red result always means something.
+## Task 5 of 17: Useful assertions
 
-- [ ] 6.1 **List them.** Find them by running all tests ten times. DONE WHEN the list has a cause for each.
-- [ ] 6.2 **Causes.** Waiting for a fixed time, shared data, real clock, real network, order. DONE WHEN each is repaired at its cause.
-- [ ] 6.3 **No quiet repeat.** Repeating until green hides a fault. If one must repeat, it is counted and has a date to end. DONE WHEN the count is seen each week.
-- [ ] 6.4 **Remove.** A test that nobody trusts and nobody repairs goes, with a line on what is no longer guarded. DONE WHEN the pull request says it.
+START: when writing or maintaining tests.
 
-## Task 7 of 17: Tests in a browser
+GOAL: make failures reflect real behaviour changes.
 
-START: only if the app has screens.
-GOAL: the main screens work as people use them.
+- [ ] 5.1 **Public behaviour.** Inspect assertions and selectors for reliance on internal names or call order. DONE WHEN each assertion reflects a documented output, side effect or required interaction.
+- [ ] 5.2 **Failure demonstration.** For important new checks, run a known failing example or the pre-fix version in isolation. DONE WHEN the check fails for the intended reason and passes on the correct version.
+- [ ] 5.3 **Observable result.** Inspect tests for meaningful assertions, including awaited asynchronous work. DONE WHEN each case checks its outcome before exit and unexpected errors fail the run.
+- [ ] 5.4 **Isolation.** Repeat representative tests alone, in a changed order and in parallel where supported. DONE WHEN results agree and no test inherits another's mutable state, session or records.
+- [ ] 5.5 **Test substitutes.** Review mocks and fakes against the behaviour they replace. DONE WHEN critical assumptions match a real contract or separate integration test and the behaviour under review still runs.
+- [ ] 5.6 **Case names.** Review test names and parameter labels in a failure report. DONE WHEN a reader can identify the scenario and expected behaviour without reading the implementation.
+- [ ] 5.7 **Coverage gaps.** Inspect changed paths, error branches and risk coverage, using coverage reports where available. DONE WHEN critical paths have meaningful assertions and each remaining coverage gap has an owner and a next step.
 
-- [ ] 7.1 **Find things as people do.** By role, label or text, not by a class or a place in the page. DONE WHEN a new design breaks few of them.
-- [ ] 7.2 **Wait for the thing.** Wait until something shows, never for a number of seconds. DONE WHEN no fixed waits remain.
-- [ ] 7.3 **Phone too.** The main path also runs at the size of a phone, and in the browsers that your users have. DONE WHEN the list of browsers follows your numbers.
-- [ ] 7.4 **Evidence.** A failure keeps a record of the steps and a picture. DONE WHEN it is there in the pipeline.
-- [ ] 7.5 **Look.** Compare pictures only for a few screens that must not change by accident. DONE WHEN a person approves each new picture.
+## Task 6 of 17: Intermittent failures
 
-## Task 8 of 17: Data and other services
+START: when a test sometimes passes and sometimes fails on comparable runs.
 
-START: always.
-GOAL: tests touch nothing real.
+GOAL: separate product defects from unreliable tests and infrastructure.
 
-- [ ] 8.1 **No live data.** Tests use made-up data. No copy of real people's data on a laptop. DONE WHEN a search finds none.
-- [ ] 8.2 **No live keys.** Tests stop at once if they find a live key or a live database. DONE WHEN it was tried.
-- [ ] 8.3 **Others stay out.** Payment, mail and AI services are replaced or use their own test mode. DONE WHEN tests pass without a network, but for a few that say so.
-- [ ] 8.4 **Sizes.** A command makes a large set of made-up data for trying speed. DONE WHEN it is written in the README.
+- [ ] 6.1 **Failure history.** Review run history and repeat affected cases under recorded conditions. DONE WHEN each suspected case has initial and repeat outcomes, revision, environment and relevant timing or seed information.
+- [ ] 6.2 **Underlying cause.** Investigate shared state, timers, race conditions, network calls, resources and ordering. DONE WHEN the cause is supported by evidence and the original failing conditions pass repeatedly after the fix.
+- [ ] 6.3 **Visible retries.** Inspect retry settings and CI reporting. DONE WHEN first failures remain visible, retries are bounded and recurring failures trigger follow-up even after a passing retry.
+- [ ] 6.4 **Quarantined tests.** Review any temporary exclusion with the owner and keep running affected cases separately. DONE WHEN each exclusion has approval, an owner, a deadline, visible results and equivalent protection for critical behaviour.
 
-## Task 9 of 17: From bug to test
+## Task 7 of 17: Browser behaviour
 
-START: always.
-GOAL: the same fault doesn't come back.
+START: when the app has a web interface.
 
-- [ ] 9.1 **Test first.** A repair starts with a test that fails because of the bug. DONE WHEN the pull request shows it red, then green.
-- [ ] 9.2 **As small as possible.** Catch it next time at the earliest and cheapest place. DONE WHEN the test is a small one where that is possible.
-- [ ] 9.3 **Look for its brothers.** Search for the same mistake elsewhere. DONE WHEN the pull request says what was found.
+GOAL: check supported journeys as a user would experience them.
 
-## Task 10 of 17: Before each merge
+- [ ] 7.1 **Stable locators.** Prefer accessible roles, names and labels, or a deliberate test identifier for ambiguous controls. DONE WHEN each locator selects the intended element without relying on incidental styling or position.
+- [ ] 7.2 **Wait conditions.** Wait for actual page state or completion signals with a timeout. DONE WHEN the test works at different response speeds and fails clearly when the expected state never arrives.
+- [ ] 7.3 **Device coverage.** Run critical paths on the supported browser, device and viewport matrix. DONE WHEN the record shows a pass for every supported combination and identifies which checks ran on real hardware or emulators.
+- [ ] 7.4 **Failure evidence.** Inspect what CI retains after a controlled failure. DONE WHEN authorised reviewers can see the failing step and relevant redacted trace or screenshot within the retention window.
+- [ ] 7.5 **Visual changes.** Compare stable screens in a controlled rendering environment where layout matters. DONE WHEN a reviewer inspects each meaningful difference before approving baseline changes.
+- [ ] 7.6 **Accessibility regressions.** Combine available automated checks with keyboard and screen reader runs of affected journeys. DONE WHEN controls, errors and completion are reachable and announced as expected, with findings checked against the project's target.
 
-START: always.
-GOAL: nothing broken gets into the main branch.
+## Task 8 of 17: Test data and services
 
-- [ ] 10.1 **Runs by itself.** Tests, format, types and a check of packages run on each pull request. DONE WHEN a broken one can't be merged.
-- [ ] 10.2 **Main branch closed.** Nobody pushes to it directly, the owner and the agent included. DONE WHEN a try is refused.
-- [ ] 10.3 **Small.** One purpose for each pull request. Finding faults gets much harder beyond some 400 changed lines. DONE WHEN large ones say why.
-- [ ] 10.4 **Text.** It says what changes for a user, how it was tested and how to take it back. DONE WHEN a stranger understands it.
-- [ ] 10.5 **Secrets.** The pipeline shows no secret in its record, and code from strangers gets none. DONE WHEN it was looked at.
+START: for every test environment.
 
-## Task 11 of 17: Code from an AI agent
+GOAL: keep tests separate from users and production systems.
 
-START: only if an agent writes code here.
-GOAL: its work is checked by something that it can't bend.
+- [ ] 8.1 **Synthetic data.** Review fixtures, seeds, recordings and generated artefacts. DONE WHEN data origins are documented and test inputs and retained output contain no real customer records or credentials.
+- [ ] 8.2 **Environment guard.** Check the destination allowlist and credential boundary with a dummy disallowed configuration. DONE WHEN the run stops before making a connection or write and ordinary test credentials cannot reach production.
+- [ ] 8.3 **External calls.** Use local substitutes by default and isolate explicitly approved sandbox checks. DONE WHEN the default suite runs with external traffic blocked and integration runs contact only named test endpoints.
+- [ ] 8.4 **Realistic scale.** Generate a representative volume and distribution of synthetic records for scale-sensitive checks. DONE WHEN the documented setup reproduces key sizes and relationships and can be safely cleaned up.
 
-- [ ] 11.1 **It can check itself.** It has a command that says pass or fail, and shows the output. DONE WHEN the output is in the pull request.
-- [ ] 11.2 **Hands off the judge.** Changes to tests, pipeline or settings for checks are named at the top of the pull request and read first. DONE WHEN none passes unseen.
-- [ ] 11.3 **No weaker test.** It doesn't skip, loosen or delete a test to get green. If the test is wrong, it says why. DONE WHEN each removed test has a reason.
-- [ ] 11.4 **Test says the rule.** A person names what must be true. An agent that writes code and tests may test its own mistake. DONE WHEN important tests come from the owner's words.
-- [ ] 11.5 **New packages.** It asks before adding one, and checks that it exists, who makes it and that the name is right. DONE WHEN the pull request names each.
-- [ ] 11.6 **Second reader.** Another agent or a person that didn't write it reads the change. DONE WHEN what was found is in the pull request.
-- [ ] 11.7 **Stop.** After three failed tries at the same fault, it stops and says what it knows. DONE WHEN the rule is in its file.
+## Task 9 of 17: Regression tests
 
-## Task 12 of 17: Changes to the database
+START: when fixing a defect.
 
-START: only if the app has one.
-GOAL: the old and the new version both work during a release.
+GOAL: make the same failure detectable on a future change.
 
-- [ ] 12.1 **In steps.** Add the new, move the data, then remove the old, in separate releases. DONE WHEN the version before still works with the changed database.
-- [ ] 12.2 **Remove last.** A column goes only when nothing reads it, one release later. DONE WHEN a search and the logs show no use.
-- [ ] 12.3 **Large tables.** Try the change on a copy of real size, and measure how long it holds the table. DONE WHEN the time is in the pull request.
-- [ ] 12.4 **Backup.** A fresh backup is there before a change that deletes. DONE WHEN the owner knows where.
-- [ ] 12.5 **Way back.** Each change says how to undo it, or that it can't be. DONE WHEN it was run forward and back on the test database.
+- [ ] 9.1 **Reproduce the defect.** Capture a failing case on the old version, then repeat it with the fix. DONE WHEN the record shows the original failure and corrected behaviour under matching conditions.
+- [ ] 9.2 **Earliest effective check.** Place the regression test at the smallest scope that reproduces the cause. DONE WHEN the normal pipeline runs the check before the affected change can ship.
+- [ ] 9.3 **Related cases.** Inspect similar rules, callers and boundary conditions. DONE WHEN the review records which related paths were checked and how any additional failures are tracked.
 
-## Task 13 of 17: Switches for features
+## Task 10 of 17: Before merging
 
-START: only if you hide unfinished work or open it bit by bit.
-GOAL: new things can be off, on for some, or on for all.
+START: for changes to shared branches.
 
-- [ ] 13.1 **Off by default.** Unfinished work is behind a switch that is off on the live site. DONE WHEN a user can't reach it by its address.
-- [ ] 13.2 **Both ways tested.** The app works with it on and off, with the database as it is. DONE WHEN a test runs both.
-- [ ] 13.3 **Bit by bit.** Open to yourself, then a few in a hundred, then all, and look at the numbers between. DONE WHEN the steps are written down.
-- [ ] 13.4 **End date.** Each switch has an owner and a date when it goes. DONE WHEN none is older than its date.
+GOAL: make the required evidence visible and enforce the review policy.
 
-## Task 14 of 17: The release
+- [ ] 10.1 **Required checks.** Compare CI triggers and branch requirements for tests, build, formatting, type and dependency checks in scope. DONE WHEN all required suites passed on this revision and a safe rehearsal blocks a merge if a critical suite fails or is skipped.
+- [ ] 10.2 **Protected branches.** Review branch rules, approval requirements, force pushes and bypass permissions without attempting a live push. DONE WHEN ordinary users and automation cannot bypass required review and checks, and authorised exceptions are documented.
+- [ ] 10.3 **Focused changes.** Review the change for unrelated edits and generated noise. DONE WHEN each change has one reviewable purpose and any unusually large or inseparable diff has an explanation.
+- [ ] 10.4 **Review description.** Explain user impact, test evidence, migration steps and recovery instructions where relevant. DONE WHEN a reviewer can reproduce verification and identify how to respond if the change fails.
+- [ ] 10.5 **CI permissions.** Inspect token permissions, runner isolation, logs and artefact access for trusted and untrusted jobs. DONE WHEN untrusted changes receive no deployment credentials or write privileges and captured output contains no secrets.
+- [ ] 10.6 **Build inputs.** Review third-party workflow steps, dependency locks, build images and their update process. DONE WHEN sensitive jobs use approved, verifiable versions and input changes are reviewed before execution.
 
-START: always.
-GOAL: a release is small, boring and seen.
+## Task 11 of 17: Agent-authored changes
 
-- [ ] 14.1 **One way.** Each release takes the same steps, by one command or button. DONE WHEN nobody changes files on the server by hand.
-- [ ] 14.2 **Try it first.** The same build runs on a test copy before it goes live. DONE WHEN the main path passed there.
-- [ ] 14.3 **Nobody notices.** Users aren't signed out and lose no form while it happens. DONE WHEN a request made during a release gets an answer.
-- [ ] 14.4 **Check right after.** A short test opens the main path on the live site, without changing real data. DONE WHEN it runs by itself.
-- [ ] 14.5 **Watch.** Errors and speed are compared with the hour before. DONE WHEN a jump sends a message.
-- [ ] 14.6 **Time.** Not just before nobody is there to watch. DONE WHEN the owner's rule is written down.
+START: when a coding agent contributes to a change.
 
-## Task 15 of 17: The way back
+GOAL: keep acceptance criteria and review independent of the author.
 
-START: always.
-GOAL: a bad release is gone in minutes.
+- [ ] 11.1 **Reproducible verification.** Compare the agent's reported checks with the actual revision and independent CI run. DONE WHEN commands, revision, exit status and run evidence agree and missing checks are disclosed.
+- [ ] 11.2 **Changes to checks.** Identify edits to tests, fixtures, snapshots, workflows and quality settings. DONE WHEN the review highlights each change and an authorised reviewer has assessed its effect on coverage and enforcement.
+- [ ] 11.3 **Weakened coverage.** Look for removed assertions, broader tolerances, skipped cases and substituted results. DONE WHEN each justified correction has independent approval and preserves required protection, with no unexplained weakening.
+- [ ] 11.4 **Independent expectations.** Derive important expected outcomes from approved requirements or examples. DONE WHEN every high-risk scenario has an expected value or rule independent of the generated implementation.
+- [ ] 11.5 **New dependencies.** Verify proposed packages against their official registry and maintainer information. DONE WHEN each addition has an approved purpose, verified identity, reviewed version and recorded dependency changes.
+- [ ] 11.6 **Human review.** Have a qualified reviewer independently examine the generated change and high-risk test results. DONE WHEN an independent reviewer confirms blocking findings are resolved and approves the tested revision.
+- [ ] 11.7 **Blocked work.** Agree when the agent should stop retrying and ask for help. DONE WHEN instructions identify escalation conditions and any blocked attempt records evidence, remaining risk and the decision needed.
 
-- [ ] 15.1 **Tried.** Bring back the version before, on the test copy, and measure the time. DONE WHEN the date and the time are in the audit.
-- [ ] 15.2 **Who and when.** It is clear who decides and at which sign. Going back comes before looking for the cause. DONE WHEN the signs are written down.
-- [ ] 15.3 **By itself.** If the check after a release fails, the version before comes back alone, or the release stops. DONE WHEN it was tried once.
+## Task 12 of 17: Database changes
 
-## Task 16 of 17: After a failure
+START: when a release changes storage or stored data.
 
-START: only when one happened.
-GOAL: the owner knows what to change, not whom to blame.
+GOAL: keep active versions compatible and preserve accepted writes.
 
-- [ ] 16.1 **Short note.** What people saw, from when to when, why, and what stopped it. DONE WHEN it is written within two days.
-- [ ] 16.2 **One or two changes.** Choose those that would have caught it earlier, and make them tasks. DONE WHEN each has an owner and a date.
+- [ ] 12.1 **Compatible stages.** Version the migration steps and rehearse adding, moving and later removing data where needed. DONE WHEN old and new application versions can read and write during each planned overlap.
+- [ ] 12.2 **Retiring fields.** Review consumers, workers, reports, cached schemas and supported rollback versions before removal. DONE WHEN evidence shows no required reader or writer still depends on the field when removal runs.
+- [ ] 12.3 **Locking and runtime.** Apply changes to a realistically sized synthetic database under representative concurrent work. DONE WHEN measured lock waits, error rates, runtime and resource use stay within the limits set before the rehearsal.
+- [ ] 12.4 **Recovery point.** Review current recovery evidence before any destructive step. DONE WHEN a protected recovery point meets the agreed loss limit and a comparable restore has passed.
+- [ ] 12.5 **Recovery method.** Classify reversible and irreversible steps and rehearse rollback, repair or restore as appropriate. DONE WHEN the tested procedure reaches a consistent state and accounts for writes accepted after the recovery point.
+- [ ] 12.6 **Interrupted migrations.** Stop a long-running test backfill safely and resume it while records change. DONE WHEN the resumed job finishes without duplicating work or overwriting newer data, and reconciliation finds no missed records.
 
-## Task 17 of 17: Keep it healthy
+## Task 13 of 17: Feature flags
 
-START: always.
-GOAL: tests stay quick and trusted.
+START: when flags control availability or rollout.
 
-- [ ] 17.1 **Monthly look.** Time of the run, tests that fail for no reason, bugs that reached users. DONE WHEN three numbers with dates.
-- [ ] 17.2 **Clean up.** Remove doubles and tests of things that are gone. DONE WHEN the run didn't get slower than its limit.
+GOAL: test both paths and control exposure.
+
+- [ ] 13.1 **Safe defaults.** Test an unfinished feature with its flag disabled and the flag service unavailable. DONE WHEN unreleased behaviour stays unavailable on screens and direct routes, and authorisation remains enforced independently.
+- [ ] 13.2 **Enabled and disabled.** Run critical paths with the intended release configuration, its fallback and relevant flag combinations. DONE WHEN each supported state works with current data, including records created while the feature was enabled.
+- [ ] 13.3 **Gradual exposure.** Define rollout groups, success measures, observation windows and stop conditions. DONE WHEN a rehearsal shows the intended group receives the feature and exposure can be paused or reduced.
+- [ ] 13.4 **Flag lifecycle.** Inventory flag owners, purposes, defaults and retirement or review dates. DONE WHEN expired temporary flags are removed and long-lived controls have a tested purpose and next review.
+
+## Task 14 of 17: Release procedure
+
+START: for each release path.
+
+GOAL: deploy a known build with evidence that it remains healthy.
+
+- [ ] 14.1 **Repeatable deployment.** Exercise the approved deployment process in isolation, including configuration and permissions. DONE WHEN the run identifies its build, environment and operator, and needs no undocumented manual edits.
+- [ ] 14.2 **Same build.** Compare the tested build with the release candidate using an immutable identifier or digest. DONE WHEN the promoted artefact matches the tested one, approved configuration differences are recorded and the main path passed in staging.
+- [ ] 14.3 **Active sessions.** Rehearse deployment while requests, active sessions and drafts are in progress. DONE WHEN work completes or resumes as promised without silent loss, duplicate submissions or unexplained sign-outs.
+- [ ] 14.4 **Deployment smoke test.** Review owner-approved, read-only post-deployment checks for the expected version and a key route. DONE WHEN the target environment reports the correct build and expected response, and a simulated failure stops progression.
+- [ ] 14.5 **Release health.** Compare errors, latency and successful outcomes with a comparable baseline or unchanged group. DONE WHEN the release record shows sample size, observation window, threshold results and a justified continue or stop decision.
+- [ ] 14.6 **Release coverage.** Check the rollout schedule against support and recovery availability. DONE WHEN a responsible operator can monitor each stage, respond and hand over without a gap.
+- [ ] 14.7 **Build provenance.** Trace the candidate to its reviewed revision, trusted build job and verified output. DONE WHEN the deployment gate rejects a mismatched artefact or unapproved source in a safe test.
+- [ ] 14.8 **Deployment permissions.** Inspect production approvals, allowed sources and handling of competing releases. DONE WHEN only authorised revisions and operators can deploy, and overlapping runs cannot overwrite a newer release unexpectedly.
+
+## Task 15 of 17: Stopping a release
+
+START: for each release path.
+
+GOAL: restore safe service if the candidate fails.
+
+- [ ] 15.1 **Recovery rehearsal.** Time a return to a known safe build or an approved forward repair on a test copy. DONE WHEN the recovery meets the target and checks of data, configuration, jobs and user journeys pass.
+- [ ] 15.2 **Decision authority.** Define who can pause, reverse or repair a release and which symptoms trigger each action. DONE WHEN a scenario walk-through produces a clear decision, escalation path and recovery checks.
+- [ ] 15.3 **Unsafe rollout.** Simulate a failed health gate and a missing signal. DONE WHEN the rollout stops pending a safe decision, and any automatic reversal is tested for compatibility and bounded retries.
+
+## Task 16 of 17: After a release failure
+
+START: after a failed rollout or user-impacting regression.
+
+GOAL: learn which protections failed and verify improvements.
+
+- [ ] 16.1 **Failure review.** Record user impact, timeline, contributing conditions, detection, mitigation and recovery evidence. DONE WHEN the review separates observed facts from open questions and identifies the missed release safeguards.
+- [ ] 16.2 **Prevent recurrence.** Choose detection, testing or recovery improvements and track them through verification. DONE WHEN each action has an owner, deadline and pass condition, and completed actions link to fresh evidence.
+
+## Task 17 of 17: Suite maintenance
+
+START: at the team's review interval or after a material change.
+
+GOAL: keep tests timely, relevant and trusted.
+
+- [ ] 17.1 **Health trends.** Compare run time, intermittent failures, skipped tests and escaped defects over defined periods. DONE WHEN the report shows dated counts or rates with denominators where relevant and assigns action on regressions.
+- [ ] 17.2 **Retired cases.** Identify duplicate or obsolete checks and confirm the behaviour they protect before changing them. DONE WHEN any removal has review evidence, required behaviour remains covered and routine runs stay within budget.

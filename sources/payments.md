@@ -1,156 +1,136 @@
-# Payments and subscriptions checklist: reasons and sources
+# Payments and subscriptions checklist – reasons and sources
 
-The reason and the source of each item in [the payments and subscriptions checklist](../checklists/payments.md). The numbers match. Sources were opened in December 2026, most of them read in summary. The items are in our own words, and some go further than the source or bring several together.
+The numbers match the [Payments and subscriptions checklist](../checklists/payments.md). Stripe, Adyen and PayPal document their own behaviour. The tests, audit format and suggested controls are project recommendations. Legal examples show questions to verify with qualified advisers for each market. They cannot establish compliance.
 
 ## 1. Audit first
 
-This task changes no code. Money faults can stay hidden for months, because nobody sees an error. Start: always, and before any code.
-
-- **1.1 Audit file:** Write docs/payments-audit.md: what is sold, prices, countries, currencies, the payment company, and what the app does at each step. Done when the owner can read it in five minutes. (no source, a judgement call)
-- **1.2 The map:** List each state that a customer can be in, from trial to ended, and what they can use in each. Done when the owner has agreed to every line. ([DEV, five billing mistakes](https://dev.to/obsidiancladlabs/5-things-we-got-wrong-about-stripe-billing-3439); [DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **1.3 Messages:** List the messages from the payment company that the app listens to, and what each one changes. Done when a message that changes nothing stands out. ([Stripe, messages about subscriptions](https://docs.stripe.com/billing/subscriptions/webhooks); [Indie Hackers, eleven months of lost payments](https://www.indiehackers.com/post/i-found-2-300-leaking-silently-from-a-founders-stripe-account-he-had-no-idea-for-11-months-d54003963d))
-- **1.4 Compare once:** With an export from the owner, compare who pays with who has access. Done when each difference has a reason. ([Indie Hackers, eleven months of lost payments](https://www.indiehackers.com/post/i-found-2-300-leaking-silently-from-a-founders-stripe-account-he-had-no-idea-for-11-months-d54003963d))
-- **1.5 Order:** Mark each item below Applies, Already good, or Doesn't apply. Lost money and wrong charges come first. Done when the owner has said which tasks to start. (no source, a judgement call)
+- **1.1 Audit file.** The audit is a project choice. Platforms can route funds and liabilities differently for each charge type. [Stripe Connect charge types](https://docs.stripe.com/connect/charges)
+- **1.2 Payment states.** One subscription can have several invoices. A single paid flag loses information. [Stripe subscription lifecycle](https://docs.stripe.com/billing/subscriptions/overview)
+- **1.3 Event inventory.** The useful events depend on the billing model and service being delivered. [Stripe subscription events](https://docs.stripe.com/billing/subscriptions/webhooks)
+- **1.4 Sample reconciliation.** Project diagnostic. Account for free trials, manual grants and payments still processing before calling a difference a loss. [Stripe Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment.md?ui=full-page)
+- **1.5 Priorities.** Project choice. Keep outstanding evidence visible so an unchecked case cannot pass.
 
 ## 2. Prices and plans
 
-A wrong price is a broken promise and sometimes a broken law. Start: always.
-
-- **2.1 One source:** Each price lives in one place. Page, checkout, mail and receipt read it from there. Done when changing it in the test copy changes them all. (no source, a judgement call)
-- **2.2 Server decides:** The browser sends which plan, never how much. Done when a changed amount in the request is ignored. (no source, a judgement call)
-- **2.3 Whole price:** Tax, fees, how often and in which currency stand beside the price before the press. Done when a stranger can say what leaves their account and when. ([Jones Day, US rules on cancelling](https://www.jonesday.com/en/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses); no source, a judgement call)
-- **2.4 Exact money:** Amounts are whole numbers of the smallest unit, with the currency beside them. Some currencies have no small unit, and some have three digits. Done when tests cover each currency that you use. (no source, a judgement call)
-- **2.5 Few prices:** Keep few active prices. Use a discount in place of a new price. Done when the list of prices has no unknown one. ([DEV, five billing mistakes](https://dev.to/obsidiancladlabs/5-things-we-got-wrong-about-stripe-billing-3439))
-- **2.6 Old customers:** It is decided what happens to those who pay an older price. Done when the owner's rule is written down. (no source, a judgement call)
+- **2.1 Price source.** Providers can archive prices and keep older subscriptions on them. A historical receipt should reflect its own sale. [Stripe products and prices](https://docs.stripe.com/products-prices/manage-prices)
+- **2.2 Server decides.** A signed-in browser can still submit a different total. Validate any customer-chosen amounts against the offer too. [Stripe server-side totals](https://docs.stripe.com/payments/advanced/dynamically-update-amounts)
+- **2.3 Total price.** Distance-sale disclosures vary by market and product. Distinguish a binding total from a usage estimate. [EU distance sales](https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm)
+- **2.4 Currency and rounding.** Charge and payout units can differ even for the same currency. Check the currency exponent for the particular API. [Stripe currencies](https://docs.stripe.com/currencies) [Adyen currency units](https://docs.adyen.com/development-resources/currency-codes/)
+- **2.5 Active prices.** Keeping a small catalogue is optional. Traceability matters more than the number of prices. [Stripe products and prices](https://docs.stripe.com/products-prices/manage-prices)
+- **2.6 Existing customers.** Existing agreements may have separate notice conditions. California's fee-change rule is one scoped example. [Stripe products and prices](https://docs.stripe.com/products-prices/manage-prices) [California BPC §17602](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=17602.&lawCode=BPC)
+- **2.7 Metered use.** Usage can be aggregated asynchronously. A successful submission alone does not prove the right units were billed. [Stripe meter events](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage-api)
 
 ## 3. Paying
 
-Using the payment company's own form removes most of the duties for card data. Start: always.
-
-- **3.1 Their form:** Card fields are the payment company's page or fields. Done when no card number passes your server or your logs. ([Stripe, security guide](https://docs.stripe.com/security/guide))
-- **3.2 What next:** The button says what happens and how much. The next page says what was bought. Done when three people said it right. (no source, a judgement call)
-- **3.3 Once:** A second press, a reload or a lost connection doesn't charge twice. Each request to pay carries its own key. Done when a test sends it twice, and one charge exists. ([Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live); no source, a judgement call)
-- **3.4 Bank's extra step:** When the bank wants a check, the app waits and continues after it. Done when the test card for it works both ways. ([Stripe, testing subscriptions](https://docs.stripe.com/billing/testing))
-- **3.5 Refused card:** The message says what to do, keeps the form, and doesn't blame. Done when each kind of refusal was tried. ([Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live))
-- **3.6 Local ways:** Offer the ways to pay that your customers use. Done when the owner chose them from customers' answers. (no source, a judgement call)
+- **3.1 Payment fields.** Hosted collection narrows the handling of card data. Merchant responsibilities still depend on the integration. [Stripe integration security](https://docs.stripe.com/security/guide)
+- **3.2 Order confirmation.** A return page can appear before a delayed method settles, or the buyer may never return. [Stripe Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment.md?ui=full-page)
+- **3.3 Duplicate charges.** Providers can expire idempotency keys. Keep an order record beyond the retry window and check the current payment before creating another. [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests) [PayPal idempotency](https://developer.paypal.com/api/rest/reference/idempotency/) [Stripe Payment Intents](https://docs.stripe.com/payments/payment-intents)
+- **3.4 Bank authentication.** Authentication can require another action. Completion of the challenge alone does not prove payment. [Stripe 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow)
+- **3.5 Refused card.** Some decline reasons should be presented generically. Follow the provider's retry guidance. [Stripe decline codes](https://docs.stripe.com/declines/codes)
+- **3.6 Payment methods.** Availability varies by country, flow and payment method. Choose the set for this audience. [Stripe payment method support](https://docs.stripe.com/payments/payment-methods/payment-method-support)
+- **3.7 Saved payment methods.** Saving a card for quicker checkout and charging it later without the buyer present can require different permissions. [Stripe payment method consent](https://docs.stripe.com/payments/save-and-reuse)
+- **3.8 Delivery.** Fulfilment may run from several paths. Make the business effect safe to repeat even with simultaneous calls. [Stripe Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment.md?ui=full-page)
+- **3.9 Authorisation holds.** A hold reserves funds temporarily. Capture windows depend on the method and network. [Stripe authorisation holds](https://docs.stripe.com/payments/place-a-hold-on-a-payment-method)
+- **3.10 Card compliance scope.** The PCI self-assessment eligibility criterion about scripts distinguishes embedded forms from redirects. Verify all applicable criteria. [PCI SSC FAQ 1588](https://www.pcisecuritystandards.org/faqs/1588/) [Stripe integration security](https://docs.stripe.com/security/guide)
 
 ## 4. Messages from the payment company
 
-The page after paying may never open. The message from the payment company is what counts. Start: always.
-
-- **4.1 Real sender:** Check the signature of each message before reading it. Done when a false one is refused. ([Stripe, messages about subscriptions](https://docs.stripe.com/billing/subscriptions/webhooks); [Hookdeck, Stripe messages in practice](https://hookdeck.com/webhooks/stripe/guide-duplicates-ordering-retries-timeouts))
-- **4.2 Answer, then work:** Store it, answer at once, and do the work in a queue. Done when a slow job doesn't make the answer late. ([Hookdeck, Stripe messages in practice](https://hookdeck.com/webhooks/stripe/guide-duplicates-ordering-retries-timeouts))
-- **4.3 Twice:** Store the id of each message, and do nothing the second time. Done when the same one sent twice changes one thing. ([Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live); [Hookdeck, Stripe messages in practice](https://hookdeck.com/webhooks/stripe/guide-duplicates-ordering-retries-timeouts))
-- **4.4 Any order:** Messages can arrive in any order. Read the state from the payment company when it matters. Done when a test with the wrong order ends right. ([Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live); [Hookdeck, Stripe messages in practice](https://hookdeck.com/webhooks/stripe/guide-duplicates-ordering-retries-timeouts); [DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **4.5 Really done:** A message counts as done only when the app has changed what it had to. Done when a handler that fails is tried again, and somebody hears of it. ([Indie Hackers, eleven months of lost payments](https://www.indiehackers.com/post/i-found-2-300-leaking-silently-from-a-founders-stripe-account-he-had-no-idea-for-11-months-d54003963d))
-- **4.6 Unknown kinds:** They are noted, not lost. Done when a new kind shows in the log. ([DEV, five billing mistakes](https://dev.to/obsidiancladlabs/5-things-we-got-wrong-about-stripe-billing-3439))
-- **4.7 Live address:** The live address is set, and tried apart from the test one. Done when the first live message arrived. ([Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live))
+- **4.1 Real sender.** A legitimate Stripe retry can have an old event creation time and a fresh signature. Verify the signed delivery time where supported. [Stripe webhooks](https://docs.stripe.com/webhooks) [Adyen signature verification](https://docs.adyen.com/development-resources/webhooks/secure-webhooks/verify-hmac-signatures/)
+- **4.2 Safe acknowledgement.** A fast response avoids unnecessary retries. Adyen recommends storing the event before acknowledgement and applying business logic afterwards. [Stripe webhooks](https://docs.stripe.com/webhooks) [Adyen webhook handling](https://docs.adyen.com/development-resources/webhooks/handle-webhook-events/)
+- **4.3 Duplicate events.** Event IDs catch repeated deliveries. A second event ID can still describe the same payment outcome. [Stripe webhooks](https://docs.stripe.com/webhooks) [Stripe Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment.md?ui=full-page)
+- **4.4 Any order.** Stripe does not guarantee delivery order. An older event can still carry a valid change. [Stripe webhooks](https://docs.stripe.com/webhooks)
+- **4.5 Worker recovery.** Provider delivery status covers receipt. Application work can fail independently and needs its own recovery record. [Stripe delivery recovery](https://docs.stripe.com/events/manage-webhook-endpoints)
+- **4.6 Unknown event types.** Forward-compatible handling keeps new event types from breaking known flows. Logging details are project choices. [Stripe webhooks](https://docs.stripe.com/webhooks)
+- **4.7 Live destinations.** Configuration evidence and sandbox delivery cover different risks. Treat actual live delivery as a separate monitoring question. [Stripe launch checklist](https://docs.stripe.com/get-started/checklist/go-live)
+- **4.8 Account boundaries.** On platforms the paying account, beneficiary and party responsible for a dispute can differ. [Stripe Connect charge types](https://docs.stripe.com/connect/charges) [Stripe webhooks](https://docs.stripe.com/webhooks)
+- **4.9 Missed events.** Automatic retries end. Provider event history can also be time-limited, so plan a fallback comparison. [Stripe delivery recovery](https://docs.stripe.com/events/manage-webhook-endpoints)
 
 ## 5. Who has access
 
-Subscriptions have more states than "yes" and "no". Start: only if paying opens something.
-
-- **5.1 One rule:** One place in the code turns the state into access. All screens and interfaces ask it. Done when a search finds no second rule. ([DEV, five billing mistakes](https://dev.to/obsidiancladlabs/5-things-we-got-wrong-about-stripe-billing-3439); [DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **5.2 Every state:** Trial, paid, late, unpaid, ended, waiting for the first payment and paused each have an answer. Done when a test covers each. ([Stripe, messages about subscriptions](https://docs.stripe.com/billing/subscriptions/webhooks); [DEV, five billing mistakes](https://dev.to/obsidiancladlabs/5-things-we-got-wrong-about-stripe-billing-3439))
-- **5.3 Late isn't gone:** A failed renewal gives some days with a clear notice before access ends. Done when the owner chose the number of days. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **5.4 Until the end:** Whoever cancels keeps what they paid for until the last day. Done when a test looks on the day before and the day after. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **5.5 Data stays:** When a plan ends, data is kept for a set time, and the person can take it out. Done when the time is on the page about ending. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
+- **5.1 One rule.** Access control belongs on every protected request. Shared policy helps prevent inconsistent decisions. [OWASP authorisation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+- **5.2 Every state.** Subscription status alone may miss invoice details or a payment that settles later. [Stripe subscription events](https://docs.stripe.com/billing/subscriptions/webhooks) [Stripe subscription lifecycle](https://docs.stripe.com/billing/subscriptions/overview)
+- **5.3 Late payments.** The provider reports payment status. Whether to grant extra time is a service decision. [Stripe subscription lifecycle](https://docs.stripe.com/billing/subscriptions/overview)
+- **5.4 Until the end.** Cancelling at period end and cancelling immediately have different effects on access and billing. [Stripe cancellation](https://docs.stripe.com/billing/subscriptions/cancel)
+- **5.5 Stored data.** Paid access and retention have separate purposes. Agree the schedule with the privacy owner. [European Commission principles](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en)
+- **5.6 Billing portal.** A provider session grants access to specific billing information. Authenticate before creating it and verify account membership. [Stripe customer portal sessions](https://docs.stripe.com/customer-management/integrate-customer-portal) [OWASP authorisation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 
 ## 6. Payments that fail
 
-Many who stop paying never chose to leave. Their card did. Start: only if cards are charged again and again.
-
-- **6.1 Try again:** The payment company's repeated tries are switched on, with an end. Done when the owner has seen the setting. ([Stripe, messages about subscriptions](https://docs.stripe.com/billing/subscriptions/webhooks))
-- **6.2 Tell them:** A mail on the first failure, and one or two later, with a link that opens the right place to change the card. Done when a test customer repaired it in one minute. ([DEV, five billing mistakes](https://dev.to/obsidiancladlabs/5-things-we-got-wrong-about-stripe-billing-3439); [DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **6.3 In the app too:** A notice shows until it is repaired, and only to those who can repair it. Done when it goes away by itself. ([DEV, five billing mistakes](https://dev.to/obsidiancladlabs/5-things-we-got-wrong-about-stripe-billing-3439))
-- **6.4 Bank asks:** When a renewal needs the customer's yes at the bank, they get a message with the way there. Done when the test card for it works. ([Stripe, messages about subscriptions](https://docs.stripe.com/billing/subscriptions/webhooks))
-- **6.5 At the end:** After the last try, one clear state and one message. Paying again brings all back. Done when a test shows the way back. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
+- **6.1 Retry policy.** Provider retries depend on the method and decline reason. A second scheduler risks overlapping attempts. [Stripe payment retries](https://docs.stripe.com/billing/revenue-recovery/smart-retries)
+- **6.2 Recovery notices.** A subscription can override the customer default. Updating the wrong method leaves retries failing. [Stripe billing emails](https://docs.stripe.com/billing/revenue-recovery/customer-emails) [Stripe payment retries](https://docs.stripe.com/billing/revenue-recovery/smart-retries)
+- **6.3 In-app warnings.** Updating a card may leave an invoice open. Base recovery on verified billing state. [Stripe subscription events](https://docs.stripe.com/billing/subscriptions/webhooks) [Stripe customer portal sessions](https://docs.stripe.com/customer-management/integrate-customer-portal)
+- **6.4 Renewal authentication.** A payment requiring action needs a customer interaction. Repeated background attempts may never resolve it. [Stripe subscription events](https://docs.stripe.com/billing/subscriptions/webhooks) [Stripe 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow)
+- **6.5 After the final retry.** An ended subscription and an overdue one may need different recovery paths. [Stripe payment retries](https://docs.stripe.com/billing/revenue-recovery/smart-retries) [Stripe cancellation](https://docs.stripe.com/billing/subscriptions/cancel)
 
 ## 7. Trials
 
-A forgotten trial brings a dispute, and in some places a fine. Start: only if you offer them.
-
-- **7.1 Said before:** Length, the price after it, and the date of the first charge stand beside the button. Done when a stranger can say the date. ([Jones Day, US rules on cancelling](https://www.jonesday.com/en/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses))
-- **7.2 Reminder:** A message some days before the end, with the way to stop. Stripe can tell the app three days before. Done when it was sent in a test with a moved clock. ([Stripe, messages about subscriptions](https://docs.stripe.com/billing/subscriptions/webhooks); [Stripe, testing subscriptions](https://docs.stripe.com/billing/testing))
-- **7.3 Card or no card:** Without a card, the trial ends quietly. With one, the first charge may fail. Done when both ways are tested. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **7.4 Once each:** One trial for each customer, by a rule that doesn't punish families or offices. Done when a second try gets a polite no. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
+- **7.1 Trial terms.** Trial and renewal disclosure obligations depend on the offer and buyer. Keep evidence of the accepted terms. [Stripe trials](https://docs.stripe.com/billing/subscriptions/trials) [15 USC §8403](https://uscode.house.gov/us/usc/119-120/t15/s8403/)
+- **7.2 Reminder.** A provider's trial-ending event may arrive too late for the required notice. Check the schedule independently. [Stripe trials](https://docs.stripe.com/billing/subscriptions/trials) [California BPC §17602](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=17602.&lawCode=BPC)
+- **7.3 Trial outcomes.** Stripe can pause, cancel or create an invoice when a trial ends without a payment method. Check the selected mode. [Stripe trials](https://docs.stripe.com/billing/subscriptions/trials)
+- **7.4 Trial eligibility.** Eligibility is a project choice. Avoid collecting extra tracking data merely to enforce a trial limit. [European Commission principles](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en)
 
 ## 8. Changing a plan
 
-Part payments confuse people more than prices do. Start: only if there is more than one.
+- **8.1 Upgrade.** Proration can depend on the second of the change. Reuse the preview time when supported. [Stripe prorations](https://docs.stripe.com/billing/subscriptions/prorations)
+- **8.2 Downgrade.** When to downgrade is an offer decision. Immediate and scheduled changes can affect invoices differently. [Stripe prorations](https://docs.stripe.com/billing/subscriptions/prorations)
+- **8.3 Over the new limit.** Project choice. A pricing change must not silently destroy the customer's work.
+- **8.4 Credit.** Prorations may assume the previous invoice will be paid. A negative adjustment does not by itself issue a refund. [Stripe prorations](https://docs.stripe.com/billing/subscriptions/prorations)
+- **8.5 Failed change.** Some updates apply immediately even if payment fails. Check whether pending updates support the chosen flow. [Stripe pending updates](https://docs.stripe.com/billing/subscriptions/pending-updates)
 
-- **8.1 Up:** It starts at once, and the exact amount for today shows before the press. Done when the number shown is the number charged. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **8.2 Down:** It starts at the next period, or as the owner decided, and says what will be lost. Done when the date is shown. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **8.3 Too much for the smaller plan:** If somebody uses more than it allows, say what happens. Delete nothing by itself. Done when a test shows it. (no source, a judgement call)
-- **8.4 Credit:** If money becomes credit for later, say so in plain words. Done when it stands before the press. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
+## 9. Cancellation and withdrawal
 
-## 9. Cancelling
-
-Making it hard brings anger, disputes and, in many places, the law. Start: only if people pay again and again.
-
-- **9.1 Same way:** Whoever joined online can leave online, in few presses, without a call or a chat. Done when a stranger did it alone. ([Jones Day, US rules on cancelling](https://www.jonesday.com/en/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses); [Stripe, customer portal](https://docs.stripe.com/customer-management))
-- **9.2 Offer once:** One offer to stay is fine, and "no" works at the first press. Done when there is no second question in the way. ([Jones Day, US rules on cancelling](https://www.jonesday.com/en/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses))
-- **9.3 Proof:** A message says that it ended, until when they have access, and that nothing more is charged. Done when it arrives at once. (no source, a judgement call)
-- **9.4 Back again:** Before the last day, one press undoes it. Done when a test shows it. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp))
-- **9.5 Way back out for EU consumers:** Since June 19, 2026, sellers to consumers in the EU need an easy button to withdraw from an online contract where that right applies. Ask a lawyer whether yours is one. Done when the owner has the answer in writing. ([K&L Gates, EU withdrawal button](https://www.klgates.com/thought-leadership/New-EU-Withdrawal-Button-Requirement-Practical-Implications-and-Recommendations-for-US-and-Global-Online-Sellers-7-8-2026))
-- **9.6 Reminders:** Some US states ask for a yearly reminder of a renewal. Ask a lawyer about the places where you sell. Done when the owner has the answer in writing. ([Jones Day, US rules on cancelling](https://www.jonesday.com/en/insights/2026/05/ftc-revives-clicktocancel-rule-new-risks-for-subscription-businesses))
+- **9.1 Cancellation channels.** US federal law addresses online negative options. California has more detailed rules for covered agreements. Check local scope. [15 USC §8403](https://uscode.house.gov/us/usc/119-120/t15/s8403/) [California BPC §17602](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=17602.&lawCode=BPC)
+- **9.2 Retention offers.** Local rules may constrain where or how retention offers appear. A single offer is not automatically permitted. [California BPC §17602](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=17602.&lawCode=BPC)
+- **9.3 Cancellation record.** Unbilled usage or pending items may still be due even after automatic renewal stops. [Stripe cancellation](https://docs.stripe.com/billing/subscriptions/cancel)
+- **9.4 Undo cancellation.** Stripe can undo a scheduled cancellation before the end date. Restarting a cancelled subscription requires a new one. [Stripe cancellation](https://docs.stripe.com/billing/subscriptions/cancel)
+- **9.5 Online withdrawal.** EU Directive 2023/2673 inserts Article 11a into the Consumer Rights Directive. It sets 19 June 2026 for application of national measures. Check local implementation and the underlying right. [EU Directive 2023/2673, arts. 1–2](https://eur-lex.europa.eu/eli/dir/2023/2673/oj/eng) [European Commission, online withdrawal](https://commission.europa.eu/digital-life/protecting-you-when-buying-online_en) [European Commission, application date](https://commission.europa.eu/law/law-topic/consumer-protection-law/consumer-contract-law/consumer-rights-directive_en) [Malta LN 145/2026](https://legislation.mt/eli/ln/2026/145/eng/pdf)
+- **9.6 Reminders.** California §17602 distinguishes several notices, including an annual reminder for covered agreements. Check effective dates and exemptions with counsel. [California BPC §17602](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=17602.&lawCode=BPC)
+- **9.7 Renewal agreement.** For covered offers, disclosure, consent and simple cancellation are distinct. A saved payment method alone cannot prove agreement to renewal. [15 USC §8403](https://uscode.house.gov/us/usc/119-120/t15/s8403/) [California BPC §17602](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=17602.&lawCode=BPC)
 
 ## 10. Refunds and disputes
 
-A quick refund costs less than a dispute. If nobody answers a dispute, the customer wins by itself. Start: always.
-
-- **10.1 Rule:** When people get money back is on one page, shown in full before they pay, and the app follows it. Done when page, terms and code agree. ([Stripe, preventing fraud and disputes](https://docs.stripe.com/disputes/prevention/best-practices))
-- **10.2 Doing it:** A refund, whole or part, is a few presses for the owner and a line in the record. Done when access and receipt change with it. ([Stripe, messages about subscriptions](https://docs.stripe.com/billing/subscriptions/webhooks); no source, a judgement call)
-- **10.3 Dispute comes:** The app hears of it, tells the owner the same day, and shows the last date for an answer. It is often 5 to 21 days. Done when a test dispute did all three. ([Stripe, messages about subscriptions](https://docs.stripe.com/billing/subscriptions/webhooks); [Stripe, introduction to disputes](https://stripe.com/guides/introduction-to-payment-disputes))
-- **10.4 Proof at hand:** Date, terms that were accepted, use and receipts can be put together in one go. Done when a test file exists. ([Stripe, introduction to disputes](https://stripe.com/guides/introduction-to-payment-disputes))
-- **10.5 Name on the statement:** The bank statement shows a name that customers know. Done when the owner has seen it on a real one. ([Stripe, preventing fraud and disputes](https://docs.stripe.com/disputes/prevention/best-practices))
+- **10.1 Refund policy.** A shop's return policy and statutory consumer remedies can have different scope. Confirm the applicable rules. [EU distance sales](https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm)
+- **10.2 Partial and full refunds.** A charge can have several partial refunds. Refunding and cancelling a subscription are separate operations. [Stripe refunds](https://docs.stripe.com/refunds) [Stripe cancellation](https://docs.stripe.com/billing/subscriptions/cancel) [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)
+- **10.3 Response deadline.** Deadlines vary by case and network. Read the provider's recorded deadline for that dispute. [Stripe dispute deadlines](https://docs.stripe.com/disputes/responding)
+- **10.4 Dispute evidence.** Evidence should address the disputed issue. Collecting everything can expose unrelated information. [Stripe evidence guidelines](https://docs.stripe.com/disputes/best-practices)
+- **10.5 Name on the statement.** Issuers control final rendering. A merchant can verify its configuration without making a live test charge. [Stripe statement descriptors](https://docs.stripe.com/get-started/account/statement-descriptors)
+- **10.6 Refund outcomes.** Refunds can be delayed or fail. An accepted API request alone is insufficient evidence of completion. [Stripe refunds](https://docs.stripe.com/refunds)
+- **10.7 Dispute outcome.** A withdrawal request does not guarantee a win. Continue to observe the evidence deadline and check final balance movements. [Stripe dispute withdrawals](https://docs.stripe.com/disputes/withdrawing) [Stripe refunds](https://docs.stripe.com/refunds)
 
 ## 11. Receipts and tax
 
-Rules differ by country, and repairing old invoices is hard work. Start: always.
-
-- **11.1 Receipt:** Each payment sends one, and all are found in the account. Done when a test customer finds last month's. ([Stripe, customer portal](https://docs.stripe.com/customer-management))
-- **11.2 What must be on it:** Ask an accountant what your country and your customers' countries want on it, and in which numbers. Done when the owner has the answer in writing. (no source, a judgement call)
-- **11.3 Tax:** Where tax is due, it comes from the customer's place at each charge, not from the day they joined. Done when a customer who moved gets the right one. ([DEV, subscription edge cases](https://dev.to/iurii_rogulia/subscription-billing-the-edge-cases-stripe-docs-skip-30lp); [DEV, five billing mistakes](https://dev.to/obsidiancladlabs/5-things-we-got-wrong-about-stripe-billing-3439))
-- **11.4 Never changed:** A sent document stays as it is. A mistake gets a second one that corrects it. Done when no code changes an old one. (no source, a judgement call)
+- **11.1 Receipt.** Receipt delivery and invoice generation can use different settings. Avoid sending duplicates from both systems. [Stripe receipts](https://docs.stripe.com/receipts)
+- **11.2 Required fields.** Invoice obligations vary by transaction and country. EU VAT guidance gives examples of required fields and exceptions. [EU VAT invoices](https://taxation-customs.ec.europa.eu/taxation/vat/vat-businesses/invoicing_en)
+- **11.3 Tax.** Tax can depend on performance location, product and seller status as well as the customer. Confirm which evidence to use. [Stripe tax calculation](https://docs.stripe.com/tax/calculating) [Stripe product tax codes](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior)
+- **11.4 Corrections.** Credit notes are one way to adjust a finalised invoice. Confirm the appropriate local process. [Stripe credit notes](https://docs.stripe.com/invoicing/dashboard/credit-notes)
+- **11.5 Tax responsibilities.** A calculation service does not by itself establish registration, filing or remittance responsibilities. [Stripe tax registration](https://docs.stripe.com/tax/registering)
 
 ## 12. Misuse
 
-Payment pages are used to try stolen cards. Start: always.
+- **12.1 Limits.** Layered controls help limit card testing. Use local simulations and approved provider tests only. [Stripe card testing prevention](https://docs.stripe.com/risk/fraud/card-testing)
+- **12.2 Discounts.** Restrictions differ by coupon and promotion code. Verify the rules chosen for each offer. [Stripe promotion codes](https://docs.stripe.com/billing/subscriptions/coupons)
+- **12.3 Suspected fraud.** A warning warrants review. Immediate refund may be inappropriate if the payment is uncaptured or disputed. [Stripe fraud prevention](https://docs.stripe.com/risk/fraud/best-practices) [Stripe refunds](https://docs.stripe.com/refunds)
+- **12.4 Rights in the team.** Provider roles grant different powers. The sign-in standard and approval workflow are project controls. [Stripe staff roles](https://docs.stripe.com/get-started/account/teams/roles) [OWASP multifactor authentication](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html)
+- **12.5 Keys.** Publishable and secret keys have different uses. Revoke exposed secrets promptly through the owner, even after removing them from code. [Stripe key management](https://docs.stripe.com/keys-best-practices)
 
-- **12.1 Limits:** Few tries for each person, card and address in a short time. Done when a script is stopped. (no source, a judgement call)
-- **12.2 Discounts:** Codes have an end, a count and a limit for each customer. Done when a used one is refused. (no source, a judgement call)
-- **12.3 Clear fraud:** A payment that is surely fraud is refunded before a dispute comes, on the owner's word. Done when the steps are written down. ([Stripe, preventing fraud and disputes](https://docs.stripe.com/disputes/prevention/best-practices))
-- **12.4 Rights in the team:** Only named people can refund, change prices or see payments, with two-factor sign-in. Done when the list is short, and the owner has seen it. (no source, a judgement call)
-- **12.5 Keys:** Live keys are only on the live server, with the smallest rights, and are changed before going live. Done when a search of the history finds none. ([Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live))
+## 13. Accounting and reconciliation
 
-## 13. The books
+- **13.1 Scheduled reconciliation.** Daily is a suggested starting point. Include settlement delays and missing events when defining exceptions. [Stripe payout reconciliation](https://docs.stripe.com/reports/payout-reconciliation)
+- **13.2 Record.** A traceable sequence supports investigations. Restrict access and avoid storing raw sensitive data in audit logs. [OWASP logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+- **13.3 Alerts.** Thresholds are a project choice. Traffic patterns and alert urgency differ by payment flow. [Stripe delivery recovery](https://docs.stripe.com/events/manage-webhook-endpoints)
+- **13.4 Payouts.** Automatic payout reports can tie transactions to a transfer. Manual payouts may need balance-based reconciliation. [Stripe payout reconciliation](https://docs.stripe.com/reports/payout-reconciliation)
+- **13.5 Multiple sellers.** The charge type changes whose balance bears refunds and chargebacks. Verify platform-specific transfer rules. [Stripe Connect charge types](https://docs.stripe.com/connect/charges)
 
-Messages get lost. A daily look finds it in a day, not in eleven months. Start: always.
+## 14. Testing payment journeys
 
-- **13.1 Daily compare:** A job compares states and amounts with the payment company and reports each difference. It repairs nothing by itself. Done when a made-up difference was reported. ([Indie Hackers, eleven months of lost payments](https://www.indiehackers.com/post/i-found-2-300-leaking-silently-from-a-founders-stripe-account-he-had-no-idea-for-11-months-d54003963d))
-- **13.2 Record:** Each change of money or access is kept with time, reason and who did it, and is never overwritten. Done when one customer's story can be read from start to end. (no source, a judgement call)
-- **13.3 Alerts:** No payments for longer than usual, many refusals, messages that fail. Done when a test alert arrived. (no source, a judgement call)
-- **13.4 Payouts:** The owner can see which payments are in a transfer to the bank. Done when one transfer was followed by hand. (no source, a judgement call)
-
-## 14. Trying it all
-
-Time is the hard part, and a test clock can move it. Start: always.
-
-- **14.1 Moved clock:** Play a trial, a renewal, a failed renewal, a change and an end with a clock that you can move. Done when each ended in the right state, with the right mail. ([Stripe, testing subscriptions](https://docs.stripe.com/billing/testing))
-- **14.2 Test cards:** Good, refused, bank's check, and fails later. Done when each has a test. ([Stripe, testing subscriptions](https://docs.stripe.com/billing/testing); [Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live))
-- **14.3 In the pipeline:** The main stories run before each merge, with the test mode only. Done when a live key makes them stop. ([Stripe, testing subscriptions](https://docs.stripe.com/billing/testing))
-- **14.4 Somebody else:** A person who didn't build it buys, changes and cancels. Done when their stops are repaired. ([Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live))
+- **14.1 Simulated time.** Use provider clocks where supported and deterministic fixtures elsewhere. A simulated email event does not prove live delivery. [Stripe billing tests](https://docs.stripe.com/billing/testing)
+- **14.2 Test methods.** Stripe supplies test methods for different outcomes. Record which paths were simulated locally. [Stripe testing](https://docs.stripe.com/testing)
+- **14.3 Automated tests.** The guard is a project safety control. Never insert a real live key to test it. [Stripe testing](https://docs.stripe.com/testing)
+- **14.4 Independent review.** Project choice. A reviewer can find confusing states that automated tests miss.
 
 ## 15. Going live
 
-Test and live have separate products, addresses and keys. Start: only before the first real payment, or after a large change.
-
-- **15.1 Live things exist:** Products, prices, discounts and the address for messages exist in live mode. Done when a list compares both. ([Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live))
-- **15.2 Fixed version:** The version of the payment interface is named in the code. Done when it is the same in tests and live. ([Stripe, before going live](https://docs.stripe.com/get-started/checklist/go-live))
-- **15.3 Real purchase:** The owner buys, gets the receipt, cancels and refunds, with their own card. Done when the four steps left the right records. (no source, a judgement call)
-- **15.4 First week:** Somebody looks at each payment by hand. Done when notes for each day exist. (no source, a judgement call)
-
-## What the sources are
-
-Stripe describes its own product. Hookdeck sells a service for such messages, and its article is about Stripe. The two DEV posts and the Indie Hackers post are founders' stories. The last one's author offers audits, looked at six cases, and nobody checked the figures. The pages on US and EU rules are law firms' summaries from 2026. They show that a question exists, and a lawyer has to answer it for you.
+- **15.1 Live configuration.** Provider modes can have distinct objects and credentials. Match business meaning even when identifiers differ. [Stripe launch checklist](https://docs.stripe.com/get-started/checklist/go-live)
+- **15.2 API versions.** An SDK can pin requests while webhook endpoints use another version. Identical version strings are not always necessary. [Stripe launch checklist](https://docs.stripe.com/get-started/checklist/go-live) [Stripe webhooks](https://docs.stripe.com/webhooks)
+- **15.3 Launch rehearsal.** Stripe prohibits live-mode testing with real payment details. A test purchase on the owner's own card is still a test. [Stripe testing](https://docs.stripe.com/testing)
+- **15.4 First week.** Project choice. Set the monitoring window to suit the launch. Leave post-launch observations Unverified until the owner supplies evidence.

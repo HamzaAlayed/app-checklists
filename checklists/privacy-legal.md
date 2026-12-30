@@ -1,188 +1,227 @@
-# Privacy and legal pages checklist for any project: 16 tasks for Claude Code
+# Privacy and legal pages checklist
 
-A general checklist for people's data and for the pages that explain it. It isn't legal advice, and a lawyer has to confirm the wording and which laws apply. It knows nothing about this project, so start with the map of the data.
+Map personal data, test the choices people have and prepare notices and terms for professional review. This is an engineering audit. Applicable laws, exemptions and final wording need qualified review for the actual markets and services.
 
 ## How to work
 
-1. Start with task 1. It changes no code. Show the owner the audit, then wait for their word on which tasks to do.
-2. Skip any task or item that doesn't apply, or that is already good, and say so in the audit. "START: only if" tells you when a whole task can go.
-3. The project's own rules, in CLAUDE.md, AGENTS.md or its docs, come before this list. If one clashes with an item, follow the project and note it.
-4. One pull request per task, in the order the audit gives. Don't merge or deploy without the owner's word.
-5. You may draft a page from what the code does. Mark each draft "not checked by a lawyer" until one has read it, and publish nothing.
-6. Don't state what the law is. Write the question for the lawyer, with what the app does today.
-7. Never delete, export or send real people's data to try something. Use a made-up person on a test copy.
-8. Never accept an agreement, sign, or answer an authority or a user for the owner.
-9. Don't copy another company's page. Its text describes its own app and belongs to it.
+1. Start with task 1. Produce only a private audit. Give the owner up to three priority findings and the full table. Ask which tasks to start and wait for their answer.
+2. Read the project's rules in `CLAUDE.md`, `AGENTS.md` and its docs first. Follow them and note conflicts. Use each START line to decide what applies.
+3. Record the date, revision and environment. Give every later item one status, location, evidence or reason, and next step. A confirmed failure takes priority over missing evidence.
+4. Use isolated test accounts, synthetic data, mock recipients and redacted settings. Never export, send or delete real personal data to test a check. Keep identifiers, secrets, legal advice and sensitive evidence out of repositories and reports.
+5. Flag questions for the owner and counsel. Mark unresolved legal scope Unverified unless a specific failure is already clear. Label drafts as pending review, use original wording and publish nothing. Never sign, accept terms, contact a person or notify an authority on the owner's behalf.
+6. For each approved implementation task, open one pull request, repeat the checks and update the audit. Tick only Verified items. Obtain separate approval for any merge or deployment.
+
+| Status | When to use it |
+| --- | --- |
+| Open | You found a gap. Record what happened and what should happen. |
+| Verified | The full DONE WHEN check passed. Cite the test, observation or file that proves it. |
+| Unverified | Evidence is missing or partial. Say what is missing and who can check it. |
+| Doesn't apply | The feature or condition is absent. Give the reason, even for a skipped task. |
 
 ## Task 1 of 16: A map of the data
 
-START: always, and before any code or text.
-GOAL: the owner and a lawyer can see what the app really does with people's data.
+START: always, before changing code, text or settings.
 
-- [ ] 1.1 **Audit file.** Write docs/privacy-audit.md: each kind of personal data, whose it is, where it comes from, why it is needed, where it is kept and who sees it. DONE WHEN the owner can read it in ten minutes.
-- [ ] 1.2 **Hidden places.** Look in logs, error reports, backups, exports, mail, chats, test copies and analytics too. DONE WHEN each was opened and looked at.
-- [ ] 1.3 **Data about people who didn't sign up.** List data that came from others, from public pages or from uploads. DONE WHEN the source of each is written down.
-- [ ] 1.4 **Where people live.** List the countries of the users and of the company. DONE WHEN the lawyer knows which laws to look at.
-- [ ] 1.5 **Questions for the lawyer.** Collect them in one list, each with what the app does today. DONE WHEN the owner has sent it, or decided not to.
-- [ ] 1.6 **Order.** Mark each item below Applies, Already good, or Doesn't apply. DONE WHEN the owner has said which tasks to start.
+GOAL: show what information the app handles, whose it is and why.
+
+- [ ] 1.1 **Audit file.** Keep the data map in a restricted audit file. Map each flow by people affected, fields, source, purpose, systems, access, recipients and retention. DONE WHEN every collection point leads to a documented destination or a named gap.
+- [ ] 1.2 **Hidden places.** Check schemas, settings and synthetic traces for logs, backups, support, mail, exports, test copies, analytics and error reports. DONE WHEN each location has a finding or a reason it could not be checked.
+- [ ] 1.3 **Indirect sources.** Trace information from referrals, uploads, public sources, imports and inferred profiles. DONE WHEN the audit identifies affected groups and sources, including people who never signed up.
+- [ ] 1.4 **Markets and roles.** List establishments, markets served, monitoring, sectors, audiences and each party's role. Use existing evidence without collecting new location data. DONE WHEN the owner can route each scenario for jurisdiction and threshold review.
+- [ ] 1.5 **Questions for the lawyer.** For each unresolved duty, document the facts, market, decision needed, responsible reviewer and release impact. DONE WHEN the owner can distinguish confirmed scope from outstanding questions.
+- [ ] 1.6 **Priorities.** Classify every later item and prioritise unexpected collection, exposed data, missed deadlines and inaccessible rights. DONE WHEN all numbers, including skipped ones, appear once and priorities point to tasks for the owner.
 
 ## Task 2 of 16: Keep less
 
-START: always.
-GOAL: the app has only the data that it needs.
+START: when the app collects, infers or stores personal data.
 
-- [ ] 2.1 **Each field.** Ask of each field: what breaks without it? Remove it or make it optional if nothing does. DONE WHEN each field has a reason in the audit.
-- [ ] 2.2 **One purpose.** Data collected for one thing isn't used for another without asking. DONE WHEN a new use needs the owner's word.
-- [ ] 2.3 **Exact enough.** A year in place of a birth date, a city in place of a place on the map, where that is enough. DONE WHEN the fields say it.
-- [ ] 2.4 **Old extras.** Fields, tables and exports that nobody uses are on a list for deleting. DONE WHEN the owner has decided about each.
+GOAL: limit data to justified uses and appropriate defaults.
+
+- [ ] 2.1 **Each field.** Map required and optional inputs to a necessary purpose. DONE WHEN the app omits unjustified fields and skipping optional ones leaves unrelated features available.
+- [ ] 2.2 **New purposes.** Assess compatibility, legal grounds, notices and any fresh permission before reusing data. DONE WHEN a proposed secondary use stays off until the required decisions and safeguards are recorded.
+- [ ] 2.3 **Data precision.** Reduce precision where it is unnecessary, including dates, location and identifiers. DONE WHEN a synthetic request carries only the detail needed for the feature.
+- [ ] 2.4 **Unused data.** Find abandoned fields, tables, reports and exports. DONE WHEN each has a documented retention reason or a safe disposal plan with a responsible owner.
+- [ ] 2.5 **Legal basis by use.** Record the legal basis approved for each purpose. Include any required balancing test or additional condition. DONE WHEN the record links each use to its justification and the notice reflects it.
+- [ ] 2.6 **Private defaults.** Check initial visibility, permissions, discovery and optional sharing. DONE WHEN a new account shares data only with the approved audience and rejecting optional features leaves unrelated settings private.
+- [ ] 2.7 **Impact review.** Screen planned processing for risk before release. DONE WHEN required assessments cover necessity, alternatives, harms, mitigations and any prior consultation, with unresolved high risks escalated.
 
 ## Task 3 of 16: The privacy page
 
-START: always.
-GOAL: a normal person understands what happens to their data.
+START: where personal data may be collected directly or indirectly.
 
-- [ ] 3.1 **What it must say.** Who you are and how to reach you, what you collect and why, on what legal ground, who gets it, other countries, how long, people's rights, where to complain, and whether a machine decides about them. DONE WHEN each point has its lines, or a reason why not.
-- [ ] 3.2 **True.** Each sentence is checked against the audit and the code. DONE WHEN no company, cookie or use is missing or made up.
-- [ ] 3.3 **Data from elsewhere.** It names where data came from that people didn't give you. DONE WHEN the sources of the audit are there.
-- [ ] 3.4 **Plain.** Short sentences, headings, and the most important things first. DONE WHEN three people could say what you do with their mail address.
-- [ ] 3.5 **In each language.** It exists in the languages of the app, and it says which one counts. DONE WHEN a lawyer has seen how that is worded.
-- [ ] 3.6 **Where.** Linked from each page, at sign-up and in the app. DONE WHEN it opens without an account.
-- [ ] 3.7 **Date.** It shows its date, and old versions are kept. DONE WHEN the version from last year can be found.
+GOAL: tell people what happens in time to make an informed choice.
+
+- [ ] 3.1 **What to include.** Check identity, contacts, purposes, grounds, data categories, recipients, transfers, retention, required fields, rights, complaints and significant automated decisions. DONE WHEN all applicable disclosures and exceptions are mapped to reviewed text.
+- [ ] 3.2 **Accuracy.** Compare claims with the data map, code, active configuration and synthetic traffic. DONE WHEN each claim has evidence and every reportable flow has an accurate disclosure.
+- [ ] 3.3 **Data from elsewhere.** State categories and sources and plan notice timing, including exceptions. DONE WHEN simulated imports trigger notice by the applicable deadline or a reviewed exception is documented.
+- [ ] 3.4 **Plain language.** Put key uses, choices and consequences first, with detail easy to reach. DONE WHEN a reviewer can locate the reason for a sample field, its recipients and how to exercise a right.
+- [ ] 3.5 **Languages.** Check required languages and accessible formats for the audience. DONE WHEN each supported version matches the reviewed purposes, choices and contact routes.
+- [ ] 3.6 **Where it appears.** Make the notice easy to reach without signing in and provide relevant information at collection. DONE WHEN a first-time visitor can read it before submitting data or triggering an optional use.
+- [ ] 3.7 **Versions.** Retain dated versions and track changes in purpose, recipients and rights. DONE WHEN a reviewer can recover the version shown on a sample date and verify the required change notice.
+- [ ] 3.8 **Store disclosures.** For distributed apps, check store privacy declarations, SDK behaviour and platform permission prompts. DONE WHEN every applicable store answer matches a tested build, including third-party collection.
 
 ## Task 4 of 16: The terms page
 
-START: always, if people have accounts or pay.
-GOAL: both sides know what is promised.
+START: when the service offers contractual terms, accounts, subscriptions or sales.
 
-- [ ] 4.1 **What it covers.** Who the contract is with, what the service does, price and renewal, ending, refunds, what isn't allowed, who owns what, limits of duty, which law. DONE WHEN each point has its lines, or a reason why not.
-- [ ] 4.2 **Fits the app.** Prices, trials, limits and ending are the same as in the app and on the price page. DONE WHEN a comparison finds no difference.
-- [ ] 4.3 **Fair.** No surprise hidden deep in the text. The hard points are also said where they matter. DONE WHEN the owner can say the three hardest points aloud.
-- [ ] 4.4 **Real yes.** People see the terms before they agree, by an act of their own. No box is ticked beforehand. DONE WHEN the time and the version of each yes are stored.
-- [ ] 4.5 **Changes.** People hear of an important change before it counts. DONE WHEN the way is written down and was tried.
-- [ ] 4.6 **Lawyer.** A lawyer in the right country has read it. DONE WHEN the name and the date are in the audit.
+GOAL: make commitments visible before acceptance and traceable afterwards.
 
-## Task 5 of 16: Cookies and counting
+- [ ] 4.1 **Coverage.** Check contracting entity, service, limits, charges, renewal, ending, refunds, usage rules, ownership, liability, dispute routes and governing law. DONE WHEN a reviewed coverage list maps to text or a reason for exclusion.
+- [ ] 4.2 **Fits the app.** Compare limits, trials, pricing, delivery, cancellation and remedies across the offer, checkout and terms. DONE WHEN a test transaction follows the commitments shown to that buyer.
+- [ ] 4.3 **Fair terms.** Flag unexpected restrictions, unilateral changes, penalties and rights waivers for review. DONE WHEN the reviewer records a decision for each clause and approved material limits appear at the point of choice.
+- [ ] 4.4 **Real agreement.** Display the applicable version before acceptance. Separate contract agreement, optional marketing and any explicit renewal choice. DONE WHEN declining an optional use leaves the contract path intact and required acceptance records the action, version and time.
+- [ ] 4.5 **Changes.** Check the approved notice, effective date and any renewed agreement or exit rights for material changes. DONE WHEN a staged revision follows those rules for existing and new customers.
+- [ ] 4.6 **Legal review.** Have qualified counsel review the affected markets, versions and unresolved clauses. DONE WHEN the private record identifies scope, date, reviewer role and resolved release conditions without publishing advice.
 
-START: only if the app sets cookies or counts visits.
-GOAL: nothing that needs a yes happens before it.
+## Task 5 of 16: Cookies, trackers and preferences
 
-- [ ] 5.1 **List.** Each cookie and each stored item: name, who sets it, why, how long. DONE WHEN a fresh visit shows none that isn't listed.
-- [ ] 5.2 **Needed or not.** Call "needed" only what the app can't work without. DONE WHEN counting and ads aren't in that group.
-- [ ] 5.3 **Before the yes.** Without a yes, no script or request that needs one runs. DONE WHEN the network view of a fresh visit is clean.
-- [ ] 5.4 **Same buttons.** "Accept" and "refuse" stand side by side on the first screen, with the same size and contrast. DONE WHEN a picture shows it on a phone.
-- [ ] 5.5 **Change your mind.** A link on each page opens the choice again. DONE WHEN taking the yes back stops it on the next page.
-- [ ] 5.6 **No need, no banner.** If nothing needs a yes, show no banner. DONE WHEN the owner and the lawyer agree.
+START: when the app stores or reads device data, measures use, shares identifiers or supports privacy choices.
+
+GOAL: honour each choice before collection and after it changes.
+
+- [ ] 5.1 **Inventory.** Trace cookies, local storage, device identifiers, pixels, embedded content, SDKs and server forwarding. DONE WHEN clean and returning test sessions map each item to its operator, purpose, recipients and lifetime.
+- [ ] 5.2 **Exemptions.** Have each purpose and market classified for consent, notice, opt-out or exemption. DONE WHEN every pre-choice use has a specific reviewed justification and configuration evidence.
+- [ ] 5.3 **Prior consent.** Block uses that need consent until the relevant choice. DONE WHEN no such storage, request or forwarded event occurs on arrival, after refusal or when the person ignores the prompt or the consent service fails.
+- [ ] 5.4 **Equal choices.** Make accepting, declining and selecting purposes easy to find and use without preselected optional choices. DONE WHEN phone and keyboard tests show comparable effort and visibility for acceptance and refusal.
+- [ ] 5.5 **Change your mind.** Provide a persistent settings route. Propagate withdrawal to affected tags and partners and handle existing identifiers as approved. DONE WHEN the affected activity stops in the current session and stays off after reload.
+- [ ] 5.6 **When a banner is unnecessary.** If prior consent is unnecessary, check remaining notices and controls before omitting a prompt. DONE WHEN the reviewed scope matches actual network activity and required opt-outs stay available.
+- [ ] 5.7 **Evidence of choice.** Record the choice, purpose, version, time and scope as needed without adding a tracking identifier. DONE WHEN selective agreement, refusal, expiry and withdrawal survive navigation and are honoured by affected services.
+- [ ] 5.8 **Browser opt-outs.** Where applicable, honour recognised signals such as Global Privacy Control, including on first load. DONE WHEN signed-out and signed-in tests stop covered sales or sharing and downstream partners receive the right choice.
 
 ## Task 6 of 16: Messages to people
 
-START: only if the app sends mail, texts or notices.
-GOAL: people get only what they agreed to.
+START: when the app sends email, texts, calls or other notifications.
 
-- [ ] 6.1 **Two kinds.** Keep messages about the service apart from offers. DONE WHEN each template is marked as one of them.
-- [ ] 6.2 **Yes for offers.** An offer goes only to those who said yes. That box is separate from the terms, and empty. DONE WHEN the time and the words of the yes are stored.
-- [ ] 6.3 **Out.** Each offer has a link that ends them, without signing in. DONE WHEN one press ends it at once.
-- [ ] 6.4 **Bought lists.** None are used. DONE WHEN the source of each address is known.
+GOAL: send appropriate messages and honour refusals.
+
+- [ ] 6.1 **Two kinds.** Classify templates by purpose, channel, recipient and market, including messages that mix service and marketing content. DONE WHEN marketing restrictions apply to every template the approved rules treat as promotional.
+- [ ] 6.2 **Marketing permission.** Check required opt-ins or documented exceptions by channel. Keep optional boxes empty and separate. DONE WHEN the sending rule can show the applicable evidence and blocks an ineligible recipient.
+- [ ] 6.3 **Opt out.** Include the required sender details and a working channel-appropriate refusal route. DONE WHEN a synthetic opt-out reaches all sending lists by the applicable deadline without an unnecessary login or loss of essential notices.
+- [ ] 6.4 **Imported lists.** Trace address source, authority to share and permission to use for this sender and purpose. DONE WHEN unproven entries are blocked and an import cannot silently restore suppressed contacts.
+- [ ] 6.5 **Scheduled campaigns.** Recheck permission at delivery time across queued jobs and marketing providers. DONE WHEN an opt-out after scheduling prevents a later send once suppression takes effect, including retries.
 
 ## Task 7 of 16: When people ask about their data
 
-START: always.
-GOAL: a request gets a right answer in time.
+START: whenever personal data may be held, including about non-users.
 
-- [ ] 7.1 **One way in.** A mail address or a form that a person reads. Requests can also come by chat or by phone. DONE WHEN a test request was found and answered.
-- [ ] 7.2 **Take it out.** The person gets a copy of their data in a common format. DONE WHEN a test account's file holds all places from the audit.
-- [ ] 7.3 **Repair.** People can correct what is wrong, in the app or by asking. DONE WHEN it changes everywhere.
-- [ ] 7.4 **Right person.** Check who asks, without collecting new papers where signing in is enough. DONE WHEN the steps are written down.
-- [ ] 7.5 **Other people in it.** Data of others is taken out before sending. DONE WHEN a test file shows it.
-- [ ] 7.6 **Diary.** Each request has a date, a limit and an end. DONE WHEN none is late.
+GOAL: recognise valid requests, answer safely and meet the applicable deadline.
 
-## Task 8 of 16: Deleting an account
+- [ ] 7.1 **Intake.** Check that published contact routes and support procedures cover all required channels. DONE WHEN a synthetic request reaches the assigned owner with its original receipt date.
+- [ ] 7.2 **Access and portability.** Separate a copy of personal data and related information from a request for portable data. DONE WHEN test responses cover each applicable source, required format and justified omission.
+- [ ] 7.3 **Correction.** Trace inaccurate records to their authoritative source and affected recipients. DONE WHEN the test change reaches the required records and recipients, with reasons and a review route for exceptions.
+- [ ] 7.4 **Identity and authority.** Use proportionate identity checks and validate representatives where needed. DONE WHEN a legitimate requester can proceed without unnecessary documents and an unverified third party cannot obtain a copy.
+- [ ] 7.5 **Third-party information.** Review third-party information, protected material and redactions before release. DONE WHEN a mixed test record reveals only approved content and the rationale for withholding parts is recorded.
+- [ ] 7.6 **Deadlines.** Record receipt, applicable clock, due date, extensions, response and outcome. DONE WHEN test cases around weekends and month ends produce the correct deadline and required extension notice.
+- [ ] 7.7 **Objection and restriction.** Handle objections, restriction, marketing stops and applicable limits on sale, sharing, sensitive use, profiling or targeted ads. DONE WHEN each eligible test request changes the relevant processing and preserves unrelated services.
+- [ ] 7.8 **Refusal and appeal.** Map partial denials, explanations, complaint routes and required appeals. DONE WHEN a mock denial reaches a reviewer and the response gives applicable reasons, options and dates.
+- [ ] 7.9 **Safe delivery.** Protect exports in storage and transit and expire temporary copies. DONE WHEN the intended test recipient can retrieve the file and another account or an expired link cannot.
 
-START: only if people have accounts.
-GOAL: deleted means deleted, and people know what stays.
+## Task 8 of 16: Deleting data and accounts
 
-- [ ] 8.1 **In the app.** People can start it alone, and see before what goes, what stays and why. DONE WHEN a stranger did it.
-- [ ] 8.2 **Everywhere.** It reaches files, search, caches, lists of mails and other companies. DONE WHEN a search for the test person finds only what must stay.
-- [ ] 8.3 **Backups.** Copies there run out after a set time, and nobody uses them in between. Say so. DONE WHEN the time is on the privacy page.
-- [ ] 8.4 **Must stay.** What the law wants you to keep, such as invoices, is kept apart, with an end date. DONE WHEN the lawyer or accountant has named the time.
-- [ ] 8.5 **Others who got it.** Tell the companies that got the data to delete it too. DONE WHEN the list from the audit was followed.
-- [ ] 8.6 **Proof.** The person gets a message when it is done. DONE WHEN it arrived in a test.
+START: when identifiable data can be held, including for people without accounts.
 
-## Task 9 of 16: How long
+GOAL: remove what should go, protect what must remain and avoid unexpected billing.
 
-START: always.
-GOAL: each kind of data has an end.
+- [ ] 8.1 **In the app.** Check account deletion entry points and required web routes. Explain the effect, timing and exceptions before confirmation. DONE WHEN each required route creates a test request for deletion and a deactivation alone cannot complete it.
+- [ ] 8.2 **Everywhere.** Follow a test deletion through databases, files, search, caches, sessions, analytics and exports under your control. DONE WHEN remaining copies match documented restrictions and the deleted account cannot regain access.
+- [ ] 8.3 **Backups.** Check backup expiry, restricted use and the handling of deletions on restore. DONE WHEN a synthetic restore reapplies deletions before service resumes and obsolete copies have a documented disposal path.
+- [ ] 8.4 **Must stay.** Separate records covered by a legal hold, required retention or another reviewed exception. DONE WHEN each category has a reason, restricted access, expiry or review date and disposal procedure.
+- [ ] 8.5 **Others who received it.** Determine which processors and other recipients need instructions or notification. DONE WHEN a simulated request traces each required contact, exception, failed delivery and follow-up.
+- [ ] 8.6 **Proof.** Draft the response covering the outcome, what remains, why and any further options. DONE WHEN the test response reflects actual progress and unresolved failures cannot generate false completion notices.
+- [ ] 8.7 **No account.** Support erasure requests for identifiable data such as guest orders, invitations and imported profiles. DONE WHEN a test non-user can request review without creating an account.
+- [ ] 8.8 **Subscriptions.** Explain what account deletion does to active charges and how to stop any separate subscription. DONE WHEN a test subscriber can reach both processes and the final message accurately states any remaining billing.
 
-- [ ] 9.1 **A time for each.** The audit gives each kind of data a time or a rule for its end. DONE WHEN the owner has agreed to each.
-- [ ] 9.2 **By itself.** A job deletes what is over its time, and reports counts. DONE WHEN it was tried on a copy first, and the owner said yes to the live run.
-- [ ] 9.3 **Sleeping accounts.** Decide what happens after a long time without a visit, and write to people before. DONE WHEN the rule is on the privacy page.
-- [ ] 9.4 **Logs.** They have a time too, and hold no passwords or codes. DONE WHEN a search finds none.
+## Task 9 of 16: Retention and disposal
+
+START: whenever the app or its suppliers keep data.
+
+GOAL: enforce a justified lifetime for each record and copy.
+
+- [ ] 9.1 **A time for each.** Set a purpose, start event, duration or end condition, exceptions and owner for each category. DONE WHEN data stores, processors and published periods or criteria agree.
+- [ ] 9.2 **Disposal.** Test scheduled or documented manual disposal in isolation. Include held, expired and current records. DONE WHEN a dry run predicts the right set and a repeatable test removes only eligible data and reports failures.
+- [ ] 9.3 **Inactive accounts.** Decide how inactivity affects storage, advance notice and recovery. DONE WHEN a timed test covers a still-active account, an inactive one and a return during any grace period.
+- [ ] 9.4 **Logs.** Limit diagnostic fields and apply retention to logs, tracing, monitoring and archives. DONE WHEN synthetic secrets and unnecessary identifiers stay out and aged entries expire as scheduled.
+- [ ] 9.5 **De-identification.** Where records are kept in de-identified form, review linkage risk, retained keys and possible re-identification. DONE WHEN the reviewer records the assessment and linkable records retain applicable protections.
 
 ## Task 10 of 16: Companies that get the data
 
-START: only if other companies store or handle it.
-GOAL: you know who has it and under which promise.
+START: when third parties store, access or process information.
 
-- [ ] 10.1 **List.** Each company, what it gets, why, and in which country. DONE WHEN code and list match.
-- [ ] 10.2 **Agreement.** A data agreement is in place with each. Most offer one. The owner signs or accepts, never the agent. DONE WHEN the date is in the list.
-- [ ] 10.3 **Their helpers.** You know which other companies they use, and hear of changes. DONE WHEN the address for that news is one that is read.
-- [ ] 10.4 **Other countries.** Data that leaves its region needs a legal way. Ask the lawyer which. DONE WHEN it is written beside each company.
-- [ ] 10.5 **Send less.** Nothing goes that they don't need. No names or mail addresses in analytics. DONE WHEN a look at real requests shows it.
-- [ ] 10.6 **Leaving.** When you stop using one, the data there is deleted. DONE WHEN the proof is kept.
+GOAL: understand who acts for whom, what crosses borders and how access ends.
 
-## Task 11 of 16: Features with AI
+- [ ] 10.1 **Vendor inventory.** Map vendors, SDKs, advisers and partners to data, purpose, role, locations and support access. DONE WHEN each observed recipient and contracted service is accounted for.
+- [ ] 10.2 **Agreement.** Check role-specific contracts, instructions, safeguards, assistance, audit rights and incident terms. DONE WHEN the owner has dated evidence for each required arrangement and no required term is missing.
+- [ ] 10.3 **Their suppliers.** Track subprocessors, permitted locations, required authorisations and change notices. DONE WHEN a mock supplier change reaches the responsible reviewer before the applicable objection deadline.
+- [ ] 10.4 **Other countries.** Review transfer scope for hosting, remote access and onward sharing. DONE WHEN each covered flow has a current mechanism, necessary assessments and safeguards or a documented block.
+- [ ] 10.5 **Send less.** Inspect synthetic requests, URLs, events, headers and support payloads. DONE WHEN each recipient gets only allowed fields and prohibited identifiers are removed before transmission.
+- [ ] 10.6 **Leaving.** Plan access revocation, return or deletion, remaining copies and exceptions when a supplier leaves. DONE WHEN a simulated contract end removes access and records the required confirmation or scheduled expiry.
+- [ ] 10.7 **Vendor review.** Check security evidence, incident contacts, rights assistance and retention capabilities before onboarding and after material changes. DONE WHEN a simulated request identifies the correct contact, response deadline and evidence for each safeguard.
 
-START: only if a model reads or makes something.
-GOAL: people know that it is AI and what it gets.
+## Task 11 of 16: AI and automated decisions
 
-- [ ] 11.1 **Said.** The app says so where it happens. DONE WHEN it stands before the first answer.
-- [ ] 11.2 **On the page.** The privacy page names the company, the purpose, and whether it trains on the data. DONE WHEN the company's own terms say the same.
-- [ ] 11.3 **Decisions.** If a machine alone decides something important about a person, ask the lawyer first. DONE WHEN the answer is in writing.
+START: when models process personal information or interact with people, or rules make significant decisions.
+
+GOAL: show people how automation is used and protect the information it handles.
+
+- [ ] 11.1 **Disclosure.** Check where users encounter AI, generated media or other covered outputs. DONE WHEN the reviewed notices or labels appear accessibly at the applicable time, with any exceptions recorded.
+- [ ] 11.2 **Provider use.** Trace prompts, files, outputs and feedback through model providers and logs. Verify retention, human review and training settings. DONE WHEN the notice matches the actual product tier, contract and tested configuration.
+- [ ] 11.3 **Important decisions.** Identify fully automated decisions, profiling and human involvement. DONE WHEN the reviewer confirms scope, permitted grounds and safeguards and a test person can obtain any required explanation, meaningful review or challenge.
+- [ ] 11.4 **Model data lifecycle.** Include prompt history, retrieved documents, search indexes, embeddings and training datasets in rights and retention reviews. DONE WHEN a synthetic correction or deletion reaches applicable copies and technical limits are escalated accurately.
 
 ## Task 12 of 16: Children and sensitive data
 
-START: only if children may use it, or it holds health, faith, politics, money trouble or similar.
-GOAL: the risk is known before the feature exists.
+START: when children may use the service or the data needs heightened protection.
 
-- [ ] 12.1 **Do you need it.** Find a way without it first. DONE WHEN the audit says why it can't be left out.
-- [ ] 12.2 **Lawyer first.** Nothing is built before a lawyer has answered. DONE WHEN the answer is in writing.
-- [ ] 12.3 **Closed more tightly.** Fewer people see it, each look is recorded, and it is encrypted. DONE WHEN the list of people is short.
-- [ ] 12.4 **Age.** Say from which age the app may be used, and do what the law asks below it. DONE WHEN the lawyer has seen it.
+GOAL: identify who needs protection and apply the right safeguards first.
+
+- [ ] 12.1 **Necessity.** Compare less intrusive ways to provide the feature, including local processing or reduced precision. DONE WHEN each sensitive field has a documented purpose and the selected alternative is justified.
+- [ ] 12.2 **Prior review.** Check market-specific child, health, biometric, financial and other sensitive-data rules before introducing the use. DONE WHEN the reviewer records applicable conditions, restrictions and any required assessment for each category.
+- [ ] 12.3 **Restricted access.** Test approved roles, encryption, access records, exports and support access with synthetic sensitive values. DONE WHEN unauthorised roles are blocked and permitted access is auditable without logging the contents.
+- [ ] 12.4 **Age.** Assess the intended and actual audience, applicable age thresholds and proportionate age checks. DONE WHEN test age bands receive the required notices and protections without unnecessary identity collection.
+- [ ] 12.5 **Parent and child choices.** Where required, verify parental authority, separate permissions, withdrawal and deletion routes. DONE WHEN test flows block unapproved collection or disclosure and honour later revocation.
 
 ## Task 13 of 16: What users post
 
-START: only if users can post, upload or describe other people.
-GOAL: harm can be reported and stopped.
+START: when people upload or publish content or describe other people.
 
-- [ ] 13.1 **Rules.** What isn't allowed stands on one page, in plain words. DONE WHEN it is linked where people post.
-- [ ] 13.2 **Report.** Each post can be reported in few presses, also without an account. DONE WHEN a test report arrived.
-- [ ] 13.3 **Act.** Somebody looks within a set time, writes down what was done and why, and the person who posted can answer. DONE WHEN the steps were tried once.
-- [ ] 13.4 **Rights.** Whose picture or text it is stays clear, and what the app may do with it. DONE WHEN the terms and the upload screen agree.
-- [ ] 13.5 **Wrong facts.** A person or a business described in the app can have mistakes corrected. DONE WHEN the way is easy to find.
+GOAL: make rules, reporting, review and remedies work in practice.
 
-## Task 14 of 16: When data leaks
+- [ ] 13.1 **Rules.** Check for clear published content limits, moderation methods and consequences in the relevant languages. DONE WHEN the posting flow links to the current rules and examples match actual handling.
+- [ ] 13.2 **Report.** Offer a usable reporting route, including for affected non-members where required. DONE WHEN a synthetic report identifies the content, reaches the right queue and produces the expected acknowledgement.
+- [ ] 13.3 **Act.** Assign review deadlines, urgent escalation, reasons and any complaint or appeal steps. DONE WHEN a simulated case reaches a documented decision and an eligible challenge can change the outcome.
+- [ ] 13.4 **Content rights.** Explain who owns uploads, which permissions the service needs and how to raise a rights complaint. DONE WHEN upload text, licences and the tested complaint route match counsel's review.
+- [ ] 13.5 **Wrong facts.** Let affected people report inaccuracies, including without an account. DONE WHEN a synthetic claim follows the applicable correction, moderation or dispute path with a reasoned outcome.
 
-START: always.
-GOAL: on the worst day, everyone knows the first steps.
+## Task 14 of 16: When data is compromised
 
-- [ ] 14.1 **One page.** Who decides, who writes, the lawyer, the authority, how to close the leak and keep proof. DONE WHEN it can be read when the site is down.
-- [ ] 14.2 **First notes.** A form for time, what, whose, how many, what was done. DONE WHEN it was filled in for a made-up case.
-- [ ] 14.3 **Every case.** Small ones are written down too, with why they weren't reported. DONE WHEN the list exists.
-- [ ] 14.4 **To people.** A draft in plain words: what happened, what it means for them, what they can do. DONE WHEN the lawyer has seen it.
+START: whenever the service or its suppliers handle personal data.
+
+GOAL: contain a breach and reach the right decision-makers in time.
+
+- [ ] 14.1 **Response plan.** Prepare offline contacts and steps for containment, evidence protection, continuity, assessment and notifications. DONE WHEN a simulation routes alerts to the correct test contacts for the owner, privacy lead and suppliers while the app is unavailable.
+- [ ] 14.2 **First notes.** Record detection, awareness, timeline, affected records and people, likely consequences, containment and contact details. DONE WHEN a mock case tracks estimates, unknowns and updates without copying exposed data.
+- [ ] 14.3 **Every case.** Keep a restricted incident record with risk analysis, actions and reasons for reporting or withholding notice. DONE WHEN both reportable and lower-risk examples have dated decisions and follow-up owners.
+- [ ] 14.4 **Individual notices.** Prepare clear drafts describing the incident, likely effects, mitigation, protective steps and contact route. DONE WHEN a test recipient can identify what to do and the authorised reviewer confirms delivery options.
+- [ ] 14.5 **Notification deadlines.** Map supplier, controller, regulator and individual notices by market, trigger and deadline. DONE WHEN a timed drill assigns each decision, escalates before expiry and records any phased updates or delay reasons.
 
 ## Task 15 of 16: Selling and who you are
 
-START: only if you sell to the public.
-GOAL: buyers find what the law gives them.
+START: when selling to consumers or offering a regulated service.
 
-- [ ] 15.1 **Who you are.** Name, address, registration and contact stand where the law of your country wants them. DONE WHEN the lawyer has confirmed the list.
-- [ ] 15.2 **Withdrawing.** Sellers to EU consumers need an easy button for it since June 19, 2026, where that right applies. DONE WHEN the lawyer has said whether it applies.
-- [ ] 15.3 **Everyone can use it.** The EU has accessibility rules for online shops and some other services, with relief for the smallest companies. Ask whether you are covered. DONE WHEN the answer is in the audit.
-- [ ] 15.4 **Honest.** No false hurry, made-up reviews or hidden costs. DONE WHEN each claim on the page has a proof.
+GOAL: make commitments, identity and remedies easy to find and use.
 
-## Task 16 of 16: Keep it true
+- [ ] 15.1 **Seller identity.** Check the required trading identity, registration, address, contact channels and seller or marketplace role. DONE WHEN each applicable disclosure is visible before commitment and contact routes work in a sandbox.
+- [ ] 15.2 **Withdrawing.** Check scope, exceptions, time limits and reimbursement rules. DONE WHEN the required route stays prominent throughout the period and a test withdrawal has a separate confirmation, a prompt receipt the buyer can keep with content, date and time, and correct refund handling.
+- [ ] 15.3 **Accessible services.** Have the owner review applicable accessibility rules, service categories, exemptions and required information. DONE WHEN a reviewed scope decision links to tests, disclosures and remediation for covered journeys.
+- [ ] 15.4 **Honest claims.** Verify scarcity, timers, reviews, incentives, discounts and mandatory charges against supporting records. DONE WHEN test pages show genuine conditions, disclosed material relationships and complete prices.
+- [ ] 15.5 **Ordering and confirmation.** Show delivery, payment obligations, renewal, returns and relevant digital-content conditions before commitment. DONE WHEN the test order, recorded permissions and retrievable confirmation match the presented terms.
 
-START: always.
-GOAL: pages and app still agree next year.
+## Task 16 of 16: Ongoing review
 
-- [ ] 16.1 **Question at each change.** The template for pull requests asks: new data, new company, new cookie? DONE WHEN a yes leads to the audit file.
-- [ ] 16.2 **Twice a year.** Go through the map, the companies and the times. DONE WHEN the date and what changed are in the audit.
+START: whenever data flows, markets, settings or services can change.
+
+GOAL: catch changes before published promises become inaccurate.
+
+- [ ] 16.1 **Review each change.** Ask about new data, uses, recipients, trackers, automated decisions, retention or regions in change reviews. DONE WHEN an example change leads to an updated map and affected reviews before release.
+- [ ] 16.2 **Periodic review.** Set a risk-based review schedule for the map, notices, suppliers, choices and retention. DONE WHEN a completed review records the date, findings, owner and next review or trigger.
+- [ ] 16.3 **Accountability.** Review whether formal records, a data protection officer, a representative or other designated contacts are required. DONE WHEN responsibilities, contact paths and any exemptions are documented and the contact route works.
