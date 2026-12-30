@@ -44,7 +44,7 @@ Find the same item number in the [AI agents checklist](../checklists/ai-agents.m
 - **5.4 Fail closed.** A new operation must not inherit broad default permissions. [OWASP, authorisation](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 - **5.5 Environment separation.** Credentials may be inherited from a workload identity or a connected tool. [OWASP, coding with AI](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html)
 - **5.6 Recovery access.** An agent should be unable to eliminate the means of reversing damage. [AWS, protecting backups](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp02.html) · [OWASP, AI agent controls](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html)
-- **5.7 Delegated credentials.** A credential issued for one service may carry no authority at another. [MCP, authorisation](https://modelcontextprotocol.io/specification/latest/basic/authorization) · [MCP, security practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices)
+- **5.7 Delegated credentials.** A credential issued for one service may carry no authority at another. [MCP, authorisation](https://modelcontextprotocol.io/specification/latest/basic/authorization) · [MCP, security practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
 
 ## 6. Human approval
 
@@ -127,7 +127,7 @@ Find the same item number in the [AI agents checklist](../checklists/ai-agents.m
 ## 15. Delegation, plugins and skills
 
 - **15.1 One agent first.** A handover introduces another context and an opportunity to lose constraints. [Anthropic, workflows and agents](https://www.anthropic.com/research/building-effective-agents)
-- **15.2 Delegation scope.** A service identity can accidentally add rights during delegation. [OWASP, AI agent controls](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) · [MCP, security practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices)
+- **15.2 Delegation scope.** A service identity can accidentally add rights during delegation. [OWASP, AI agent controls](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) · [MCP, security practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
 - **15.3 Dependency review.** Installing a skill can change the operations available to the agent. [OWASP, AI agent controls](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) · [OWASP, coding with AI](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html)
 - **15.4 Updates.** A change in metadata can change how a model selects a tool. [OWASP, MCP security](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [OWASP, AI agent controls](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html)
 - **15.5 Handoff integrity.** A parent may have finished while a child is still running. [OWASP, AI agent controls](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) · [AWS, timeouts and retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
